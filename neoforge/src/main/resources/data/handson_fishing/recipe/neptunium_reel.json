@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handson_fishing:neptunium"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "c:ingots/neptunium"
+    },
+    {
+      "tag": "c:ingots/neptunium"
+    },
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "result": {
+    "id": "handson_fishing:neptunium_reel"
+  }
+}
