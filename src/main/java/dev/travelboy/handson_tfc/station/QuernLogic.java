@@ -50,7 +50,7 @@ final class QuernLogic implements StationLogic {
         station.state().setData(shared);
 
         ItemStack input = quern.getInventory().getStackInSlot(QuernBlockEntity.SLOT_INPUT);
-        if (input.isEmpty() || quern.isGrinding()) {
+        if (input.isEmpty()) {
             turned = 0.0F;
             return;
         }
@@ -58,8 +58,9 @@ final class QuernLogic implements StationLogic {
             level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, input), station.pos().getX() + 0.5D,
                     station.pos().getY() + 0.875D, station.pos().getZ() + 0.5D, 1, 0.2D, 0.1D, 0.2D, 0.1D);
         }
-        turned += degrees;
-        if (turned >= FULL_TURN) {
+        turned = Math.min(turned + degrees, 2 * FULL_TURN);
+        // TFC finishes the last grind on its next tick; the turning meanwhile counts toward the next one.
+        if (turned >= FULL_TURN && !quern.isGrinding()) {
             turned -= FULL_TURN;
             if (quern.startGrinding()) {
                 // TFC's own grind, finished on its next tick instead of after 90 ticks: the hand did the turning.

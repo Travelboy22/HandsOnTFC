@@ -1,46 +1,47 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "An upright TFC barrel seen from above. TFC's own model and renderer stay (the liquid and the item show inside as TFC draws them; the lid as its sealed state). item lies in the barrel's mouth, fluid_in is the bung at the front where a bucket or jug is set, fluid_out beside it gives the container back. lid is the click zone round the rim.",
+  "$comment": "An upright TFC barrel seen from above. TFC's own model and renderer stay (the liquid and the item show inside as TFC draws them; the lid as its sealed state). item is the pad in the barrel's mouth, fluid_in is the spot on the barrel's right where a bucket or jug is set (TFC fills or empties it), fluid_out on its left gives the container back. lid is the wooden lid lying beside it: a click seals the barrel (the lid then hides, the barrel's own model shows it on), a click on the closed barrel opens it.",
   "camera": {
     "position": [
       8,
-      34,
-      -10
+      42,
+      -12
     ],
     "target": [
       8,
-      12,
+      4,
       8
     ],
     "fov": 50
   },
   "interface": {
-    "hover_outline": true
+    "hover_outline": true,
+    "hide_player": true
   },
   "nodes": [
     {
       "id": "item",
       "pos": [
         8,
-        15,
+        14,
         8
       ],
       "slot": {
         "slot": "item",
-        "size": 6
+        "size": 5
       }
     },
     {
       "id": "fluid_in",
       "pos": [
-        5,
-        6,
-        -1.5
+        -4,
+        0.2,
+        6
       ],
       "slot": {
         "slot": "fluid_in",
         "size": 4,
-        "display": "upright",
+        "display": "flat",
         "ghost": [
           "minecraft:bucket",
           "minecraft:water_bucket",
@@ -51,22 +52,22 @@
     {
       "id": "fluid_out",
       "pos": [
-        11,
-        6,
-        -1.5
+        20,
+        0.2,
+        6
       ],
       "slot": {
         "slot": "fluid_out",
         "size": 4,
-        "display": "upright"
+        "display": "flat"
       }
     },
     {
       "id": "lid",
       "pos": [
-        8,
-        14,
-        8
+        23,
+        0,
+        12
       ],
       "collider": {
         "from": [
@@ -76,10 +77,51 @@
         ],
         "to": [
           8,
-          2.5,
-          -5.5
+          16,
+          8
         ]
+      },
+      "scale": [
+        0.75,
+        0.08,
+        0.75
+      ],
+      "visual": {
+        "block": "tfc:wood/planks/oak",
+        "anchor": [
+          8,
+          0,
+          8
+        ],
+        "lit_as_block": true
       }
+    },
+    {
+      "id": "opener",
+      "pos": [
+        8,
+        0,
+        8
+      ],
+      "collider": {
+        "from": [
+          -7,
+          0,
+          -7
+        ],
+        "to": [
+          7,
+          16,
+          7
+        ]
+      },
+      "hidden": true
     }
-  ]
+  ],
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  }
 }

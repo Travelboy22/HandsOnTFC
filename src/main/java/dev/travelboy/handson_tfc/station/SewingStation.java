@@ -70,42 +70,20 @@ public final class SewingStation {
         return HandsOnConfig.enabled("sewing_table") && Hands.mayOpen(player);
     }
 
-    /** A window on the container's own slots. */
-    private record Slots(SewingTableContainer menu, int start, int count) implements SlotStorage {
-        @Override
-        public int size() {
-            return count;
-        }
-
-        @Override
-        public ItemStack get(int index) {
-            return menu.getSlot(start + index).getItem();
-        }
-
-        @Override
-        public void set(int index, ItemStack stack) {
-            Slot slot = menu.getSlot(start + index);
-            slot.set(stack);
-            slot.setChanged();
-            // TFC counts the cloth and yarn in a slot listener, which runs on a broadcast.
-            menu.broadcastChanges();
-        }
-
-        @Override
-        public boolean mayPlace(int index, ItemStack stack) {
-            return menu.getSlot(start + index).mayPlace(stack);
-        }
-
-        @Override
-        public int limit(int index, ItemStack stack) {
-            return menu.getSlot(start + index).getMaxStackSize(stack);
-        }
-    }
-
     private static final class Logic implements StationLogic {
         private SewingTableContainer menu;
 
         Logic(StationContext station) {
+            // Bound from the start: TFC's container is made when the player comes, and until then the slots take nothing.
+            Runnable changed = () -> {
+                if (menu != null) {
+                    // TFC counts the cloth and yarn in a slot listener, which runs on a broadcast.
+                    menu.broadcastChanges();
+                }
+            };
+            station.state().bindSlots(YARN, new MenuSlots(() -> menu, SewingTableContainer.SLOT_YARN, 1, changed));
+            station.state().bindSlots(TOOL, new MenuSlots(() -> menu, SewingTableContainer.SLOT_TOOL, 1, changed));
+            station.state().bindSlots(CLOTH, new MenuSlots(() -> menu, SewingTableContainer.SLOT_INPUT_1, 2, changed));
         }
 
         @Override
@@ -114,9 +92,6 @@ public final class SewingStation {
                 return;
             }
             menu = SewingTableContainer.create(player.getInventory(), -1, ContainerLevelAccess.create(station.level(), station.pos()));
-            station.state().bindSlots(YARN, new Slots(menu, SewingTableContainer.SLOT_YARN, 1));
-            station.state().bindSlots(TOOL, new Slots(menu, SewingTableContainer.SLOT_TOOL, 1));
-            station.state().bindSlots(CLOTH, new Slots(menu, SewingTableContainer.SLOT_INPUT_1, 2));
             share(station);
         }
 

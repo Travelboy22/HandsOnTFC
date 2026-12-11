@@ -54,34 +54,13 @@ public final class ScribingStation {
         Diegesis.register(TYPE);
     }
 
-    private record Slots(ScribingTableContainer menu, int slot, Runnable changed) implements SlotStorage {
-        @Override
-        public int size() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack get(int index) {
-            return menu.getSlot(slot).getItem();
-        }
-
-        @Override
-        public void set(int index, ItemStack stack) {
-            menu.getSlot(slot).set(stack);
-            changed.run();
-        }
-
-        @Override
-        public boolean mayPlace(int index, ItemStack stack) {
-            return menu.getSlot(slot).mayPlace(stack);
-        }
-    }
-
     private static final class Logic implements StationLogic {
         private ScribingTableContainer menu;
         private String name = "";
 
         Logic(StationContext station) {
+            station.state().bindSlots(ITEM, new MenuSlots(() -> menu, 0, 1, () -> update(station)));
+            station.state().bindSlots(INK, new MenuSlots(() -> menu, 1, 1, () -> update(station)));
         }
 
         @Override
@@ -90,8 +69,6 @@ public final class ScribingStation {
                 return;
             }
             menu = new ScribingTableContainer(player.getInventory(), -1, ContainerLevelAccess.create(station.level(), station.pos()));
-            station.state().bindSlots(ITEM, new Slots(menu, 0, () -> update(station)));
-            station.state().bindSlots(INK, new Slots(menu, 1, () -> update(station)));
         }
 
         private void update(StationContext station) {

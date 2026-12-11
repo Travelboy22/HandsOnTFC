@@ -15,7 +15,8 @@
     "fov": 48
   },
   "interface": {
-    "hover_outline": true
+    "hover_outline": true,
+    "hide_player": true
   },
   "nodes": [
     {
@@ -260,7 +261,8 @@
         "size": 2.4,
         "ghost": [
           "minecraft:string"
-        ]
+        ],
+        "display": "flat"
       }
     },
     {
@@ -345,5 +347,11 @@
         ]
       }
     }
-  ]
+  ],
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  }
 }

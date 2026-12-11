@@ -15,7 +15,8 @@
     "fov": 50
   },
   "interface": {
-    "hover_outline": true
+    "hover_outline": true,
+    "hide_player": true
   },
   "inventory_drawer": {
     "side": "bottom",

@@ -1,15 +1,112 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's quern. The block is hidden while worked; base draws the quern, stone the handstone (TFC draws it as an item, at 11.3 px, scaled 1.25). handle is the zone the hand turns; input lies on the stone, output beside it where TFC lays the powder.",
-  "camera": {"position": [8, 36, -12], "target": [8, 10, 8], "fov": 50},
-  "interface": {"hover_outline": true},
+  "$comment": "TFC's quern. The block is hidden while worked; base draws the quern, stone the handstone (TFC draws it as an item, at 11.3 px, scaled 1.25). handle is the zone the hand turns; input lies on the stone, output on the right of the stone, where the flour comes out.",
+  "camera": {
+    "position": [
+      8,
+      34,
+      -6
+    ],
+    "target": [
+      8,
+      2,
+      9
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true,
+    "hide_player": true
+  },
   "nodes": [
-    {"id": "base", "pos": [8, 0, 8], "visual": {"block": "tfc:quern", "lit_as_block": true}, "pickable": false},
-    {"id": "stone", "pos": [8, 11.28, 8], "children": [
-      {"id": "handstone", "scale": 1.25, "visual": {"item": "tfc:handstone", "anchor": [8, 8, 8]}, "pickable": false}
-    ]},
-    {"id": "handle", "pos": [8, 11, 8], "strokes": true, "collider": {"from": [-7, 0, -7], "to": [7, 5, 7]}, "tooltip": "handson_tfc.quern.turn"},
-    {"id": "input", "pos": [8, 16.5, 8], "slot": {"slot": "input", "size": 5}},
-    {"id": "output", "pos": [8, 10, -3], "slot": {"slot": "output", "size": 5, "display": "upright"}}
-  ]
+    {
+      "id": "base",
+      "pos": [
+        8,
+        0,
+        8
+      ],
+      "visual": {
+        "block": "tfc:quern",
+        "lit_as_block": true
+      },
+      "pickable": false
+    },
+    {
+      "id": "stone",
+      "pos": [
+        8,
+        11.28,
+        8
+      ],
+      "children": [
+        {
+          "id": "handstone",
+          "scale": 1.25,
+          "visual": {
+            "item": "tfc:handstone",
+            "anchor": [
+              8,
+              8,
+              8
+            ]
+          },
+          "pickable": false
+        }
+      ]
+    },
+    {
+      "id": "handle",
+      "pos": [
+        8,
+        11,
+        8
+      ],
+      "strokes": true,
+      "collider": {
+        "from": [
+          -7,
+          0,
+          -7
+        ],
+        "to": [
+          7,
+          5,
+          7
+        ]
+      },
+      "tooltip": "handson_tfc.quern.turn"
+    },
+    {
+      "id": "input",
+      "pos": [
+        8,
+        16.5,
+        8
+      ],
+      "slot": {
+        "slot": "input",
+        "size": 4
+      }
+    },
+    {
+      "id": "output",
+      "pos": [
+        -3,
+        8,
+        8
+      ],
+      "slot": {
+        "slot": "output",
+        "size": 5,
+        "display": "flat"
+      }
+    }
+  ],
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  }
 }

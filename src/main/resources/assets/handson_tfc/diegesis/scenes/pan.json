@@ -4,18 +4,19 @@
   "camera": {
     "position": [
       8,
-      14,
+      18,
       -4
     ],
     "target": [
       8,
-      6,
-      8
+      5,
+      9
     ],
     "held_from": "hand"
   },
   "interface": {
-    "hover_outline": false
+    "hover_outline": false,
+    "hide_player": true
   },
   "nodes": [
     {
@@ -63,5 +64,11 @@
       },
       "tooltip": "handson_tfc.pan.swirl"
     }
-  ]
+  ],
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  }
 }

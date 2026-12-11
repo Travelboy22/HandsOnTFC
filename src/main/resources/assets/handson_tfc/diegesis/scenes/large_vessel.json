@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's large vessel, open at the top: its nine slots laid in its mouth, lid the click zone on the rim (seal or open).",
+  "$comment": "TFC's large vessel, open at the top: its nine slots laid in its mouth, lid lies beside it: a click seals it (and hides), a click on the sealed vessel opens it.",
   "camera": {
     "position": [
       8,
@@ -15,7 +15,8 @@
     "fov": 50
   },
   "interface": {
-    "hover_outline": true
+    "hover_outline": true,
+    "hide_player": true
   },
   "inventory_drawer": {
     "side": "bottom",
@@ -135,22 +136,57 @@
     {
       "id": "lid",
       "pos": [
+        22,
+        0,
+        12
+      ],
+      "collider": {
+        "from": [
+          -8,
+          0,
+          -8
+        ],
+        "to": [
+          8,
+          16,
+          8
+        ]
+      },
+      "scale": [
+        0.75,
+        0.08,
+        0.75
+      ],
+      "visual": {
+        "block": "tfc:wood/planks/oak",
+        "anchor": [
+          8,
+          0,
+          8
+        ],
+        "lit_as_block": true
+      }
+    },
+    {
+      "id": "opener",
+      "pos": [
         8,
-        14,
+        0,
         8
       ],
       "collider": {
         "from": [
           -6,
           0,
-          -7
+          -6
         ],
         "to": [
           6,
-          2,
-          -5
+          15,
+          6
         ]
-      }
+      },
+      "hidden": true
     }
   ]
 }

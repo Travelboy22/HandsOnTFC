@@ -23,13 +23,15 @@ import dev.travelboy.handson_tfc.station.AnvilStation;
 
 /**
  * The hand at the anvil. Each of TFC's eight techniques is a place on the anvil (a node named after the step); a click there
- * brings the hammer down and asks the server for that blow. The wooden scale behind the anvil shows TFC's work bar: the iron peg
+ * brings the hammer down and asks the server for that blow. The wooden scale beside the anvil (along z, work 0 at the horn end) shows TFC's work bar: the iron peg
  * is where the piece is, the copper peg the plan's target, and the three marks the plan's rules, green once they are met.
  */
 final class AnvilBehavior implements StationBehavior {
     /** The scale's length in scene pixels and its left end, for TFC's work from 0 to {@link ForgeStep#LIMIT}. */
     private static final float SCALE_FROM = 1.0F;
     private static final float SCALE_LENGTH = 14.0F;
+    /** The pegs stand on the board: scene pixels above the scale's root. */
+    private static final float PEG_HEIGHT = 1.8F;
     private static final String WORK_PEG = "work_peg";
     private static final String TARGET_PEG = "target_peg";
     private static final String HAMMER_HEAD = "hammer_blow";
@@ -107,13 +109,13 @@ final class AnvilBehavior implements StationBehavior {
         view.node(WORK_PEG).ifPresent(peg -> {
             peg.setVisible(forging != null);
             if (forging != null) {
-                peg.moveTo(along(forging.work()), 0.0F, 0.0F, 0.15F);
+                peg.moveTo(0.0F, PEG_HEIGHT, along(forging.work()), 0.15F);
             }
         });
         view.node(TARGET_PEG).ifPresent(peg -> {
             peg.setVisible(recipe != null);
             if (forging != null && recipe != null) {
-                peg.moveTo(along(forging.target()), 0.0F, 0.0F, 0.0F);
+                peg.moveTo(0.0F, PEG_HEIGHT, along(forging.target()), 0.0F);
             }
         });
         List<ForgeRule> rules = recipe == null ? List.of() : recipe.getRules();

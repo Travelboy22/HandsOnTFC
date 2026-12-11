@@ -13,13 +13,15 @@ import dev.travelboy.handson_tfc.station.BarrelStation;
 /** The lid: a click seals or opens the barrel. Its tooltip says which, and what the sealed barrel is making and for how long. */
 final class BarrelBehavior implements StationBehavior {
     private static final String LID = "lid";
+    /** The closed vessel itself: clicked, it opens. Shown only while sealed. */
+    private static final String OPENER = "opener";
 
     BarrelBehavior(StationView view) {
     }
 
     @Override
     public void onEvent(StationView view, SceneEvent event) {
-        if (event instanceof SceneEvent.Click click && click.button() == 0 && LID.equals(click.node())) {
+        if (event instanceof SceneEvent.Click click && click.button() == 0 && (LID.equals(click.node()) || OPENER.equals(click.node()))) {
             view.sendAction(BarrelStation.ACTION_SEAL, new net.minecraft.nbt.CompoundTag());
             view.playGesture("press");
         }
@@ -38,6 +40,15 @@ final class BarrelBehavior implements StationBehavior {
             }
         }
         final Component tooltip = text;
-        view.node(LID).ifPresent(node -> node.setTooltip(tooltip));
+        view.node(LID).ifPresent(node -> {
+            node.setVisible(!sealed);
+            node.setTooltip(tooltip);
+        });
+        // What lies inside is not seen through a closed lid.
+        view.node("item").ifPresent(node -> node.setVisible(!sealed));
+        view.node(OPENER).ifPresent(node -> {
+            node.setVisible(sealed);
+            node.setTooltip(tooltip);
+        });
     }
 }

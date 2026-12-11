@@ -4,18 +4,19 @@
   "camera": {
     "position": [
       8,
-      14,
+      20,
       -4
     ],
     "target": [
       8,
-      6,
-      8
+      5,
+      9
     ],
     "held_from": "hand"
   },
   "interface": {
-    "hover_outline": true
+    "hover_outline": true,
+    "hide_player": true
   },
   "nodes": [
     {
@@ -76,5 +77,11 @@
         "display": "floating"
       }
     }
-  ]
+  ],
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  }
 }

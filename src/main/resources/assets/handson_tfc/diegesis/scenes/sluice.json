@@ -15,7 +15,8 @@
     "fov": 50
   },
   "interface": {
-    "hover_outline": true
+    "hover_outline": true,
+    "hide_player": true
   },
   "nodes": [
     {
@@ -35,5 +36,11 @@
       },
       "tooltip": "handson_tfc.sluice.soil"
     }
-  ]
+  ],
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  }
 }

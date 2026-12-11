@@ -46,33 +46,11 @@ public final class SaladStation {
         Diegesis.register(TYPE);
     }
 
-    private record Slots(SaladContainer menu, Runnable changed) implements SlotStorage {
-        @Override
-        public int size() {
-            return 5;
-        }
-
-        @Override
-        public ItemStack get(int index) {
-            return menu.getSlot(SaladContainer.SLOT_INPUT_START + index).getItem();
-        }
-
-        @Override
-        public void set(int index, ItemStack stack) {
-            menu.getSlot(SaladContainer.SLOT_INPUT_START + index).set(stack);
-            changed.run();
-        }
-
-        @Override
-        public boolean mayPlace(int index, ItemStack stack) {
-            return menu.getSlot(SaladContainer.SLOT_INPUT_START + index).mayPlace(stack);
-        }
-    }
-
     private static final class Logic implements StationLogic {
         private SaladContainer menu;
 
         Logic(StationContext station) {
+            station.state().bindSlots(INPUT, new MenuSlots(() -> menu, SaladContainer.SLOT_INPUT_START, 5, () -> recompute(station)));
         }
 
         @Override
@@ -88,7 +66,6 @@ public final class SaladStation {
             if (player.getItemInHand(hand).isEmpty() && bowls.getItem() == held) {
                 player.setItemInHand(hand, held);
             }
-            station.state().bindSlots(INPUT, new Slots(menu, () -> recompute(station)));
             recompute(station);
         }
 

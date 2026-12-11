@@ -15,7 +15,8 @@
     "fov": 45
   },
   "interface": {
-    "hover_outline": false
+    "hover_outline": false,
+    "hide_player": true
   },
   "nodes": [
     {
@@ -40,5 +41,11 @@
       },
       "tooltip": "handson_tfc.scraping.knife"
     }
-  ]
+  ],
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  }
 }
