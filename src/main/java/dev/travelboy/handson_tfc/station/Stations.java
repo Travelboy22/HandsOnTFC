@@ -14,5 +14,6 @@ public final class Stations {
         MetalStations.register();
         CraftStations.register();
         StorageStations.register();
+        SewingStation.register();
     }
 }

@@ -12,6 +12,7 @@ import dev.travelboy.handson_tfc.station.FireStations;
 import dev.travelboy.handson_tfc.station.MetalStations;
 import dev.travelboy.handson_tfc.station.KnappingStation;
 import dev.travelboy.handson_tfc.station.QuernStation;
+import dev.travelboy.handson_tfc.station.SewingStation;
 import dev.travelboy.handson_tfc.station.StorageStations;
 
 /** Client setup: the looks and the hand of every station. */
@@ -37,5 +38,7 @@ public final class HandsOnTFCClient {
         DiegesisClient.registerBehavior(CraftStations.SCRAPING.id(), CraftBehaviors.Scraping::new);
         DiegesisClient.registerBehavior(StorageStations.LARGE_VESSEL.id(), LidBehavior::new);
         DiegesisClient.registerBehavior(StorageStations.POWDERKEG.id(), LidBehavior::new);
+        DiegesisClient.registerBehavior(SewingStation.ID, SewingBehavior::new);
+        DiegesisClient.addBook(SewingStation.ID, view -> new SewingBehavior.Book());
     }
 }

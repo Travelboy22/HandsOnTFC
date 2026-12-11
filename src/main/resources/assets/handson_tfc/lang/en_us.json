@@ -13,5 +13,9 @@
   "handson_tfc.loom.shuttle": "Draw the shuttle across",
   "handson_tfc.scraping.knife": "Hold and draw the knife over the hide",
   "handson_tfc.lid.seal": "Click the rim to seal",
-  "handson_tfc.lid.open": "Click the lid to open"
+  "handson_tfc.lid.open": "Click the lid to open",
+  "handson_tfc.sewing.pick_burlap": "Lay burlap",
+  "handson_tfc.sewing.pick_wool": "Lay wool",
+  "handson_tfc.sewing.pick_remove": "Unpick (or right click a square)",
+  "handson_tfc.sewing.pick_needle": "Stitch with the needle"
 }

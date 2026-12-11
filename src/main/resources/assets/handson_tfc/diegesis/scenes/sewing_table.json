@@ -1,0 +1,349 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's sewing table seen from above. square_0..31 are the 8x4 cloth squares and stitch_0..44 the 9x5 stitch points at their corners, as TFC numbers them (x fastest). pick_* are TFC's material buttons. yarn, tool and cloth_0/1 are TFC's slots, result its output. A pattern picked in the book shows faintly.",
+  "camera": {
+    "position": [
+      8,
+      34,
+      -6
+    ],
+    "target": [
+      8,
+      16,
+      7
+    ],
+    "fov": 48
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "square",
+      "pos": [
+        13.6,
+        16.05,
+        10.4
+      ],
+      "repeat": {
+        "count": [
+          8,
+          1,
+          4
+        ],
+        "step": [
+          -1.6,
+          0,
+          -1.6
+        ]
+      },
+      "scale": [
+        0.1,
+        0.01,
+        0.1
+      ],
+      "visual": {
+        "block": "minecraft:white_wool",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -7,
+          0,
+          -7
+        ],
+        "to": [
+          7,
+          40,
+          7
+        ]
+      }
+    },
+    {
+      "id": "stitch",
+      "pos": [
+        14.4,
+        16.25,
+        11.2
+      ],
+      "repeat": {
+        "count": [
+          9,
+          1,
+          5
+        ],
+        "step": [
+          -1.6,
+          0,
+          -1.6
+        ]
+      },
+      "scale": [
+        0.04,
+        0.02,
+        0.04
+      ],
+      "visual": {
+        "block": "minecraft:white_wool",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8,
+          0,
+          -8
+        ],
+        "to": [
+          8,
+          30,
+          8
+        ]
+      }
+    },
+    {
+      "id": "pick_burlap",
+      "pos": [
+        14.0,
+        16.2,
+        3.5
+      ],
+      "scale": 0.18,
+      "visual": {
+        "item": "tfc:burlap_cloth",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      },
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "collider": {
+        "from": [
+          -8,
+          -8,
+          -2
+        ],
+        "to": [
+          8,
+          8,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.sewing.pick_burlap"
+    },
+    {
+      "id": "pick_wool",
+      "pos": [
+        11.5,
+        16.2,
+        3.5
+      ],
+      "scale": 0.18,
+      "visual": {
+        "item": "tfc:wool_cloth",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      },
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "collider": {
+        "from": [
+          -8,
+          -8,
+          -2
+        ],
+        "to": [
+          8,
+          8,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.sewing.pick_wool"
+    },
+    {
+      "id": "pick_remove",
+      "pos": [
+        9.0,
+        16.2,
+        3.5
+      ],
+      "scale": 0.18,
+      "visual": {
+        "item": "minecraft:shears",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      },
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "collider": {
+        "from": [
+          -8,
+          -8,
+          -2
+        ],
+        "to": [
+          8,
+          8,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.sewing.pick_remove"
+    },
+    {
+      "id": "pick_needle",
+      "pos": [
+        6.5,
+        16.2,
+        3.5
+      ],
+      "scale": 0.18,
+      "visual": {
+        "item": "tfc:bone_needle",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      },
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "collider": {
+        "from": [
+          -8,
+          -8,
+          -2
+        ],
+        "to": [
+          8,
+          8,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.sewing.pick_needle"
+    },
+    {
+      "id": "yarn",
+      "pos": [
+        3,
+        16,
+        3.5
+      ],
+      "slot": {
+        "slot": "yarn",
+        "size": 2.4,
+        "ghost": [
+          "minecraft:string"
+        ]
+      }
+    },
+    {
+      "id": "tool",
+      "pos": [
+        0.6,
+        16,
+        3.5
+      ],
+      "slot": {
+        "slot": "tool",
+        "size": 2.4,
+        "ghost": [
+          "tfc:bone_needle"
+        ]
+      }
+    },
+    {
+      "id": "cloth_0",
+      "pos": [
+        3,
+        16,
+        1
+      ],
+      "slot": {
+        "slot": "cloth[0]",
+        "size": 2.4,
+        "ghost": [
+          "tfc:burlap_cloth",
+          "tfc:wool_cloth"
+        ]
+      }
+    },
+    {
+      "id": "cloth_1",
+      "pos": [
+        0.6,
+        16,
+        1
+      ],
+      "slot": {
+        "slot": "cloth[1]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "result",
+      "pos": [
+        1.6,
+        19,
+        8
+      ],
+      "output": {
+        "output": "result",
+        "size": 4
+      }
+    },
+    {
+      "id": "book_open",
+      "pos": [
+        24,
+        20,
+        8
+      ],
+      "rotation": [
+        -50,
+        30,
+        0
+      ],
+      "scale": 0.8,
+      "hidden": true,
+      "collider": {
+        "from": [
+          -5.3,
+          -0.4,
+          -3.9
+        ],
+        "to": [
+          5.3,
+          1.4,
+          3.9
+        ]
+      }
+    }
+  ]
+}

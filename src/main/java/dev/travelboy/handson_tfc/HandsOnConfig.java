@@ -31,6 +31,7 @@ public final class HandsOnConfig {
             {"powderkeg", "The powderkeg: lay the powder in, click the lid to seal or open it."},
             {"nest_box", "The nest box: take the eggs from the straw."},
             {"crate", "Crates: lay things in and take them out of the open crate."},
+            {"sewing_table", "The sewing table: lay cloth square by square and stitch the corners with the needle; patterns in the book."},
     };
 
     static {
