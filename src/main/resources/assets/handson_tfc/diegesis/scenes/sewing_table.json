@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's sewing table seen from above. square_0..31 are the 8x4 cloth squares and stitch_0..44 the 9x5 stitch points at their corners, as TFC numbers them (x fastest). pick_* are TFC's material buttons. yarn, tool and cloth_0/1 are TFC's slots, result its output. A pattern picked in the book shows faintly.",
+  "$comment": "TFC's sewing table seen from above (TFC's model has its own spool of thread on the right). square_0..31 are the 8x4 cloth squares and stitch_0..44 the 9x5 stitch points at their corners, as TFC numbers them (x fastest). pick_* are TFC's material buttons. cloth_0/1, yarn and tool are TFC's slots in a row along the front edge, result its output. A pattern picked in the book shows faintly.",
   "camera": {
     "position": [
       8,
@@ -252,25 +252,23 @@
     {
       "id": "yarn",
       "pos": [
-        3,
+        9,
         16,
-        3.5
+        1.2
       ],
       "slot": {
         "slot": "yarn",
         "size": 2.4,
-        "ghost": [
-          "minecraft:string"
-        ],
         "display": "flat"
-      }
+      },
+      "tooltip": "handson_tfc.sewing.yarn"
     },
     {
       "id": "tool",
       "pos": [
-        0.6,
+        6.5,
         16,
-        3.5
+        1.2
       ],
       "slot": {
         "slot": "tool",
@@ -283,9 +281,9 @@
     {
       "id": "cloth_0",
       "pos": [
-        3,
+        14,
         16,
-        1
+        1.2
       ],
       "slot": {
         "slot": "cloth[0]",
@@ -299,9 +297,9 @@
     {
       "id": "cloth_1",
       "pos": [
-        0.6,
+        11.5,
         16,
-        1
+        1.2
       ],
       "slot": {
         "slot": "cloth[1]",

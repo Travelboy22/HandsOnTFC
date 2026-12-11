@@ -22,5 +22,6 @@
   "handson_tfc.scribing.type": "Type its new name",
   "handson_tfc.sluice.soil": "Shovel soil onto the sluice",
   "handson_tfc.pan.swirl": "Hold and swirl the pan in circles",
-  "handson_tfc.blast_furnace.contents": "Ore %s, fuel %s, flux %s (holds %s)"
+  "handson_tfc.blast_furnace.contents": "Ore %s, fuel %s, flux %s (holds %s)",
+  "handson_tfc.sewing.yarn": "String for the stitches"
 }
