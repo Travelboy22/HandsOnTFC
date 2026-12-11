@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "A salad bowl held in front of the face. The bowl itself is the held stack (drawn large); input_0..4 are TFC's five salad slots in it; result floats beside it once TFC's container makes a salad.",
+  "camera": {
+    "position": [
+      8,
+      14,
+      -4
+    ],
+    "target": [
+      8,
+      6,
+      8
+    ],
+    "held_from": "hand"
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "bowl",
+      "pos": [
+        8,
+        4,
+        8
+      ],
+      "scale": 1.4,
+      "pickable": false,
+      "visual": {
+        "held": true,
+        "anchor": [
+          8,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "id": "input_0",
+      "pos": [
+        6,
+        6.5,
+        6
+      ],
+      "slot": {
+        "slot": "input[0]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "input_1",
+      "pos": [
+        10,
+        6.5,
+        6
+      ],
+      "slot": {
+        "slot": "input[1]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "input_2",
+      "pos": [
+        8,
+        6.5,
+        8
+      ],
+      "slot": {
+        "slot": "input[2]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "input_3",
+      "pos": [
+        6,
+        6.5,
+        10
+      ],
+      "slot": {
+        "slot": "input[3]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "input_4",
+      "pos": [
+        10,
+        6.5,
+        10
+      ],
+      "slot": {
+        "slot": "input[4]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "result",
+      "pos": [
+        2,
+        8,
+        8
+      ],
+      "output": {
+        "output": "result",
+        "size": 4
+      }
+    }
+  ]
+}
