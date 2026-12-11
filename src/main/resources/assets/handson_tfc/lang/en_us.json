@@ -9,5 +9,9 @@
   "handson_tfc.fire.fuel": "Drop logs into the fire",
   "handson_tfc.heat": "Heat: ",
   "handson_tfc.heat.cold": "Cold",
-  "handson_tfc.forge.bellows": "Pull down to pump the bellows"
+  "handson_tfc.forge.bellows": "Pull down to pump the bellows",
+  "handson_tfc.loom.shuttle": "Draw the shuttle across",
+  "handson_tfc.scraping.knife": "Hold and draw the knife over the hide",
+  "handson_tfc.lid.seal": "Click the rim to seal",
+  "handson_tfc.lid.open": "Click the lid to open"
 }

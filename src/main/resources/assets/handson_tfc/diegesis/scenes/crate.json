@@ -1,0 +1,460 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's crate opened: its 36 slots laid on its floor, six by six.",
+  "camera": {
+    "position": [
+      8,
+      34,
+      -4
+    ],
+    "target": [
+      8,
+      12,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  },
+  "nodes": [
+    {
+      "id": "items_0",
+      "pos": [
+        3,
+        12,
+        3
+      ],
+      "slot": {
+        "slot": "items[0]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_1",
+      "pos": [
+        5,
+        12,
+        3
+      ],
+      "slot": {
+        "slot": "items[1]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_2",
+      "pos": [
+        7,
+        12,
+        3
+      ],
+      "slot": {
+        "slot": "items[2]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_3",
+      "pos": [
+        9,
+        12,
+        3
+      ],
+      "slot": {
+        "slot": "items[3]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_4",
+      "pos": [
+        11,
+        12,
+        3
+      ],
+      "slot": {
+        "slot": "items[4]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_5",
+      "pos": [
+        13,
+        12,
+        3
+      ],
+      "slot": {
+        "slot": "items[5]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_6",
+      "pos": [
+        3,
+        12,
+        5
+      ],
+      "slot": {
+        "slot": "items[6]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_7",
+      "pos": [
+        5,
+        12,
+        5
+      ],
+      "slot": {
+        "slot": "items[7]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_8",
+      "pos": [
+        7,
+        12,
+        5
+      ],
+      "slot": {
+        "slot": "items[8]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_9",
+      "pos": [
+        9,
+        12,
+        5
+      ],
+      "slot": {
+        "slot": "items[9]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_10",
+      "pos": [
+        11,
+        12,
+        5
+      ],
+      "slot": {
+        "slot": "items[10]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_11",
+      "pos": [
+        13,
+        12,
+        5
+      ],
+      "slot": {
+        "slot": "items[11]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_12",
+      "pos": [
+        3,
+        12,
+        7
+      ],
+      "slot": {
+        "slot": "items[12]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_13",
+      "pos": [
+        5,
+        12,
+        7
+      ],
+      "slot": {
+        "slot": "items[13]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_14",
+      "pos": [
+        7,
+        12,
+        7
+      ],
+      "slot": {
+        "slot": "items[14]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_15",
+      "pos": [
+        9,
+        12,
+        7
+      ],
+      "slot": {
+        "slot": "items[15]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_16",
+      "pos": [
+        11,
+        12,
+        7
+      ],
+      "slot": {
+        "slot": "items[16]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_17",
+      "pos": [
+        13,
+        12,
+        7
+      ],
+      "slot": {
+        "slot": "items[17]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_18",
+      "pos": [
+        3,
+        12,
+        9
+      ],
+      "slot": {
+        "slot": "items[18]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_19",
+      "pos": [
+        5,
+        12,
+        9
+      ],
+      "slot": {
+        "slot": "items[19]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_20",
+      "pos": [
+        7,
+        12,
+        9
+      ],
+      "slot": {
+        "slot": "items[20]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_21",
+      "pos": [
+        9,
+        12,
+        9
+      ],
+      "slot": {
+        "slot": "items[21]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_22",
+      "pos": [
+        11,
+        12,
+        9
+      ],
+      "slot": {
+        "slot": "items[22]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_23",
+      "pos": [
+        13,
+        12,
+        9
+      ],
+      "slot": {
+        "slot": "items[23]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_24",
+      "pos": [
+        3,
+        12,
+        11
+      ],
+      "slot": {
+        "slot": "items[24]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_25",
+      "pos": [
+        5,
+        12,
+        11
+      ],
+      "slot": {
+        "slot": "items[25]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_26",
+      "pos": [
+        7,
+        12,
+        11
+      ],
+      "slot": {
+        "slot": "items[26]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_27",
+      "pos": [
+        9,
+        12,
+        11
+      ],
+      "slot": {
+        "slot": "items[27]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_28",
+      "pos": [
+        11,
+        12,
+        11
+      ],
+      "slot": {
+        "slot": "items[28]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_29",
+      "pos": [
+        13,
+        12,
+        11
+      ],
+      "slot": {
+        "slot": "items[29]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_30",
+      "pos": [
+        3,
+        12,
+        13
+      ],
+      "slot": {
+        "slot": "items[30]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_31",
+      "pos": [
+        5,
+        12,
+        13
+      ],
+      "slot": {
+        "slot": "items[31]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_32",
+      "pos": [
+        7,
+        12,
+        13
+      ],
+      "slot": {
+        "slot": "items[32]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_33",
+      "pos": [
+        9,
+        12,
+        13
+      ],
+      "slot": {
+        "slot": "items[33]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_34",
+      "pos": [
+        11,
+        12,
+        13
+      ],
+      "slot": {
+        "slot": "items[34]",
+        "size": 1.9
+      }
+    },
+    {
+      "id": "items_35",
+      "pos": [
+        13,
+        12,
+        13
+      ],
+      "slot": {
+        "slot": "items[35]",
+        "size": 1.9
+      }
+    }
+  ]
+}

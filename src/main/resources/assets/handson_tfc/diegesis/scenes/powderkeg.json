@@ -1,0 +1,192 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's powderkeg: twelve slots of powder in its mouth (TFC's 0..11), lid the click zone on the rim.",
+  "camera": {
+    "position": [
+      8,
+      36,
+      -8
+    ],
+    "target": [
+      8,
+      14,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  },
+  "nodes": [
+    {
+      "id": "items_0",
+      "pos": [
+        3.5,
+        15,
+        5
+      ],
+      "slot": {
+        "slot": "items[0]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_1",
+      "pos": [
+        6.5,
+        15,
+        5
+      ],
+      "slot": {
+        "slot": "items[1]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_2",
+      "pos": [
+        9.5,
+        15,
+        5
+      ],
+      "slot": {
+        "slot": "items[2]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_3",
+      "pos": [
+        12.5,
+        15,
+        5
+      ],
+      "slot": {
+        "slot": "items[3]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_4",
+      "pos": [
+        3.5,
+        15,
+        8
+      ],
+      "slot": {
+        "slot": "items[4]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_5",
+      "pos": [
+        6.5,
+        15,
+        8
+      ],
+      "slot": {
+        "slot": "items[5]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_6",
+      "pos": [
+        9.5,
+        15,
+        8
+      ],
+      "slot": {
+        "slot": "items[6]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_7",
+      "pos": [
+        12.5,
+        15,
+        8
+      ],
+      "slot": {
+        "slot": "items[7]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_8",
+      "pos": [
+        3.5,
+        15,
+        11
+      ],
+      "slot": {
+        "slot": "items[8]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_9",
+      "pos": [
+        6.5,
+        15,
+        11
+      ],
+      "slot": {
+        "slot": "items[9]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_10",
+      "pos": [
+        9.5,
+        15,
+        11
+      ],
+      "slot": {
+        "slot": "items[10]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "items_11",
+      "pos": [
+        12.5,
+        15,
+        11
+      ],
+      "slot": {
+        "slot": "items[11]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "lid",
+      "pos": [
+        8,
+        15,
+        8
+      ],
+      "collider": {
+        "from": [
+          -6,
+          0,
+          -7
+        ],
+        "to": [
+          6,
+          2,
+          -5
+        ]
+      }
+    }
+  ]
+}

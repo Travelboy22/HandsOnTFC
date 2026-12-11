@@ -7,10 +7,12 @@ import com.pockyl.diegesis.api.client.DiegesisClient;
 
 import dev.travelboy.handson_tfc.station.AnvilStation;
 import dev.travelboy.handson_tfc.station.BarrelStation;
+import dev.travelboy.handson_tfc.station.CraftStations;
 import dev.travelboy.handson_tfc.station.FireStations;
 import dev.travelboy.handson_tfc.station.MetalStations;
 import dev.travelboy.handson_tfc.station.KnappingStation;
 import dev.travelboy.handson_tfc.station.QuernStation;
+import dev.travelboy.handson_tfc.station.StorageStations;
 
 /** Client setup: the looks and the hand of every station. */
 public final class HandsOnTFCClient {
@@ -31,5 +33,9 @@ public final class HandsOnTFCClient {
                 MetalStations.CHARCOAL_FORGE, MetalStations.CRUCIBLE}) {
             DiegesisClient.registerBehavior(type.id(), HeatBehavior::new);
         }
+        DiegesisClient.registerBehavior(CraftStations.LOOM.id(), CraftBehaviors.Loom::new);
+        DiegesisClient.registerBehavior(CraftStations.SCRAPING.id(), CraftBehaviors.Scraping::new);
+        DiegesisClient.registerBehavior(StorageStations.LARGE_VESSEL.id(), LidBehavior::new);
+        DiegesisClient.registerBehavior(StorageStations.POWDERKEG.id(), LidBehavior::new);
     }
 }

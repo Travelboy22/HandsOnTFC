@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's nest box: four places in the straw (TFC's slots 0..3) where eggs are laid and taken.",
+  "camera": {
+    "position": [
+      8,
+      26,
+      -8
+    ],
+    "target": [
+      8,
+      5,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  },
+  "nodes": [
+    {
+      "id": "items_0",
+      "pos": [
+        5.5,
+        6,
+        5.5
+      ],
+      "slot": {
+        "slot": "items[0]",
+        "size": 4
+      }
+    },
+    {
+      "id": "items_1",
+      "pos": [
+        10.5,
+        6,
+        5.5
+      ],
+      "slot": {
+        "slot": "items[1]",
+        "size": 4
+      }
+    },
+    {
+      "id": "items_2",
+      "pos": [
+        5.5,
+        6,
+        10.5
+      ],
+      "slot": {
+        "slot": "items[2]",
+        "size": 4
+      }
+    },
+    {
+      "id": "items_3",
+      "pos": [
+        10.5,
+        6,
+        10.5
+      ],
+      "slot": {
+        "slot": "items[3]",
+        "size": 4
+      }
+    }
+  ]
+}

@@ -12,5 +12,7 @@ public final class Stations {
         BarrelStation.register();
         FireStations.register();
         MetalStations.register();
+        CraftStations.register();
+        StorageStations.register();
     }
 }

@@ -25,6 +25,12 @@ public final class HandsOnConfig {
             {"pot", "The pot: drop logs under it, drop up to five ingredients in. Water and soup stay TFC's bucket and bowl uses."},
             {"charcoal_forge", "The charcoal forge: charcoal into the bed, pieces into the coals, pump the bellows beside it by its handle."},
             {"crucible", "The crucible: drop what melts into its mouth, set a mold on the pouring spot to fill it."},
+            {"loom", "The loom: put the yarn or string on the beam, draw the shuttle across for each pass."},
+            {"scraping", "The soaked hide on a log: with a knife in hand, draw it over the hide to scrape it."},
+            {"large_vessel", "Large vessels: lay things in its mouth, click the lid to seal or open it."},
+            {"powderkeg", "The powderkeg: lay the powder in, click the lid to seal or open it."},
+            {"nest_box", "The nest box: take the eggs from the straw."},
+            {"crate", "Crates: lay things in and take them out of the open crate."},
     };
 
     static {

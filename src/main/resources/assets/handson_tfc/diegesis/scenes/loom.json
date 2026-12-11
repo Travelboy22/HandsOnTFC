@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's loom, from its front. recipe is the beam where yarn or string goes on (TFC's slot 0, filled up to the recipe's count), output the cloth (slot 1). shuttle is the stroke zone across the warp: drawn across, one pass.",
+  "camera": {
+    "position": [
+      8,
+      20,
+      -16
+    ],
+    "target": [
+      8,
+      10,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "recipe",
+      "pos": [
+        8,
+        14,
+        10
+      ],
+      "slot": {
+        "slot": "recipe",
+        "size": 4,
+        "display": "upright"
+      }
+    },
+    {
+      "id": "output",
+      "pos": [
+        8,
+        4,
+        4
+      ],
+      "slot": {
+        "slot": "output",
+        "size": 4,
+        "display": "upright"
+      }
+    },
+    {
+      "id": "shuttle",
+      "pos": [
+        8,
+        8,
+        8
+      ],
+      "strokes": true,
+      "collider": {
+        "from": [
+          -7,
+          -2,
+          -2
+        ],
+        "to": [
+          7,
+          2,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.loom.shuttle"
+    }
+  ]
+}
