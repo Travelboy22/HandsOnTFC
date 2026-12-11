@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's charcoal forge, a pit in the floor seen from above. fuel_0..4 lie in the coal bed (TFC's slots 0..4), input_0..4 are laid in the coals (5..9), extra_0..3 are TFC's extra slots on the rim (10..13, for vessels and molds). bellows_handle is pumped by pulling it down: it pushes the TFC bellows next to the forge.",
+  "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED: the forge has no facing and TFC draws its contents at fixed places). input_0..4 and extra_0..3 are hidden pads over the places TFC's renderer draws TFC's slots 5..13 (glowing with their heat); fuel_0..4 are TFC's fuel slots in a row along the near edge. bellows_handle is pulled down to push the TFC bellows next to the forge.",
   "camera": {
     "position": [
       8,
@@ -43,9 +43,9 @@
     {
       "id": "fuel_0",
       "pos": [
-        3.0,
+        2,
         15.2,
-        3
+        1.2
       ],
       "slot": {
         "slot": "fuel[0]",
@@ -58,9 +58,9 @@
     {
       "id": "fuel_1",
       "pos": [
-        5.5,
+        5,
         15.2,
-        3
+        1.2
       ],
       "slot": {
         "slot": "fuel[1]",
@@ -73,9 +73,9 @@
     {
       "id": "fuel_2",
       "pos": [
-        8.0,
+        8,
         15.2,
-        3
+        1.2
       ],
       "slot": {
         "slot": "fuel[2]",
@@ -88,9 +88,9 @@
     {
       "id": "fuel_3",
       "pos": [
-        10.5,
+        11,
         15.2,
-        3
+        1.2
       ],
       "slot": {
         "slot": "fuel[3]",
@@ -103,9 +103,9 @@
     {
       "id": "fuel_4",
       "pos": [
-        13.0,
+        14,
         15.2,
-        3
+        1.2
       ],
       "slot": {
         "slot": "fuel[4]",
@@ -118,109 +118,127 @@
     {
       "id": "input_0",
       "pos": [
-        3.0,
-        15.6,
-        8
+        4,
+        15.2,
+        4
       ],
       "slot": {
         "slot": "input[0]",
-        "size": 2.4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "input_1",
       "pos": [
-        5.5,
-        15.6,
-        8
+        4,
+        15.2,
+        12
       ],
       "slot": {
         "slot": "input[1]",
-        "size": 2.4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "input_2",
       "pos": [
-        8.0,
-        15.6,
-        8
+        12,
+        15.2,
+        4
       ],
       "slot": {
         "slot": "input[2]",
-        "size": 2.4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "input_3",
       "pos": [
-        10.5,
-        15.6,
-        8
+        12,
+        15.2,
+        12
       ],
       "slot": {
         "slot": "input[3]",
-        "size": 2.4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "input_4",
       "pos": [
-        13.0,
-        15.6,
+        8,
+        15.2,
         8
       ],
       "slot": {
         "slot": "input[4]",
-        "size": 2.4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "extra_0",
       "pos": [
-        4.0,
-        15.6,
-        13
+        12.8,
+        15.2,
+        14.4
       ],
       "slot": {
         "slot": "extra[0]",
-        "size": 2.4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "extra_1",
       "pos": [
-        6.7,
-        15.6,
-        13
+        9.6,
+        15.2,
+        14.4
       ],
       "slot": {
         "slot": "extra[1]",
-        "size": 2.4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "extra_2",
       "pos": [
-        9.4,
-        15.6,
-        13
+        6.4,
+        15.2,
+        14.4
       ],
       "slot": {
         "slot": "extra[2]",
-        "size": 2.4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "extra_3",
       "pos": [
-        12.100000000000001,
-        15.6,
-        13
+        3.2,
+        15.2,
+        14.4
       ],
       "slot": {
         "slot": "extra[3]",
-        "size": 2.4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {

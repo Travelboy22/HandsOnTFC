@@ -53,6 +53,15 @@ public final class Device {
 
     public static StationType build(String name, Supplier<? extends Collection<? extends Block>> blocks, Class<? extends InventoryBlockEntity<?>> type,
                                     List<Group> groups, Opens opens, StationLogic.Factory extra) {
+        return build(name, blocks, type, groups, opens, extra, StationType.Orientation.AUTO);
+    }
+
+    /**
+     * As above, with the scene's orientation: {@code FIXED} for a block without a facing whose TFC renderer draws its contents at
+     * fixed places in the world (the forge), so the scene's pads lie over what TFC draws whichever side the player comes from.
+     */
+    public static StationType build(String name, Supplier<? extends Collection<? extends Block>> blocks, Class<? extends InventoryBlockEntity<?>> type,
+                                    List<Group> groups, Opens opens, StationLogic.Factory extra, StationType.Orientation orientation) {
         ResourceLocation id = HandsOnTFC.id(name);
         StationSchema.Builder schema = StationSchema.builder();
         for (Group group : groups) {
@@ -63,6 +72,7 @@ public final class Device {
                 .blocks(blocks)
                 .schema(schema.build())
                 .logic(context -> new Logic(context, groups, extra == null ? null : extra.create(context)))
+                .orientation(orientation)
                 .openWhen((player, pos, state) -> {
                     if (!HandsOnConfig.enabled(name) || !Hands.mayOpen(player)) {
                         return false;

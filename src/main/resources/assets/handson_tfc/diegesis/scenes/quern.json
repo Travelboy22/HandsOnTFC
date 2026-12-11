@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's quern. The block is hidden while worked; base draws the quern, stone the handstone (TFC draws it as an item, at 11.3 px, scaled 1.25). handle is the zone the hand turns; input lies on the stone, output on the right of the stone, where the flour comes out.",
+  "$comment": "TFC's quern, in the world's own frame (orientation FIXED: the quern has no facing). The block is hidden while worked; base draws the quern, stone the handstone (TFC draws it as an item, at 11.3 px, scaled 1.25). handle is the zone the hand turns; input lies on the stone; output is a hidden pad over the edge where TFC's renderer stands the flour.",
   "camera": {
     "position": [
       8,
@@ -92,14 +92,15 @@
     {
       "id": "output",
       "pos": [
-        -3,
-        8,
-        8
+        2,
+        10,
+        5
       ],
       "slot": {
         "slot": "output",
-        "size": 5,
-        "display": "flat"
+        "size": 4,
+        "display": "hidden",
+        "counts": "hover"
       }
     }
   ],

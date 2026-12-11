@@ -33,7 +33,7 @@ public final class MetalStations {
             List.of(Device.Group.of(FUEL, CharcoalForgeBlockEntity.SLOT_FUEL_MIN, 5),
                     Device.Group.of(INPUT, CharcoalForgeBlockEntity.SLOT_INPUT_MIN, 5),
                     Device.Group.of(EXTRA, CharcoalForgeBlockEntity.SLOT_EXTRA_MIN, 4)),
-            null, BellowsLogic::new);
+            null, BellowsLogic::new, StationType.Orientation.FIXED);
 
     public static final StationType CRUCIBLE = Device.build("crucible", Device.blocks(TFCBlocks.CRUCIBLE), CrucibleBlockEntity.class,
             List.of(Device.Group.of(INPUT, CrucibleBlockEntity.SLOT_INPUT_START, 9),
