@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's filled pan held in front of the face, over the water. pan is the held stack, turned by the code as it is swirled; water is the stroke zone over it.",
+  "camera": {
+    "position": [
+      8,
+      14,
+      -4
+    ],
+    "target": [
+      8,
+      6,
+      8
+    ],
+    "held_from": "hand"
+  },
+  "interface": {
+    "hover_outline": false
+  },
+  "nodes": [
+    {
+      "id": "pan",
+      "pos": [
+        8,
+        4,
+        8
+      ],
+      "children": [
+        {
+          "id": "pan_look",
+          "scale": 1.4,
+          "pickable": false,
+          "visual": {
+            "held": true,
+            "anchor": [
+              8,
+              8,
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "pos": [
+        8,
+        6,
+        8
+      ],
+      "strokes": true,
+      "collider": {
+        "from": [
+          -7,
+          -1,
+          -7
+        ],
+        "to": [
+          7,
+          1,
+          7
+        ]
+      },
+      "tooltip": "handson_tfc.pan.swirl"
+    }
+  ]
+}

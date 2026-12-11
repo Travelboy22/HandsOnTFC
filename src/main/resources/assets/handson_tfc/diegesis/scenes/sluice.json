@@ -1,0 +1,39 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "The upper block of TFC's sluice. soil is the drop zone on its head: each click shovels a handful into TFC's soil slots (one item each), which TFC washes once water runs through.",
+  "camera": {
+    "position": [
+      8,
+      30,
+      -12
+    ],
+    "target": [
+      8,
+      10,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "soil",
+      "drop_zone": "soil",
+      "collider": {
+        "from": [
+          2,
+          8,
+          2
+        ],
+        "to": [
+          14,
+          16,
+          14
+        ]
+      },
+      "tooltip": "handson_tfc.sluice.soil"
+    }
+  ]
+}

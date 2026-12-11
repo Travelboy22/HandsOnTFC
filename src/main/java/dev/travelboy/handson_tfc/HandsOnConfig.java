@@ -34,6 +34,8 @@ public final class HandsOnConfig {
             {"sewing_table", "The sewing table: lay cloth square by square and stitch the corners with the needle; patterns in the book."},
             {"salad", "Salads: right click with a bowl, drop up to five foods into it, take the salad. Sneak for TFC's screen."},
             {"scribing_table", "The scribing table: lay the item and ink, type the new name, take the named item."},
+            {"sluice", "The sluice: shovel soil onto its head by hand, a handful per click."},
+            {"pan", "The gold pan: right click with a filled pan standing in water, then swirl it in circles."},
     };
 
     static {
