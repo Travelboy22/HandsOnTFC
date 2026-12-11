@@ -69,9 +69,9 @@ public final class BarrelStation {
     private static final class Logic implements StationLogic {
         Logic(StationContext station) {
             if (station.blockEntity() instanceof BarrelBlockEntity barrel) {
-                station.state().bindSlots(ITEM, new HandlerSlots(barrel.getInventory(), BarrelBlockEntity.SLOT_ITEM, 1, barrel::setAndUpdateSlots));
-                station.state().bindSlots(FLUID_IN, new HandlerSlots(barrel.getInventory(), BarrelBlockEntity.SLOT_FLUID_CONTAINER_IN, 1, barrel::setAndUpdateSlots));
-                station.state().bindSlots(FLUID_OUT, new HandlerSlots(barrel.getInventory(), BarrelBlockEntity.SLOT_FLUID_CONTAINER_OUT, 1, barrel::setAndUpdateSlots));
+                station.state().bindSlots(ITEM, new HandlerSlots(barrel.getInventory(), barrel, BarrelBlockEntity.SLOT_ITEM, 1, barrel::setAndUpdateSlots, false));
+                station.state().bindSlots(FLUID_IN, new HandlerSlots(barrel.getInventory(), barrel, BarrelBlockEntity.SLOT_FLUID_CONTAINER_IN, 1, barrel::setAndUpdateSlots, false));
+                station.state().bindSlots(FLUID_OUT, new HandlerSlots(barrel.getInventory(), barrel, BarrelBlockEntity.SLOT_FLUID_CONTAINER_OUT, 1, barrel::setAndUpdateSlots, true));
             }
         }
 

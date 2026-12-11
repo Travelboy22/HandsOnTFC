@@ -28,8 +28,9 @@ import dev.travelboy.handson_tfc.HandsOnTFC;
  * A station over a TFC device whose work is all in its inventory (a firepit, a forge, a crucible, a vessel): every slot group is a
  * window on a range of TFC's own slots, checked by TFC's own {@code isItemValid}, so TFC ticks, heats, cooks and melts as always.
  * <p>
- * Who opens it: a player who does not sneak, with an empty hand or with something one of the station's slots takes. Anything else in
- * the hand (a firestarter, a bucket, a bowl, a tool) gets TFC's own use of the block, so those keep working as TFC made them.
+ * Who opens it: a player who does not sneak, with an empty hand or with something one of the station's slots takes that is no tool.
+ * Anything else in the hand (a firestarter, a torch, a bucket, a bowl, a tool) gets TFC's own use of the block, so those keep working
+ * as TFC made them: a pot takes any item as an ingredient, but a firestarter must still light the fire under it.
  */
 public final class Device {
     /** One slot group: {@code count} TFC slots from {@code start}; {@code takeOnly} for outputs. */
@@ -82,7 +83,7 @@ public final class Device {
                         return false;
                     }
                     ItemStack hand = player.getMainHandItem();
-                    return hand.isEmpty() || takes((InventoryBlockEntity<?>) be, groups, hand);
+                    return hand.isEmpty() || (!Hands.isTool(hand) && takes((InventoryBlockEntity<?>) be, groups, hand));
                 });
         return builder.build();
     }
@@ -94,7 +95,7 @@ public final class Device {
                 continue;
             }
             for (int i = group.start(); i < group.start() + group.count(); i++) {
-                if (device.getInventory().isItemValid(i, stack)) {
+                if (device.getInventory().isItemValid(i, stack) && device.isItemValid(i, stack)) {
                     return true;
                 }
             }
@@ -110,8 +111,8 @@ public final class Device {
             this.extra = extra == null ? StationLogic.NONE : extra;
             if (station.blockEntity() instanceof InventoryBlockEntity<?> device) {
                 for (Group group : groups) {
-                    station.state().bindSlots(group.name(),
-                            new HandlerSlots(device.getInventory(), group.start(), group.count(), device::setAndUpdateSlots));
+                    station.state().bindSlots(group.name(), new HandlerSlots(device.getInventory(), device, group.start(), group.count(),
+                            device::setAndUpdateSlots, group.takeOnly()));
                 }
             }
         }

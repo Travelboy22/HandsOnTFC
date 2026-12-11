@@ -29,3 +29,6 @@ Thumbs.db
 build.log
 gametest.log
 mcp-client.log
+
+# GameTest runs
+/run-gametest/

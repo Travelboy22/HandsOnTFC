@@ -29,9 +29,9 @@ final class QuernLogic implements StationLogic {
     QuernLogic(StationContext station) {
         if (station.blockEntity() instanceof QuernBlockEntity quern) {
             station.state().bindSlots(QuernStation.INPUT,
-                    new HandlerSlots(quern.getInventory(), QuernBlockEntity.SLOT_INPUT, 1, quern::setAndUpdateSlots));
+                    new HandlerSlots(quern.getInventory(), quern, QuernBlockEntity.SLOT_INPUT, 1, quern::setAndUpdateSlots, false));
             station.state().bindSlots(QuernStation.OUTPUT,
-                    new HandlerSlots(quern.getInventory(), QuernBlockEntity.SLOT_OUTPUT, 1, quern::setAndUpdateSlots));
+                    new HandlerSlots(quern.getInventory(), quern, QuernBlockEntity.SLOT_OUTPUT, 1, quern::setAndUpdateSlots, true));
         }
     }
 

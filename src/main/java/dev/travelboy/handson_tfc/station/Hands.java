@@ -1,6 +1,10 @@
 package dev.travelboy.handson_tfc.station;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.Tags;
 
 import net.dries007.tfc.common.TFCTags;
 
@@ -15,5 +19,15 @@ public final class Hands {
      */
     public static boolean mayOpen(Player player) {
         return !player.isSecondaryUseActive() && !player.getMainHandItem().is(TFCTags.Items.TOOLS_PROPICK);
+    }
+
+    /**
+     * A tool, whose use on a device is TFC's own: anything that wears (a firestarter, flint and steel, a knife), anything tagged a tool,
+     * a torch, a fire charge, or a fluid container (a bucket or a jug fills and empties devices by TFC's own use). A device station
+     * never opens for one, even where a slot would take it: a pot takes any ingredient.
+     */
+    public static boolean isTool(ItemStack stack) {
+        return stack.isDamageableItem() || stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM) != null || stack.is(Tags.Items.TOOLS) || stack.is(Items.FIRE_CHARGE)
+                || BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equals("torch");
     }
 }

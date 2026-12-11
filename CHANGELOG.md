@@ -1,3 +1,21 @@
+# Hands-On TerraFirmaCraft 1.0.1 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- A firestarter, torch, flint and steel, bucket, jug or any other tool or fluid container in hand no longer opens a device station (firepit, grill, pot, forge, crucible and the rest). It gets TFC's own use again: lighting the fire, filling the pot. Before, the pot took any of them as an ingredient and opened its station instead.
+- The blast furnace's tuyere slot, and every other device slot, now also follows the slot rules TFC keeps on the block entity. Before, the tuyere slot took any item.
+- Output slots (quern flour, barrel's returned container, firepit outputs, mold table casts) refuse items in the slot storage itself, not only in the station's rules.
+
+## Tests
+
+- 20 GameTests (`gradlew runGameTestServer`, dev only, not in the jar). They run every station's own logic on real TFC blocks, with full crafts where the station drives one:
+  - quern flour with handstone wear;
+  - a copper sheet forged blow by blow by TFC's rules, and a weld;
+  - a stone knife head, wool cloth over 16 loom passes, a scraped hide;
+  - a creeper banner pattern sewn, a named item at the scribing table;
+  - salads from bowls in hand, a panned deposit, a barrel filled from a bucket and sealed;
+  - plus the config switches, the prospector's pick and sneak rules, and items given back on leaving.
+
 # Hands-On TerraFirmaCraft 1.0.0 (Minecraft 1.21.1, NeoForge)
 
 First release. A fork of Hands-On Fishing by Pocky (MIT), rebuilt for TerraFirmaCraft 4.2.16 on Pocky's Diegesis library.

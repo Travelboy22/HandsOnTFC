@@ -24,7 +24,7 @@ final class AnvilLogic implements StationLogic {
     }
 
     private static void bind(StationContext station, AnvilBlockEntity anvil, String group, int slot) {
-        station.state().bindSlots(group, new HandlerSlots(anvil.getInventory(), slot, 1, anvil::setAndUpdateSlots));
+        station.state().bindSlots(group, new HandlerSlots(anvil.getInventory(), anvil, slot, 1, anvil::setAndUpdateSlots, false));
     }
 
     @Override

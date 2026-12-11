@@ -9,6 +9,14 @@ base.archivesName = mod_id
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets {
+    // Dev-only GameTests (runGameTestServer): every station's logic driven headless on real TFC blocks. Never in the mod jar.
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
 repositories {
     // TerraFirmaCraft and Patchouli come from Modrinth's maven
     exclusiveContent {
@@ -36,6 +44,7 @@ dependencies {
 
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo sourceSets.gametest
 
     parchment {
         mappingsVersion = project.parchment_mappings_version
@@ -45,12 +54,19 @@ neoForge {
     runs {
         client { client() }
         server { server(); programArgument '--nogui'; gameDirectory = project.file('run-server') }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('run-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'handson_tfc'
+        }
         configureEach { logLevel = org.slf4j.event.Level.INFO }
     }
 
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
         }
     }
 }
