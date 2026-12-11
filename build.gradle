@@ -17,6 +17,12 @@ sourceSets {
     }
 }
 
+configurations {
+    localRuntime
+    // On the dev client's classpath only, never a dependency of the published mod
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 repositories {
     // TerraFirmaCraft and Patchouli come from Modrinth's maven
     exclusiveContent {
@@ -40,6 +46,9 @@ dependencies {
     implementation "maven.modrinth:patchouli:${patchouli_version}"
     // Diegesis: required. The stations, scenes, camera and input are the library's.
     implementation "curse.maven:diegesis-1790227:${diegesis_file}"
+
+    // Dev client only: Carry On, as TerraFormaRoma has it, to check its sneak pick-up still works beside the stations
+    localRuntime "maven.modrinth:carry-on:${carryon_version}"
 }
 
 neoForge {
