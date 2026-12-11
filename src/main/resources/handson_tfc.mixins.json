@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.travelboy.handson_tfc.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "QuernBlockEntityAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

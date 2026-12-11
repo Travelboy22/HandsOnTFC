@@ -1,3 +1,69 @@
 plugins {
-    id 'net.neoforged.moddev' version '2.0.148' apply false
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
 }
+
+version = "${mod_version}+${minecraft_version}"
+group = 'dev.travelboy.handson_tfc'
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    // TerraFirmaCraft and Patchouli come from Modrinth's maven
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    // Diegesis (Pocky's library for in-world stations) comes from CurseForge through Cursemaven
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+    exclusiveContent {
+        forRepository { maven { name = 'ParchmentMC'; url = 'https://maven.parchmentmc.org/' } }
+        filter { includeGroup 'org.parchmentmc.data' }
+    }
+}
+
+dependencies {
+    // TerraFirmaCraft: required. Every recipe, timer and rule stays TFC's own.
+    implementation "maven.modrinth:terrafirmacraft:${tfc_version}"
+    implementation "maven.modrinth:patchouli:${patchouli_version}"
+    // Diegesis: required. The stations, scenes, camera and input are the library's.
+    implementation "curse.maven:diegesis-1790227:${diegesis_file}"
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui'; gameDirectory = project.file('run-server') }
+        configureEach { logLevel = org.slf4j.event.Level.INFO }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def props = [mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.named('jar', Jar) {
+    // Pocky's MIT license travels with the jar, as it asks
+    from(rootProject.file('LICENSE')) { rename { "LICENSE_${mod_id}" } }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

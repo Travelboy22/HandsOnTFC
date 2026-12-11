@@ -1,0 +1,90 @@
+package dev.travelboy.handson_tfc.client;
+
+import java.util.Optional;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
+
+import com.pockyl.diegesis.api.client.StationBehavior;
+import com.pockyl.diegesis.api.client.StationView;
+import com.pockyl.diegesis.api.event.SceneEvent;
+import com.pockyl.diegesis.api.state.StationState;
+import org.joml.Vector3f;
+
+import dev.travelboy.handson_tfc.station.QuernStation;
+
+/**
+ * The hand at the quern: while the button is held on the handle, the handstone follows the cursor round its middle. Only the
+ * forward way grinds (the way TFC's stone turns); the degrees go to the server a few times a second.
+ */
+final class QuernBehavior implements StationBehavior {
+    /** The stone's middle and its top, scene pixels. */
+    private static final float MIDDLE = 8.0F;
+    private static final float TOP = 14.0F;
+    private static final String STONE = "stone";
+    private static final String HANDLE = "handle";
+    /** A hand cannot turn more than this in one frame; a jump of the cursor is not a turn. */
+    private static final float MOST_PER_FRAME = 40.0F;
+
+    private boolean turning;
+    private float lastCursor = Float.NaN;
+    private float angle;
+    private float unsent;
+
+    QuernBehavior(StationView view) {
+    }
+
+    @Override
+    public void onEvent(StationView view, SceneEvent event) {
+        if (event instanceof SceneEvent.Stroke stroke && HANDLE.equals(stroke.node())) {
+            switch (stroke.phase()) {
+                case START -> {
+                    turning = true;
+                    lastCursor = Float.NaN;
+                }
+                case END -> turning = false;
+                default -> {
+                }
+            }
+        }
+    }
+
+    @Override
+    public void frame(StationView view, float deltaSeconds) {
+        if (turning) {
+            Optional<Vector3f> cursor = view.cursorOn(TOP);
+            if (cursor.isPresent()) {
+                float now = (float) Math.toDegrees(Mth.atan2(cursor.get().z() - MIDDLE, cursor.get().x() - MIDDLE));
+                if (!Float.isNaN(lastCursor)) {
+                    float step = Mth.wrapDegrees(now - lastCursor);
+                    // The stone turns one way: counter-clockwise seen from above, as TFC turns it.
+                    if (step > 0.0F) {
+                        step = Math.min(step, MOST_PER_FRAME);
+                        angle = (angle + step) % 360.0F;
+                        unsent += step;
+                    }
+                }
+                lastCursor = now;
+            }
+        }
+        view.node(STONE).ifPresent(node -> node.rotateTo(0.0F, -angle, 0.0F, 0.0F));
+    }
+
+    @Override
+    public void tick(StationView view) {
+        if (unsent >= 1.0F) {
+            CompoundTag data = new CompoundTag();
+            data.putFloat(QuernStation.DEGREES, Math.min(unsent, 60.0F));
+            view.sendAction(QuernStation.ACTION_TURN, data);
+            unsent = Math.max(0.0F, unsent - 60.0F);
+        }
+    }
+
+    @Override
+    public void onStateChanged(StationView view, StationState.Changes changes) {
+        // Someone else turning it: follow the server's angle.
+        if (!view.isFocused() && changes.data()) {
+            angle = view.state().data().getFloat(QuernStation.ANGLE);
+        }
+    }
+}

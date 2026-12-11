@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "A TFC anvil, worked from its front. The face is about 10 px up. main is the piece being forged, second the piece welded onto it, hammer and flux are TFC's own slots. The eight technique zones (named after TFC's ForgeStep) sit round the face: the three hits across its middle, draw and punch at the far edge, bend on the horn end (+x), upset and shrink at the near edge. The scale behind the anvil is TFC's work bar: work_peg (iron) is the piece's work, target_peg (copper) the plan's target, rule_0..2 the plan's rules.",
+  "camera": {"position": [8, 30, -14], "target": [8, 10, 7], "fov": 52},
+  "interface": {"hover_outline": true},
+  "player": {
+    "gestures": {"hammer": {"pose": "strike"}},
+    "poses": {"strike": {"right_arm": [-150, 0, 0]}}
+  },
+  "nodes": [
+    {"id": "main", "pos": [8, 10.2, 8], "slot": {"slot": "main", "size": 5}},
+    {"id": "second", "pos": [12, 10.2, 8], "slot": {"slot": "second", "size": 3.5}},
+    {"id": "hammer", "pos": [2.5, 10.2, 3], "slot": {"slot": "hammer", "size": 3.5, "ghost": ["#c:tools/hammer"]}},
+    {"id": "flux", "pos": [13.5, 10.2, 3], "slot": {"slot": "flux", "size": 3.5, "ghost": ["#tfc:welding_flux"]}},
+
+    {"id": "hit_light", "pos": [5, 10, 6], "collider": {"from": [-1.2, 0, -1.2], "to": [1.2, 1, 1.2]}, "tooltip": "tfc.enum.forgestep.hit_light"},
+    {"id": "hit_medium", "pos": [8, 10, 5.2], "collider": {"from": [-1.2, 0, -1.2], "to": [1.2, 1, 1.2]}, "tooltip": "tfc.enum.forgestep.hit_medium"},
+    {"id": "hit_hard", "pos": [11, 10, 6], "collider": {"from": [-1.2, 0, -1.2], "to": [1.2, 1, 1.2]}, "tooltip": "tfc.enum.forgestep.hit_hard"},
+    {"id": "draw", "pos": [5, 10, 11], "collider": {"from": [-1.2, 0, -1.2], "to": [1.2, 1, 1.2]}, "tooltip": "tfc.enum.forgestep.draw"},
+    {"id": "punch", "pos": [11, 10, 11], "collider": {"from": [-1.2, 0, -1.2], "to": [1.2, 1, 1.2]}, "tooltip": "tfc.enum.forgestep.punch"},
+    {"id": "bend", "pos": [15, 10, 8], "collider": {"from": [-1.2, 0, -1.5], "to": [1.2, 1, 1.5]}, "tooltip": "tfc.enum.forgestep.bend"},
+    {"id": "upset", "pos": [1, 10, 8], "collider": {"from": [-1.2, 0, -1.5], "to": [1.2, 1, 1.5]}, "tooltip": "tfc.enum.forgestep.upset"},
+    {"id": "shrink", "pos": [8, 10, 12.5], "collider": {"from": [-1.2, 0, -1.2], "to": [1.2, 1, 1.2]}, "tooltip": "tfc.enum.forgestep.shrink"},
+    {"id": "weld", "pos": [12, 11.5, 8], "collider": {"from": [-1.5, 0, -1.5], "to": [1.5, 1.5, 1.5]}, "tooltip": "handson_tfc.anvil.weld"},
+
+    {"id": "hammer_blow", "pos": [8, 16, 8], "hidden": true, "pickable": false, "scale": 0.6,
+     "visual": {"item": "tfc:metal/hammer/wrought_iron", "anchor": [8, 2, 8]}},
+
+    {"id": "scale", "pos": [0.5, 10, 17], "children": [
+      {"id": "scale_board", "pos": [8, 0, 0], "scale": [1.0, 0.12, 0.12], "pickable": false,
+       "visual": {"block": "tfc:wood/planks/oak", "anchor": [8, 0, 8], "lit_as_block": true}},
+      {"id": "work_peg", "pos": [1, 2, 0], "hidden": true, "pickable": false, "scale": [0.08, 0.2, 0.08],
+       "visual": {"block": "minecraft:iron_block", "anchor": [8, 0, 8]}},
+      {"id": "target_peg", "pos": [1, 2, 0], "hidden": true, "pickable": false, "scale": [0.08, 0.2, 0.08],
+       "visual": {"block": "minecraft:copper_block", "anchor": [8, 0, 8]}},
+      {"id": "rule_0", "pos": [5, 2.5, -1], "hidden": true, "scale": 0.12, "collider": {"from": [-8, 0, -8], "to": [8, 16, 8]},
+       "visual": {"block": "minecraft:white_wool", "anchor": [8, 0, 8]}},
+      {"id": "rule_1", "pos": [8, 2.5, -1], "hidden": true, "scale": 0.12, "collider": {"from": [-8, 0, -8], "to": [8, 16, 8]},
+       "visual": {"block": "minecraft:white_wool", "anchor": [8, 0, 8]}},
+      {"id": "rule_2", "pos": [11, 2.5, -1], "hidden": true, "scale": 0.12, "collider": {"from": [-8, 0, -8], "to": [8, 16, 8]},
+       "visual": {"block": "minecraft:white_wool", "anchor": [8, 0, 8]}}
+    ]},
+
+    {"id": "book_open", "pos": [24, 20, 8], "rotation": [-50, 30, 0], "scale": 0.8, "hidden": true,
+     "collider": {"from": [-5.3, -0.4, -3.9], "to": [5.3, 1.4, 3.9]}}
+  ]
+}

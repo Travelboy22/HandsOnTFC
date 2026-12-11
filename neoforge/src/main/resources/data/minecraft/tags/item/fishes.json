@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "aquaculture:minnow",
-      "required": false
-    }
-  ]
-}

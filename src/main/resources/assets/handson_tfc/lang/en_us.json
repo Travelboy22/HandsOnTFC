@@ -1,0 +1,6 @@
+{
+  "handson_tfc.quern.turn": "Hold and turn the handle",
+  "handson_tfc.anvil.weld": "Strike to weld (needs flux)",
+  "handson_tfc.anvil.no_plan": "Pick a plan in the book",
+  "handson_tfc.anvil.plan": "Forging: %s"
+}

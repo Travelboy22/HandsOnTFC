@@ -1,0 +1,12 @@
+package dev.travelboy.handson_tfc.station;
+
+/** Every station of the mod, registered the same on both sides during mod construction. */
+public final class Stations {
+    private Stations() {
+    }
+
+    public static void register() {
+        QuernStation.register();
+        AnvilStation.register();
+    }
+}
