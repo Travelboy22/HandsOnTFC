@@ -45,6 +45,11 @@ final class HeatBehavior implements StationBehavior {
             Heat heat = Heat.getHeat(temperature);
             text.append(heat == null ? Component.translatable("handson_tfc.heat.cold") : Helpers.translateEnum(heat).withStyle(heat.getColor()));
         }
+        if (view.level().getBlockEntity(view.pos()) instanceof net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity furnace) {
+            // What TFC's blast furnace screen shows: how much ore, fuel and flux is in it, out of its capacity.
+            text.append("\n").append(Component.translatable("handson_tfc.blast_furnace.contents", furnace.getInputCount(),
+                    furnace.getFuelCount(), furnace.getCatalystCount(), furnace.getCapacity()));
+        }
         view.node(HEAT).ifPresent(node -> node.setTooltip(text));
     }
 
@@ -91,6 +96,12 @@ final class HeatBehavior implements StationBehavior {
         }
         if (be instanceof CharcoalForgeBlockEntity forge) {
             return forge.getTemperature();
+        }
+        if (be instanceof net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity furnace) {
+            return furnace.getTemperature();
+        }
+        if (be instanceof net.dries007.tfc.common.blockentities.FireboxBlockEntity firebox) {
+            return firebox.getTemperature();
         }
         if (be instanceof CrucibleBlockEntity crucible) {
             return crucible.getTemperature();

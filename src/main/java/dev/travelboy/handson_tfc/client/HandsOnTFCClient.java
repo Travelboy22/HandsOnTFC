@@ -9,6 +9,7 @@ import dev.travelboy.handson_tfc.station.AnvilStation;
 import dev.travelboy.handson_tfc.station.BarrelStation;
 import dev.travelboy.handson_tfc.station.CraftStations;
 import dev.travelboy.handson_tfc.station.FireStations;
+import dev.travelboy.handson_tfc.station.FurnaceStations;
 import dev.travelboy.handson_tfc.station.MetalStations;
 import dev.travelboy.handson_tfc.station.KnappingStation;
 import dev.travelboy.handson_tfc.station.QuernStation;
@@ -33,7 +34,7 @@ public final class HandsOnTFCClient {
         DiegesisClient.registerBehavior(KnappingStation.ID, KnappingBehavior::new);
         DiegesisClient.registerBehavior(BarrelStation.ID, BarrelBehavior::new);
         for (var type : new com.pockyl.diegesis.api.station.StationType[] {FireStations.FIREPIT, FireStations.GRILL, FireStations.POT,
-                MetalStations.CHARCOAL_FORGE, MetalStations.CRUCIBLE}) {
+                MetalStations.CHARCOAL_FORGE, MetalStations.CRUCIBLE, FurnaceStations.BLAST_FURNACE, FurnaceStations.FIREBOX}) {
             DiegesisClient.registerBehavior(type.id(), HeatBehavior::new);
         }
         DiegesisClient.registerBehavior(CraftStations.LOOM.id(), CraftBehaviors.Loom::new);

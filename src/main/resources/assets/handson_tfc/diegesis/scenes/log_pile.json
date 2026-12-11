@@ -1,0 +1,214 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's log pile: its sixteen places, four by four, on top of the pile.",
+  "camera": {
+    "position": [
+      8,
+      36,
+      -6
+    ],
+    "target": [
+      8,
+      15,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "logs_0",
+      "pos": [
+        3.5,
+        16.2,
+        3.5
+      ],
+      "slot": {
+        "slot": "logs[0]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_1",
+      "pos": [
+        6.5,
+        16.2,
+        3.5
+      ],
+      "slot": {
+        "slot": "logs[1]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_2",
+      "pos": [
+        9.5,
+        16.2,
+        3.5
+      ],
+      "slot": {
+        "slot": "logs[2]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_3",
+      "pos": [
+        12.5,
+        16.2,
+        3.5
+      ],
+      "slot": {
+        "slot": "logs[3]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_4",
+      "pos": [
+        3.5,
+        16.2,
+        6.5
+      ],
+      "slot": {
+        "slot": "logs[4]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_5",
+      "pos": [
+        6.5,
+        16.2,
+        6.5
+      ],
+      "slot": {
+        "slot": "logs[5]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_6",
+      "pos": [
+        9.5,
+        16.2,
+        6.5
+      ],
+      "slot": {
+        "slot": "logs[6]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_7",
+      "pos": [
+        12.5,
+        16.2,
+        6.5
+      ],
+      "slot": {
+        "slot": "logs[7]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_8",
+      "pos": [
+        3.5,
+        16.2,
+        9.5
+      ],
+      "slot": {
+        "slot": "logs[8]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_9",
+      "pos": [
+        6.5,
+        16.2,
+        9.5
+      ],
+      "slot": {
+        "slot": "logs[9]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_10",
+      "pos": [
+        9.5,
+        16.2,
+        9.5
+      ],
+      "slot": {
+        "slot": "logs[10]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_11",
+      "pos": [
+        12.5,
+        16.2,
+        9.5
+      ],
+      "slot": {
+        "slot": "logs[11]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_12",
+      "pos": [
+        3.5,
+        16.2,
+        12.5
+      ],
+      "slot": {
+        "slot": "logs[12]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_13",
+      "pos": [
+        6.5,
+        16.2,
+        12.5
+      ],
+      "slot": {
+        "slot": "logs[13]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_14",
+      "pos": [
+        9.5,
+        16.2,
+        12.5
+      ],
+      "slot": {
+        "slot": "logs[14]",
+        "size": 2.6
+      }
+    },
+    {
+      "id": "logs_15",
+      "pos": [
+        12.5,
+        16.2,
+        12.5
+      ],
+      "slot": {
+        "slot": "logs[15]",
+        "size": 2.6
+      }
+    }
+  ]
+}

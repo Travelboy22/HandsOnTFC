@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's blast furnace from the front. tuyere is TFC's one slot (the tuyere goes in at its front); heat tells the heat and what is inside; bellows_handle pumps the TFC bellows next to it. Ore, flux and fuel still go in at the chimney top as TFC has it.",
+  "camera": {
+    "position": [
+      8,
+      18,
+      -18
+    ],
+    "target": [
+      8,
+      8,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "heat",
+      "pos": [
+        8,
+        8,
+        8
+      ],
+      "collider": {
+        "from": [
+          -3,
+          0,
+          -3
+        ],
+        "to": [
+          3,
+          4,
+          3
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
+    },
+    {
+      "id": "tuyere",
+      "pos": [
+        8,
+        4,
+        -1
+      ],
+      "slot": {
+        "slot": "tuyere",
+        "size": 4,
+        "display": "upright",
+        "ghost": [
+          "#tfc:blast_furnace_tuyeres"
+        ]
+      }
+    },
+    {
+      "id": "bellows_handle",
+      "pos": [
+        20,
+        10,
+        8
+      ],
+      "strokes": true,
+      "scale": 0.35,
+      "visual": {
+        "block": "tfc:bellows",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8,
+          0,
+          -8
+        ],
+        "to": [
+          8,
+          16,
+          8
+        ]
+      },
+      "tooltip": "handson_tfc.forge.bellows"
+    }
+  ]
+}
