@@ -50,7 +50,7 @@ public final class SaladStation {
         private SaladContainer menu;
 
         Logic(StationContext station) {
-            station.state().bindSlots(INPUT, new MenuSlots(() -> menu, SaladContainer.SLOT_INPUT_START, 5, () -> recompute(station)));
+            station.state().bindSlots(INPUT, new MenuSlots(station.isClientSide(), () -> menu, SaladContainer.SLOT_INPUT_START, 5, () -> recompute(station)));
         }
 
         @Override

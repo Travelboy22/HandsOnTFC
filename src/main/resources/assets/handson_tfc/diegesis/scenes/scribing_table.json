@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's scribing table from above. item is laid on the page, ink beside it (TFC's slots 0 and 1); result is the named item. page shows the name as it is typed (its tooltip), quill bobs with each letter.",
+  "$comment": "TFC's scribing table from above. item is laid on the left of the page, ink beside the inkwell (TFC's slots 0 and 1); result is the named item. page is the line on the right of the page where the name shows as it is typed (its tooltip); quill bobs with each letter.",
   "camera": {
     "position": [
       8,
@@ -22,28 +22,28 @@
     {
       "id": "page",
       "pos": [
-        8,
+        10.5,
         16,
         8
       ],
       "collider": {
         "from": [
-          -5,
+          -1.2,
           0,
-          -4
+          -3
         ],
         "to": [
-          5,
-          0.5,
-          4
+          1.2,
+          0.3,
+          3
         ]
       }
     },
     {
       "id": "item",
       "pos": [
-        7,
-        16.1,
+        6,
+        17.6,
         8
       ],
       "slot": {

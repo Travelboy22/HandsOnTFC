@@ -59,8 +59,8 @@ public final class ScribingStation {
         private String name = "";
 
         Logic(StationContext station) {
-            station.state().bindSlots(ITEM, new MenuSlots(() -> menu, 0, 1, () -> update(station)));
-            station.state().bindSlots(INK, new MenuSlots(() -> menu, 1, 1, () -> update(station)));
+            station.state().bindSlots(ITEM, new MenuSlots(station.isClientSide(), () -> menu, 0, 1, () -> update(station)));
+            station.state().bindSlots(INK, new MenuSlots(station.isClientSide(), () -> menu, 1, 1, () -> update(station)));
         }
 
         @Override

@@ -1,15 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's mold table: the mold set on it (TFC's mold slot), what was cast taken from beside it (its output slot). The crucible's channel fills the mold as TFC has it.",
+  "$comment": "TFC's mold table, a low frame 5 px high: the mold set in it (TFC's mold slot), what was cast taken from its corner (its output slot). The crucible's channel fills the mold as TFC has it.",
   "camera": {
     "position": [
       8,
-      34,
+      26,
       -8
     ],
     "target": [
       8,
-      15,
+      2,
       8
     ],
     "fov": 50
@@ -23,7 +23,7 @@
       "id": "mold",
       "pos": [
         8,
-        16.2,
+        1.2,
         8
       ],
       "slot": {
@@ -37,9 +37,9 @@
     {
       "id": "output",
       "pos": [
-        13,
-        16.2,
-        4
+        3,
+        1.2,
+        3
       ],
       "slot": {
         "slot": "output",

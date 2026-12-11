@@ -23,10 +23,10 @@
       "id": "bowl",
       "pos": [
         8,
-        4,
+        3,
         8
       ],
-      "scale": 1.4,
+      "scale": 1.0,
       "pickable": false,
       "visual": {
         "held": true,
@@ -35,7 +35,12 @@
           4,
           8
         ]
-      }
+      },
+      "rotation": [
+        -90,
+        0,
+        0
+      ]
     },
     {
       "id": "input_0",

@@ -81,9 +81,9 @@ public final class SewingStation {
                     menu.broadcastChanges();
                 }
             };
-            station.state().bindSlots(YARN, new MenuSlots(() -> menu, SewingTableContainer.SLOT_YARN, 1, changed));
-            station.state().bindSlots(TOOL, new MenuSlots(() -> menu, SewingTableContainer.SLOT_TOOL, 1, changed));
-            station.state().bindSlots(CLOTH, new MenuSlots(() -> menu, SewingTableContainer.SLOT_INPUT_1, 2, changed));
+            station.state().bindSlots(YARN, new MenuSlots(station.isClientSide(), () -> menu, SewingTableContainer.SLOT_YARN, 1, changed));
+            station.state().bindSlots(TOOL, new MenuSlots(station.isClientSide(), () -> menu, SewingTableContainer.SLOT_TOOL, 1, changed));
+            station.state().bindSlots(CLOTH, new MenuSlots(station.isClientSide(), () -> menu, SewingTableContainer.SLOT_INPUT_1, 2, changed));
         }
 
         @Override
