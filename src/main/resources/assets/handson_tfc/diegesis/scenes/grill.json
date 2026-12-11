@@ -1,0 +1,136 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's grill over a firepit: five places on the grate (input_0..4, TFC's slots 4..8) where food cooks and waits, fuel dropped under it.",
+  "camera": {
+    "position": [
+      8,
+      30,
+      -12
+    ],
+    "target": [
+      8,
+      4,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "fuel",
+      "drop_zone": "fuel",
+      "collider": {
+        "from": [
+          2,
+          0,
+          -2
+        ],
+        "to": [
+          14,
+          3,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.fire.fuel"
+    },
+    {
+      "id": "fuel_slot",
+      "pos": [
+        8,
+        1,
+        -1
+      ],
+      "slot": {
+        "slot": "fuel",
+        "size": 4,
+        "display": "upright",
+        "ghost": [
+          "#tfc:firepit_fuel"
+        ]
+      }
+    },
+    {
+      "id": "input_0",
+      "pos": [
+        4,
+        9.2,
+        4
+      ],
+      "slot": {
+        "slot": "input[0]",
+        "size": 4
+      }
+    },
+    {
+      "id": "input_1",
+      "pos": [
+        12,
+        9.2,
+        4
+      ],
+      "slot": {
+        "slot": "input[1]",
+        "size": 4
+      }
+    },
+    {
+      "id": "input_2",
+      "pos": [
+        8,
+        9.2,
+        8
+      ],
+      "slot": {
+        "slot": "input[2]",
+        "size": 4
+      }
+    },
+    {
+      "id": "input_3",
+      "pos": [
+        4,
+        9.2,
+        12
+      ],
+      "slot": {
+        "slot": "input[3]",
+        "size": 4
+      }
+    },
+    {
+      "id": "input_4",
+      "pos": [
+        12,
+        9.2,
+        12
+      ],
+      "slot": {
+        "slot": "input[4]",
+        "size": 4
+      }
+    },
+    {
+      "id": "heat",
+      "pos": [
+        8,
+        0.5,
+        8
+      ],
+      "collider": {
+        "from": [
+          -2,
+          0,
+          -2
+        ],
+        "to": [
+          2,
+          1,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+package dev.travelboy.handson_tfc.station;
+
+import java.util.List;
+
+import com.pockyl.diegesis.api.Diegesis;
+import com.pockyl.diegesis.api.station.StationType;
+import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
+import net.dries007.tfc.common.blockentities.FirepitBlockEntity;
+import net.dries007.tfc.common.blockentities.GrillBlockEntity;
+import net.dries007.tfc.common.blockentities.PotBlockEntity;
+import net.dries007.tfc.common.blocks.TFCBlocks;
+
+/**
+ * The firepit and what goes over it. Logs are dropped into the fire (TFC's fuel slot, which TFC feeds down its fuel stack); what
+ * cooks goes on the fire, on the grill's grate or into the pot. Lighting it, pouring water into the pot and ladling soup stay TFC's
+ * own uses with a firestarter, a bucket or a bowl in hand; the heat, cooking and boiling are TFC's.
+ */
+public final class FireStations {
+    public static final String FUEL = "fuel";
+    public static final String INPUT = "input";
+    public static final String OUTPUT = "output";
+
+    public static final StationType FIREPIT = Device.build("firepit", Device.blocks(TFCBlocks.FIREPIT), FirepitBlockEntity.class,
+            List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
+                    Device.Group.of(INPUT, FirepitBlockEntity.SLOT_ITEM_INPUT, 1),
+                    Device.Group.output(OUTPUT, FirepitBlockEntity.SLOT_OUTPUT_1, 2)),
+            null, null);
+
+    public static final StationType GRILL = Device.build("grill", Device.blocks(TFCBlocks.GRILL), GrillBlockEntity.class,
+            List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
+                    Device.Group.of(INPUT, GrillBlockEntity.SLOT_EXTRA_INPUT_START, 5)),
+            null, null);
+
+    public static final StationType POT = Device.build("pot", Device.blocks(TFCBlocks.POT), PotBlockEntity.class,
+            List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
+                    Device.Group.of(INPUT, 4, 5)),
+            // While it boils or holds soup, the pot is TFC's: nothing goes in until it is ladled out.
+            (player, pos, state, be) -> !((PotBlockEntity) be).isBoiling() && ((PotBlockEntity) be).getOutput() == null,
+            null);
+
+    private FireStations() {
+    }
+
+    public static void register() {
+        Diegesis.register(FIREPIT);
+        Diegesis.register(GRILL);
+        Diegesis.register(POT);
+    }
+}

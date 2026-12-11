@@ -1,0 +1,136 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's pot over a firepit: what goes in floats on the water (input_0..4, TFC's slots 4..8), logs go under it. Water, soup and lighting stay TFC's own uses with a bucket, a bowl or a firestarter in hand.",
+  "camera": {
+    "position": [
+      8,
+      34,
+      -10
+    ],
+    "target": [
+      8,
+      8,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "fuel",
+      "drop_zone": "fuel",
+      "collider": {
+        "from": [
+          2,
+          0,
+          -2
+        ],
+        "to": [
+          14,
+          3,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.fire.fuel"
+    },
+    {
+      "id": "fuel_slot",
+      "pos": [
+        8,
+        1,
+        -1
+      ],
+      "slot": {
+        "slot": "fuel",
+        "size": 4,
+        "display": "upright",
+        "ghost": [
+          "#tfc:firepit_fuel"
+        ]
+      }
+    },
+    {
+      "id": "input_0",
+      "pos": [
+        5,
+        11,
+        5
+      ],
+      "slot": {
+        "slot": "input[0]",
+        "size": 3.5
+      }
+    },
+    {
+      "id": "input_1",
+      "pos": [
+        11,
+        11,
+        5
+      ],
+      "slot": {
+        "slot": "input[1]",
+        "size": 3.5
+      }
+    },
+    {
+      "id": "input_2",
+      "pos": [
+        8,
+        11,
+        8
+      ],
+      "slot": {
+        "slot": "input[2]",
+        "size": 3.5
+      }
+    },
+    {
+      "id": "input_3",
+      "pos": [
+        5,
+        11,
+        11
+      ],
+      "slot": {
+        "slot": "input[3]",
+        "size": 3.5
+      }
+    },
+    {
+      "id": "input_4",
+      "pos": [
+        11,
+        11,
+        11
+      ],
+      "slot": {
+        "slot": "input[4]",
+        "size": 3.5
+      }
+    },
+    {
+      "id": "heat",
+      "pos": [
+        8,
+        0.5,
+        8
+      ],
+      "collider": {
+        "from": [
+          -2,
+          0,
+          -2
+        ],
+        "to": [
+          2,
+          1,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
+    }
+  ]
+}

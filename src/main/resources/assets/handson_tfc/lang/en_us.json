@@ -2,5 +2,12 @@
   "handson_tfc.quern.turn": "Hold and turn the handle",
   "handson_tfc.anvil.weld": "Strike to weld (needs flux)",
   "handson_tfc.anvil.no_plan": "Pick a plan in the book",
-  "handson_tfc.anvil.plan": "Forging: %s"
+  "handson_tfc.anvil.plan": "Forging: %s",
+  "handson_tfc.barrel.seal": "Click the rim to seal the barrel",
+  "handson_tfc.barrel.open": "Click the lid to open the barrel",
+  "handson_tfc.barrel.hours": "%s hours left",
+  "handson_tfc.fire.fuel": "Drop logs into the fire",
+  "handson_tfc.heat": "Heat: ",
+  "handson_tfc.heat.cold": "Cold",
+  "handson_tfc.forge.bellows": "Pull down to pump the bellows"
 }

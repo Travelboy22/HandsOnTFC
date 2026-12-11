@@ -8,5 +8,9 @@ public final class Stations {
     public static void register() {
         QuernStation.register();
         AnvilStation.register();
+        KnappingStation.register();
+        BarrelStation.register();
+        FireStations.register();
+        MetalStations.register();
     }
 }

@@ -1,0 +1,151 @@
+package dev.travelboy.handson_tfc.station;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.function.Supplier;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+import com.pockyl.diegesis.api.Diegesis;
+import com.pockyl.diegesis.api.state.SlotRules;
+import com.pockyl.diegesis.api.state.StationSchema;
+import com.pockyl.diegesis.api.station.StationContext;
+import com.pockyl.diegesis.api.station.StationLogic;
+import com.pockyl.diegesis.api.station.StationType;
+import net.dries007.tfc.common.blockentities.InventoryBlockEntity;
+
+import dev.travelboy.handson_tfc.HandsOnConfig;
+import dev.travelboy.handson_tfc.HandsOnTFC;
+
+/**
+ * A station over a TFC device whose work is all in its inventory (a firepit, a forge, a crucible, a vessel): every slot group is a
+ * window on a range of TFC's own slots, checked by TFC's own {@code isItemValid}, so TFC ticks, heats, cooks and melts as always.
+ * <p>
+ * Who opens it: a player who does not sneak, with an empty hand or with something one of the station's slots takes. Anything else in
+ * the hand (a firestarter, a bucket, a bowl, a tool) gets TFC's own use of the block, so those keep working as TFC made them.
+ */
+public final class Device {
+    /** One slot group: {@code count} TFC slots from {@code start}; {@code takeOnly} for outputs. */
+    public record Group(String name, int start, int count, boolean takeOnly) {
+        public static Group of(String name, int start, int count) {
+            return new Group(name, start, count, false);
+        }
+
+        public static Group output(String name, int start, int count) {
+            return new Group(name, start, count, true);
+        }
+    }
+
+    /** An extra rule for opening, on top of the config switch, sneaking and the hand. */
+    public interface Opens {
+        boolean test(Player player, BlockPos pos, BlockState state, BlockEntity blockEntity);
+    }
+
+    private Device() {
+    }
+
+    public static StationType build(String name, Supplier<? extends Collection<? extends Block>> blocks, Class<? extends InventoryBlockEntity<?>> type,
+                                    List<Group> groups, Opens opens, StationLogic.Factory extra) {
+        ResourceLocation id = HandsOnTFC.id(name);
+        StationSchema.Builder schema = StationSchema.builder();
+        for (Group group : groups) {
+            SlotRules rules = SlotRules.DEFAULT.kept();
+            schema.slots(group.name(), group.count(), group.takeOnly() ? rules.accepts(stack -> false) : rules);
+        }
+        StationType.Builder builder = Diegesis.station(id)
+                .blocks(blocks)
+                .schema(schema.build())
+                .logic(context -> new Logic(context, groups, extra == null ? null : extra.create(context)))
+                .openWhen((player, pos, state) -> {
+                    if (!HandsOnConfig.enabled(name) || player.isSecondaryUseActive()) {
+                        return false;
+                    }
+                    BlockEntity be = player.level().getBlockEntity(pos);
+                    if (!type.isInstance(be) || (opens != null && !opens.test(player, pos, state, be))) {
+                        return false;
+                    }
+                    ItemStack hand = player.getMainHandItem();
+                    return hand.isEmpty() || takes((InventoryBlockEntity<?>) be, groups, hand);
+                });
+        return builder.build();
+    }
+
+    /** Whether some slot of the station would take the stack, by TFC's own rules. */
+    static boolean takes(InventoryBlockEntity<?> device, List<Group> groups, ItemStack stack) {
+        for (Group group : groups) {
+            if (group.takeOnly()) {
+                continue;
+            }
+            for (int i = group.start(); i < group.start() + group.count(); i++) {
+                if (device.getInventory().isItemValid(i, stack)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Binds the groups to TFC's inventory, and passes every other hook to the station's own extra logic, if any. */
+    private static final class Logic implements StationLogic {
+        private final StationLogic extra;
+
+        Logic(StationContext station, List<Group> groups, StationLogic extra) {
+            this.extra = extra == null ? StationLogic.NONE : extra;
+            if (station.blockEntity() instanceof InventoryBlockEntity<?> device) {
+                for (Group group : groups) {
+                    station.state().bindSlots(group.name(),
+                            new HandlerSlots(device.getInventory(), group.start(), group.count(), device::setAndUpdateSlots));
+                }
+            }
+        }
+
+        @Override
+        public void onOpen(StationContext station, Player player) {
+            extra.onOpen(station, player);
+        }
+
+        @Override
+        public void onClose(StationContext station, Player player) {
+            extra.onClose(station, player);
+        }
+
+        @Override
+        public boolean mayPlace(StationContext station, Player player, com.pockyl.diegesis.api.state.SlotRef slot, ItemStack stack) {
+            return extra.mayPlace(station, player, slot, stack);
+        }
+
+        @Override
+        public boolean mayTake(StationContext station, Player player, com.pockyl.diegesis.api.state.SlotRef slot) {
+            return extra.mayTake(station, player, slot);
+        }
+
+        @Override
+        public void onCustomAction(StationContext station, Player player, String action, net.minecraft.nbt.CompoundTag data) {
+            extra.onCustomAction(station, player, action, data);
+        }
+
+        @Override
+        public void tick(StationContext station) {
+            extra.tick(station);
+        }
+    }
+
+    /** Every block given, looked up late. */
+    @SafeVarargs
+    public static Supplier<List<Block>> blocks(Supplier<? extends Block>... blocks) {
+        return () -> {
+            List<Block> list = new ArrayList<>();
+            for (Supplier<? extends Block> block : blocks) {
+                list.add(block.get());
+            }
+            return list;
+        };
+    }
+}

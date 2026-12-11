@@ -1,0 +1,167 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's crucible seen from above. input_0..8 are TFC's nine input slots, dropped into its mouth; output is the pouring spot in front where a mold or vessel is filled with the melt.",
+  "camera": {
+    "position": [
+      8,
+      38,
+      -12
+    ],
+    "target": [
+      8,
+      10,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "heat",
+      "pos": [
+        8,
+        14,
+        8
+      ],
+      "collider": {
+        "from": [
+          -3,
+          0,
+          -3
+        ],
+        "to": [
+          3,
+          2,
+          3
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
+    },
+    {
+      "id": "input_0",
+      "pos": [
+        4,
+        15,
+        4
+      ],
+      "slot": {
+        "slot": "input[0]",
+        "size": 3.2
+      }
+    },
+    {
+      "id": "input_1",
+      "pos": [
+        8,
+        15,
+        4
+      ],
+      "slot": {
+        "slot": "input[1]",
+        "size": 3.2
+      }
+    },
+    {
+      "id": "input_2",
+      "pos": [
+        12,
+        15,
+        4
+      ],
+      "slot": {
+        "slot": "input[2]",
+        "size": 3.2
+      }
+    },
+    {
+      "id": "input_3",
+      "pos": [
+        4,
+        15,
+        8
+      ],
+      "slot": {
+        "slot": "input[3]",
+        "size": 3.2
+      }
+    },
+    {
+      "id": "input_4",
+      "pos": [
+        8,
+        15,
+        8
+      ],
+      "slot": {
+        "slot": "input[4]",
+        "size": 3.2
+      }
+    },
+    {
+      "id": "input_5",
+      "pos": [
+        12,
+        15,
+        8
+      ],
+      "slot": {
+        "slot": "input[5]",
+        "size": 3.2
+      }
+    },
+    {
+      "id": "input_6",
+      "pos": [
+        4,
+        15,
+        12
+      ],
+      "slot": {
+        "slot": "input[6]",
+        "size": 3.2
+      }
+    },
+    {
+      "id": "input_7",
+      "pos": [
+        8,
+        15,
+        12
+      ],
+      "slot": {
+        "slot": "input[7]",
+        "size": 3.2
+      }
+    },
+    {
+      "id": "input_8",
+      "pos": [
+        12,
+        15,
+        12
+      ],
+      "slot": {
+        "slot": "input[8]",
+        "size": 3.2
+      }
+    },
+    {
+      "id": "output",
+      "pos": [
+        8,
+        6,
+        -2
+      ],
+      "slot": {
+        "slot": "output",
+        "size": 4.5,
+        "display": "upright",
+        "ghost": [
+          "#tfc:fired_molds"
+        ]
+      }
+    }
+  ]
+}

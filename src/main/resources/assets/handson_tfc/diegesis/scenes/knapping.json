@@ -1,0 +1,80 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "Knapping, held in front of the face. cell_0..24 are TFC's 5x5 squares, row by row (x fastest), each 2.2 px wide and drawn as the material's block by the behaviour. result floats to the right once the pattern matches a TFC recipe.",
+  "camera": {
+    "position": [
+      8,
+      14,
+      -4
+    ],
+    "target": [
+      8,
+      6,
+      8
+    ],
+    "held_from": "hand"
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "cell",
+      "pos": [
+        12.4,
+        6,
+        12.4
+      ],
+      "repeat": {
+        "count": [
+          5,
+          1,
+          5
+        ],
+        "step": [
+          -2.2,
+          0,
+          -2.2
+        ]
+      },
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8,
+          0,
+          -8
+        ],
+        "to": [
+          8,
+          16,
+          8
+        ]
+      }
+    },
+    {
+      "id": "result",
+      "pos": [
+        2,
+        8,
+        8
+      ],
+      "output": {
+        "output": "result",
+        "size": 4,
+        "display": "floating"
+      }
+    }
+  ]
+}

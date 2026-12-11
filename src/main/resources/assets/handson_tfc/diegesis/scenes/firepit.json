@@ -1,0 +1,114 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's firepit. TFC draws the logs, the fire and the item. fuel is a drop zone over the pit (logs go into TFC's fuel slot), input sits on the fire, output_0/1 are TFC's two output slots in front.",
+  "camera": {
+    "position": [
+      8,
+      30,
+      -12
+    ],
+    "target": [
+      8,
+      4,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "fuel",
+      "drop_zone": "fuel",
+      "collider": {
+        "from": [
+          2,
+          0,
+          2
+        ],
+        "to": [
+          14,
+          5,
+          14
+        ]
+      },
+      "tooltip": "handson_tfc.fire.fuel"
+    },
+    {
+      "id": "fuel_slot",
+      "pos": [
+        8,
+        1,
+        -1
+      ],
+      "slot": {
+        "slot": "fuel",
+        "size": 4,
+        "display": "upright",
+        "ghost": [
+          "#tfc:firepit_fuel"
+        ]
+      }
+    },
+    {
+      "id": "input",
+      "pos": [
+        8,
+        6,
+        8
+      ],
+      "slot": {
+        "slot": "input",
+        "size": 5
+      }
+    },
+    {
+      "id": "output_0",
+      "pos": [
+        3,
+        1,
+        -1
+      ],
+      "slot": {
+        "slot": "output[0]",
+        "size": 4,
+        "display": "upright"
+      }
+    },
+    {
+      "id": "output_1",
+      "pos": [
+        13,
+        1,
+        -1
+      ],
+      "slot": {
+        "slot": "output[1]",
+        "size": 4,
+        "display": "upright"
+      }
+    },
+    {
+      "id": "heat",
+      "pos": [
+        8,
+        0.5,
+        8
+      ],
+      "collider": {
+        "from": [
+          -2,
+          0,
+          -2
+        ],
+        "to": [
+          2,
+          1,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
+    }
+  ]
+}

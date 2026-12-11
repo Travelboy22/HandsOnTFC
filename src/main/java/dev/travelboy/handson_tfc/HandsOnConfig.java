@@ -18,6 +18,13 @@ public final class HandsOnConfig {
     private static final String[][] BLOCKS = {
             {"quern", "The quern: turn the handstone by its handle. Each full turn is one grind of TFC's quern recipe."},
             {"anvil", "Every anvil: strike the places on the anvil with the hammer, one per forging technique; plans in the book."},
+            {"knapping", "Knapping (rock, clay, fire clay, leather, goat horn): the piece floats in front of you, click squares off."},
+            {"barrel", "Upright barrels: drop the item in, set a bucket or jug on the bung, click the lid to seal or open."},
+            {"firepit", "The firepit: drop logs into the fire, put what cooks on it, take what is done."},
+            {"grill", "The grill: drop logs under it, lay up to five things on the grate."},
+            {"pot", "The pot: drop logs under it, drop up to five ingredients in. Water and soup stay TFC's bucket and bowl uses."},
+            {"charcoal_forge", "The charcoal forge: charcoal into the bed, pieces into the coals, pump the bellows beside it by its handle."},
+            {"crucible", "The crucible: drop what melts into its mouth, set a mold on the pouring spot to fill it."},
     };
 
     static {

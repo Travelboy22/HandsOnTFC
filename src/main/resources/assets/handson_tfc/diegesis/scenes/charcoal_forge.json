@@ -1,0 +1,257 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's charcoal forge, a pit in the floor seen from above. fuel_0..4 lie in the coal bed (TFC's slots 0..4), input_0..4 are laid in the coals (5..9), extra_0..3 are TFC's extra slots on the rim (10..13, for vessels and molds). bellows_handle is pumped by pulling it down: it pushes the TFC bellows next to the forge.",
+  "camera": {
+    "position": [
+      8,
+      40,
+      -4
+    ],
+    "target": [
+      8,
+      15,
+      8
+    ],
+    "fov": 50
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "heat",
+      "pos": [
+        8,
+        15,
+        8
+      ],
+      "collider": {
+        "from": [
+          -3,
+          0,
+          -3
+        ],
+        "to": [
+          3,
+          2,
+          3
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
+    },
+    {
+      "id": "fuel_0",
+      "pos": [
+        3.0,
+        15.2,
+        3
+      ],
+      "slot": {
+        "slot": "fuel[0]",
+        "size": 2.4,
+        "ghost": [
+          "minecraft:charcoal"
+        ]
+      }
+    },
+    {
+      "id": "fuel_1",
+      "pos": [
+        5.5,
+        15.2,
+        3
+      ],
+      "slot": {
+        "slot": "fuel[1]",
+        "size": 2.4,
+        "ghost": [
+          "minecraft:charcoal"
+        ]
+      }
+    },
+    {
+      "id": "fuel_2",
+      "pos": [
+        8.0,
+        15.2,
+        3
+      ],
+      "slot": {
+        "slot": "fuel[2]",
+        "size": 2.4,
+        "ghost": [
+          "minecraft:charcoal"
+        ]
+      }
+    },
+    {
+      "id": "fuel_3",
+      "pos": [
+        10.5,
+        15.2,
+        3
+      ],
+      "slot": {
+        "slot": "fuel[3]",
+        "size": 2.4,
+        "ghost": [
+          "minecraft:charcoal"
+        ]
+      }
+    },
+    {
+      "id": "fuel_4",
+      "pos": [
+        13.0,
+        15.2,
+        3
+      ],
+      "slot": {
+        "slot": "fuel[4]",
+        "size": 2.4,
+        "ghost": [
+          "minecraft:charcoal"
+        ]
+      }
+    },
+    {
+      "id": "input_0",
+      "pos": [
+        3.0,
+        15.6,
+        8
+      ],
+      "slot": {
+        "slot": "input[0]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "input_1",
+      "pos": [
+        5.5,
+        15.6,
+        8
+      ],
+      "slot": {
+        "slot": "input[1]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "input_2",
+      "pos": [
+        8.0,
+        15.6,
+        8
+      ],
+      "slot": {
+        "slot": "input[2]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "input_3",
+      "pos": [
+        10.5,
+        15.6,
+        8
+      ],
+      "slot": {
+        "slot": "input[3]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "input_4",
+      "pos": [
+        13.0,
+        15.6,
+        8
+      ],
+      "slot": {
+        "slot": "input[4]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "extra_0",
+      "pos": [
+        4.0,
+        15.6,
+        13
+      ],
+      "slot": {
+        "slot": "extra[0]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "extra_1",
+      "pos": [
+        6.7,
+        15.6,
+        13
+      ],
+      "slot": {
+        "slot": "extra[1]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "extra_2",
+      "pos": [
+        9.4,
+        15.6,
+        13
+      ],
+      "slot": {
+        "slot": "extra[2]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "extra_3",
+      "pos": [
+        12.100000000000001,
+        15.6,
+        13
+      ],
+      "slot": {
+        "slot": "extra[3]",
+        "size": 2.4
+      }
+    },
+    {
+      "id": "bellows_handle",
+      "pos": [
+        18,
+        18,
+        8
+      ],
+      "strokes": true,
+      "scale": 0.35,
+      "visual": {
+        "block": "tfc:bellows",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8,
+          0,
+          -8
+        ],
+        "to": [
+          8,
+          16,
+          8
+        ]
+      },
+      "tooltip": "handson_tfc.forge.bellows"
+    }
+  ]
+}
