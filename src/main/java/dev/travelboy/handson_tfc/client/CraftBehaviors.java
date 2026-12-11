@@ -52,6 +52,8 @@ final class CraftBehaviors {
         private static final float SURFACE = 1.0F;
         private boolean scraping;
         private int lastCell = -1;
+        private float lastX = Float.NaN;
+        private float lastZ = Float.NaN;
 
         Scraping(StationView view) {
         }
@@ -74,6 +76,7 @@ final class CraftBehaviors {
         @Override
         public void frame(StationView view, float deltaSeconds) {
             if (!scraping) {
+                lastX = Float.NaN;
                 return;
             }
             Optional<Vector3f> at = view.cursorOn(SURFACE);
@@ -82,17 +85,27 @@ final class CraftBehaviors {
             }
             float x = at.get().x() / 16.0F;
             float z = at.get().z() / 16.0F;
-            if (x < 0 || x >= 1 || z < 0 || z >= 1) {
-                return;
+            // A quick stroke crosses several patches between two frames: every patch on the way is scraped.
+            float fromX = Float.isNaN(lastX) ? x : lastX;
+            float fromZ = Float.isNaN(lastX) ? z : lastZ;
+            int steps = Math.max(1, (int) Math.ceil(Math.max(Math.abs(x - fromX), Math.abs(z - fromZ)) * 16.0F));
+            for (int i = 1; i <= steps; i++) {
+                float px = fromX + (x - fromX) * i / steps;
+                float pz = fromZ + (z - fromZ) * i / steps;
+                if (px < 0 || px >= 1 || pz < 0 || pz >= 1) {
+                    continue;
+                }
+                int cell = (int) (px * 4) + 4 * (int) (pz * 4);
+                if (cell != lastCell) {
+                    lastCell = cell;
+                    CompoundTag data = new CompoundTag();
+                    data.putFloat(CraftStations.X, px);
+                    data.putFloat(CraftStations.Z, pz);
+                    view.sendAction(CraftStations.ACTION_SCRAPE, data);
+                }
             }
-            int cell = (int) (x * 4) + 4 * (int) (z * 4);
-            if (cell != lastCell) {
-                lastCell = cell;
-                CompoundTag data = new CompoundTag();
-                data.putFloat(CraftStations.X, x);
-                data.putFloat(CraftStations.Z, z);
-                view.sendAction(CraftStations.ACTION_SCRAPE, data);
-            }
+            lastX = x;
+            lastZ = z;
         }
     }
 }
