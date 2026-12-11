@@ -59,7 +59,7 @@ public final class CraftStations {
 
     static boolean scrapingOpens(Player player, BlockPos pos, BlockState state) {
         return dev.travelboy.handson_tfc.HandsOnConfig.enabled("scraping")
-                && !player.isSecondaryUseActive()
+                && Hands.mayOpen(player)
                 && !state.getValue(ScrapingBlock.WAXED)
                 && Helpers.isItem(player.getMainHandItem(), TFCTags.Items.TOOLS_KNIFE)
                 && player.level().getBlockEntity(pos) instanceof ScrapingBlockEntity;

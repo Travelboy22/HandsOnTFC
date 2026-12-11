@@ -56,7 +56,7 @@ public final class AnvilStation {
 
     static boolean opens(Player player, BlockPos pos, BlockState state) {
         return HandsOnConfig.enabled("anvil")
-                && !player.isSecondaryUseActive()
+                && Hands.mayOpen(player)
                 && player.level().getBlockEntity(pos) instanceof AnvilBlockEntity;
     }
 }

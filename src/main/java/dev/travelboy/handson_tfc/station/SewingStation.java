@@ -67,7 +67,7 @@ public final class SewingStation {
     }
 
     static boolean opens(Player player, BlockPos pos, BlockState state) {
-        return HandsOnConfig.enabled("sewing_table") && !player.isSecondaryUseActive();
+        return HandsOnConfig.enabled("sewing_table") && Hands.mayOpen(player);
     }
 
     /** A window on the container's own slots. */

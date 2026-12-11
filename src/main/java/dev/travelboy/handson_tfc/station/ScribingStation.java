@@ -44,7 +44,7 @@ public final class ScribingStation {
                     .build())
             .logic(Logic::new)
             .exclusive()
-            .openWhen((player, pos, state) -> HandsOnConfig.enabled("scribing_table") && !player.isSecondaryUseActive())
+            .openWhen((player, pos, state) -> HandsOnConfig.enabled("scribing_table") && Hands.mayOpen(player))
             .build();
 
     private ScribingStation() {

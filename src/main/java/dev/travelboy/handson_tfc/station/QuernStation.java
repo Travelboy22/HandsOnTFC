@@ -50,7 +50,7 @@ public final class QuernStation {
     /** Sneaking keeps TFC's own use; a quern without a handstone, or one an axle turns, is not worked by hand. */
     static boolean opens(Player player, BlockPos pos, BlockState state) {
         return HandsOnConfig.enabled("quern")
-                && !player.isSecondaryUseActive()
+                && Hands.mayOpen(player)
                 && player.level().getBlockEntity(pos) instanceof QuernBlockEntity quern
                 && quern.hasHandstone()
                 && !quern.isConnectedToNetwork();

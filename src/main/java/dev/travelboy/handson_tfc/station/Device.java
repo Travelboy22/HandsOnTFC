@@ -64,7 +64,7 @@ public final class Device {
                 .schema(schema.build())
                 .logic(context -> new Logic(context, groups, extra == null ? null : extra.create(context)))
                 .openWhen((player, pos, state) -> {
-                    if (!HandsOnConfig.enabled(name) || player.isSecondaryUseActive()) {
+                    if (!HandsOnConfig.enabled(name) || !Hands.mayOpen(player)) {
                         return false;
                     }
                     BlockEntity be = player.level().getBlockEntity(pos);

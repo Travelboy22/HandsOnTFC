@@ -104,6 +104,9 @@ final class KnappingBehavior implements StationBehavior {
         if (path.contains("leather") || path.contains("hide")) {
             return Blocks.BROWN_TERRACOTTA;
         }
+        if (path.contains("insulation")) {
+            return Blocks.HAY_BLOCK;
+        }
         if (path.contains("horn")) {
             return Blocks.BONE_BLOCK;
         }

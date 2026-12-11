@@ -56,7 +56,7 @@ public final class BarrelStation {
 
     static boolean opens(Player player, BlockPos pos, BlockState state) {
         return HandsOnConfig.enabled("barrel")
-                && !player.isSecondaryUseActive()
+                && Hands.mayOpen(player)
                 && state.getBlock() instanceof BarrelBlock
                 && state.getValue(BarrelBlock.FACING) == Direction.UP
                 && player.level().getBlockEntity(pos) instanceof BarrelBlockEntity;

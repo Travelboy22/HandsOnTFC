@@ -1,10 +1,29 @@
 {
   "replace": false,
   "values": [
-    {"id": "#tfc:rock_knapping", "required": false},
-    {"id": "#tfc:clay_knapping", "required": false},
-    {"id": "#tfc:fire_clay_knapping", "required": false},
-    {"id": "#tfc:leather_knapping", "required": false},
-    {"id": "#tfc:goat_horn_knapping", "required": false}
+    {
+      "id": "#tfc:rock_knapping",
+      "required": false
+    },
+    {
+      "id": "#tfc:clay_knapping",
+      "required": false
+    },
+    {
+      "id": "#tfc:fire_clay_knapping",
+      "required": false
+    },
+    {
+      "id": "#tfc:leather_knapping",
+      "required": false
+    },
+    {
+      "id": "#tfc:goat_horn_knapping",
+      "required": false
+    },
+    {
+      "id": "#textile:primitive_insulation_knapping",
+      "required": false
+    }
   ]
 }
