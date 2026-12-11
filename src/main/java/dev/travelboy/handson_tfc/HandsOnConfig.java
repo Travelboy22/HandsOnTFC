@@ -33,6 +33,7 @@ public final class HandsOnConfig {
             {"crate", "Crates: lay things in and take them out of the open crate."},
             {"sewing_table", "The sewing table: lay cloth square by square and stitch the corners with the needle; patterns in the book."},
             {"salad", "Salads: right click with a bowl, drop up to five foods into it, take the salad. Sneak for TFC's screen."},
+            {"scribing_table", "The scribing table: lay the item and ink, type the new name, take the named item."},
     };
 
     static {

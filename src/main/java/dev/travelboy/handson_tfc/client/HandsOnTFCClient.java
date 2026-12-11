@@ -12,6 +12,7 @@ import dev.travelboy.handson_tfc.station.FireStations;
 import dev.travelboy.handson_tfc.station.MetalStations;
 import dev.travelboy.handson_tfc.station.KnappingStation;
 import dev.travelboy.handson_tfc.station.QuernStation;
+import dev.travelboy.handson_tfc.station.ScribingStation;
 import dev.travelboy.handson_tfc.station.SewingStation;
 import dev.travelboy.handson_tfc.station.StorageStations;
 
@@ -40,5 +41,6 @@ public final class HandsOnTFCClient {
         DiegesisClient.registerBehavior(StorageStations.POWDERKEG.id(), LidBehavior::new);
         DiegesisClient.registerBehavior(SewingStation.ID, SewingBehavior::new);
         DiegesisClient.addBook(SewingStation.ID, view -> new SewingBehavior.Book());
+        DiegesisClient.registerBehavior(ScribingStation.ID, ScribingBehavior::new);
     }
 }

@@ -16,5 +16,6 @@ public final class Stations {
         StorageStations.register();
         SewingStation.register();
         SaladStation.register();
+        ScribingStation.register();
     }
 }

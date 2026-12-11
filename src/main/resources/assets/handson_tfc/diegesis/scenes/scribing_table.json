@@ -1,0 +1,105 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "TFC's scribing table from above. item is laid on the page, ink beside it (TFC's slots 0 and 1); result is the named item. page shows the name as it is typed (its tooltip), quill bobs with each letter.",
+  "camera": {
+    "position": [
+      8,
+      32,
+      -6
+    ],
+    "target": [
+      8,
+      16,
+      8
+    ],
+    "fov": 48
+  },
+  "interface": {
+    "hover_outline": true
+  },
+  "nodes": [
+    {
+      "id": "page",
+      "pos": [
+        8,
+        16,
+        8
+      ],
+      "collider": {
+        "from": [
+          -5,
+          0,
+          -4
+        ],
+        "to": [
+          5,
+          0.5,
+          4
+        ]
+      }
+    },
+    {
+      "id": "item",
+      "pos": [
+        7,
+        16.1,
+        8
+      ],
+      "slot": {
+        "slot": "item",
+        "size": 4
+      }
+    },
+    {
+      "id": "ink",
+      "pos": [
+        13,
+        16.1,
+        12
+      ],
+      "slot": {
+        "slot": "ink",
+        "size": 3,
+        "ghost": [
+          "minecraft:black_dye",
+          "#c:dyes/black"
+        ]
+      }
+    },
+    {
+      "id": "quill",
+      "pos": [
+        12,
+        16.5,
+        6
+      ],
+      "scale": 0.4,
+      "rotation": [
+        0,
+        0,
+        30
+      ],
+      "pickable": false,
+      "visual": {
+        "item": "minecraft:feather",
+        "anchor": [
+          8,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "id": "result",
+      "pos": [
+        2,
+        19,
+        8
+      ],
+      "output": {
+        "output": "result",
+        "size": 4
+      }
+    }
+  ]
+}

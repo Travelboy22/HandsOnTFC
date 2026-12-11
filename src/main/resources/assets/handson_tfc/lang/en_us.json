@@ -17,5 +17,7 @@
   "handson_tfc.sewing.pick_burlap": "Lay burlap",
   "handson_tfc.sewing.pick_wool": "Lay wool",
   "handson_tfc.sewing.pick_remove": "Unpick (or right click a square)",
-  "handson_tfc.sewing.pick_needle": "Stitch with the needle"
+  "handson_tfc.sewing.pick_needle": "Stitch with the needle",
+  "handson_tfc.scribing.lay": "Lay an item and ink on the table",
+  "handson_tfc.scribing.type": "Type its new name"
 }
