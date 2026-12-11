@@ -1,0 +1,19 @@
+# Hands-On TerraFirmaCraft 1.0.0 (Minecraft 1.21.1, NeoForge)
+
+First release. A fork of Hands-On Fishing by Pocky (MIT), rebuilt for TerraFirmaCraft 4.2.16 on Pocky's Diegesis library.
+
+## New
+
+- In-world stations for 24 TFC blocks: quern, anvil (stone and metal, with welding and a plan book), knapping (rock, clay, fire clay, leather, goat horn, TFC Textile insulation), upright barrel, firepit and stove, grill, pot and stove pot, charcoal forge with bellows, crucible, blast furnace, firebox, mold table, loom, scraping, sewing table (with a pattern book), scribing table, salad bowl, sluice, gold pan, large vessel, powderkeg, nest box, crate and log pile.
+- Every station works on TFC's own block entity inventory or TFC's own container. TFC's recipes, timers, heat, wear and rules decide every result, and hoppers and other automation keep working.
+- Sneak and use keeps TFC's screen. Holding a prospector's pick, a firestarter, a bucket, a bowl or another item the block does not take keeps TFC's own block use.
+- Server config `handson_tfc-server.toml`: one switch per station, synced to clients.
+- Item tag `handson_tfc:knapping_inputs` for the items that open knapping.
+
+## How it works (for modpack makers)
+
+- Block stations bind Diegesis slot groups to ranges of TFC's item handler slots and call TFC's public methods: `AnvilBlockEntity.work/weld/chooseRecipe`, `QuernBlockEntity.startGrinding`, `BarrelBlock.toggleSeal`, `LoomBlockEntity.onRightClick`, `ScrapingBlockEntity.onClicked`, `BellowsBlockEntity.onRightClick`.
+- Knapping, sewing, scribing and salads drive TFC's own containers (`KnappingContainer`, `SewingTableContainer`, `ScribingTableContainer`, `SaladContainer`), made on the server for the player and never shown.
+- One mixin: an accessor for the quern's recipe timer, so a full turn of the handle finishes TFC's grind on its next tick.
+- No recipe types of its own: KubeJS TFC and data-pack recipe changes apply as they are.
+- Requires TerraFirmaCraft 4.2.16+ and Diegesis 1.0.0-beta.23+.
