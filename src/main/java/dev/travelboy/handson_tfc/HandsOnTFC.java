@@ -21,6 +21,7 @@ public final class HandsOnTFC {
     public HandsOnTFC(IEventBus modBus, ModContainer container, Dist dist) {
         container.registerConfig(ModConfig.Type.SERVER, HandsOnConfig.SPEC);
         Stations.register();
+        ConfigResync.register(modBus);
         if (dist.isClient()) {
             HandsOnTFCClient.init(modBus);
         }

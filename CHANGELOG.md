@@ -1,3 +1,14 @@
+# Hands-On TerraFirmaCraft 1.0.2 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- On a dedicated server, changing a station switch in `handson_tfc-server.toml` while the server runs now reaches the players already online. Before, their game kept the old switch until they rejoined, and the block did nothing when clicked: the client took the click for a station the server no longer opened.
+
+## Tested
+
+- Two players on a dedicated server at the same quern, crucible, anvil and barrel: both see each other's changes live, and taking the same item at once neither copies nor loses it.
+- On that server, the barrel switched off and on again while both players stayed online: both got TFC's barrel screen, then the station again, without rejoining.
+
 # Hands-On TerraFirmaCraft 1.0.1 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

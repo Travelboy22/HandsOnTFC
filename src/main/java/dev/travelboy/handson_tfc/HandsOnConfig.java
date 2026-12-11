@@ -6,9 +6,9 @@ import java.util.Map;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * One switch per TFC block: {@code serverconfig/handson_tfc-server.toml} in the world folder (defaults from
- * {@code defaultconfigs/}). NeoForge sends a server config to every client that joins, so the server decides for everyone: a
- * block switched off there keeps TFC's own use and GUI on every client.
+ * One switch per TFC block: {@code config/handson_tfc-server.toml}, which a copy in a world's {@code serverconfig/} overrides.
+ * NeoForge sends a server config to every client that joins, and {@link ConfigResync} sends it again when the file changes, so
+ * the server decides for everyone: a block switched off there keeps TFC's own use and GUI on every client.
  */
 public final class HandsOnConfig {
     public static final ModConfigSpec SPEC;
