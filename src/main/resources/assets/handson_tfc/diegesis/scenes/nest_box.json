@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's nest box: four places in the straw (TFC's slots 0..3) where eggs are laid and taken.",
+  "$comment": "TFC's nest box, in the world's own frame: hidden pads over the four places where TFC's renderer draws the eggs.",
   "camera": {
     "position": [
       8,
@@ -28,50 +28,89 @@
     {
       "id": "items_0",
       "pos": [
-        5.5,
-        6,
-        5.5
+        2.7,
+        4.2,
+        2.7
       ],
       "slot": {
         "slot": "items[0]",
-        "size": 4
+        "size": 4,
+        "display": "hidden"
       }
     },
     {
       "id": "items_1",
       "pos": [
-        10.5,
-        6,
-        5.5
+        13.3,
+        4.2,
+        2.7
       ],
       "slot": {
         "slot": "items[1]",
-        "size": 4
+        "size": 4,
+        "display": "hidden"
       }
     },
     {
       "id": "items_2",
       "pos": [
-        5.5,
-        6,
-        10.5
+        2.7,
+        4.2,
+        13.3
       ],
       "slot": {
         "slot": "items[2]",
-        "size": 4
+        "size": 4,
+        "display": "hidden"
       }
     },
     {
       "id": "items_3",
       "pos": [
-        10.5,
-        6,
-        10.5
+        13.3,
+        4.2,
+        13.3
       ],
       "slot": {
         "slot": "items[3]",
-        "size": 4
+        "size": 4,
+        "display": "hidden"
       }
+    },
+    {
+      "id": "tfc_screen",
+      "pos": [
+        -3,
+        0.2,
+        3
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": 0.3,
+      "visual": {
+        "item": "minecraft:paper",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8,
+          -8,
+          -2
+        ],
+        "to": [
+          8,
+          8,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.tfc_screen"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's grill over a firepit: five places on the grate (input_0..4, TFC's slots 4..8) where food cooks and waits, fuel dropped under it.",
+  "$comment": "TFC's grill, in the world's own frame (orientation FIXED: the grill has no facing and TFC draws the food at fixed places). input_0..4 are hidden pads over the places on the grate where TFC's renderer draws its slots 4..8; fuel is dropped under it.",
   "camera": {
     "position": [
       8,
@@ -55,61 +55,71 @@
     {
       "id": "input_0",
       "pos": [
-        4,
-        12,
-        4
+        4.8,
+        10.3,
+        4.8
       ],
       "slot": {
         "slot": "input[0]",
-        "size": 4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "input_1",
       "pos": [
-        12,
-        12,
-        4
+        4.8,
+        10.3,
+        11.2
       ],
       "slot": {
         "slot": "input[1]",
-        "size": 4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "input_2",
       "pos": [
-        8,
-        12,
-        8
+        11.2,
+        10.3,
+        4.8
       ],
       "slot": {
         "slot": "input[2]",
-        "size": 4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "input_3",
       "pos": [
-        4,
-        12,
-        12
+        11.2,
+        10.3,
+        11.2
       ],
       "slot": {
         "slot": "input[3]",
-        "size": 4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
       "id": "input_4",
       "pos": [
-        12,
-        12,
-        12
+        8,
+        10.3,
+        8
       ],
       "slot": {
         "slot": "input[4]",
-        "size": 4
+        "size": 3,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
@@ -132,6 +142,41 @@
         ]
       },
       "tooltip": "handson_tfc.heat"
+    },
+    {
+      "id": "tfc_screen",
+      "pos": [
+        -3,
+        0.2,
+        3
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": 0.3,
+      "visual": {
+        "item": "minecraft:paper",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8,
+          -8,
+          -2
+        ],
+        "to": [
+          8,
+          8,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.tfc_screen"
     }
   ],
   "inventory_drawer": {

@@ -23,5 +23,7 @@
   "handson_tfc.sluice.soil": "Shovel soil onto the sluice",
   "handson_tfc.pan.swirl": "Hold and swirl the pan in circles",
   "handson_tfc.blast_furnace.contents": "Ore %s, fuel %s, flux %s (holds %s)",
-  "handson_tfc.sewing.yarn": "String for the stitches"
+  "handson_tfc.sewing.yarn": "String for the stitches",
+  "handson_tfc.tfc_screen": "Open TerraFirmaCraft's screen",
+  "handson_tfc.pot.mouth": "Drop food into the pot"
 }

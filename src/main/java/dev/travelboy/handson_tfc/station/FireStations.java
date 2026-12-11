@@ -2,8 +2,15 @@ package dev.travelboy.handson_tfc.station;
 
 import java.util.List;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
 import com.pockyl.diegesis.api.Diegesis;
+import com.pockyl.diegesis.api.state.SlotRef;
+import com.pockyl.diegesis.api.station.StationContext;
+import com.pockyl.diegesis.api.station.StationLogic;
 import com.pockyl.diegesis.api.station.StationType;
+import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.FirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.GrillBlockEntity;
@@ -24,21 +31,35 @@ public final class FireStations {
             List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
                     Device.Group.of(INPUT, FirepitBlockEntity.SLOT_ITEM_INPUT, 1),
                     Device.Group.output(OUTPUT, FirepitBlockEntity.SLOT_OUTPUT_1, 2)),
-            null, null);
+            null, FuelStaysInTheFire::new);
 
     public static final StationType GRILL = Device.build("grill", Device.blocks(TFCBlocks.GRILL), GrillBlockEntity.class,
             List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
                     Device.Group.of(INPUT, GrillBlockEntity.SLOT_EXTRA_INPUT_START, 5)),
-            null, null);
+            null, FuelStaysInTheFire::new, StationType.Orientation.FIXED);
 
     public static final StationType POT = Device.build("pot", Device.blocks(TFCBlocks.POT, TFCBlocks.STOVE_POT), PotBlockEntity.class,
             List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
                     Device.Group.of(INPUT, 4, 5)),
             // While it boils or holds soup, the pot is TFC's: nothing goes in until it is ladled out.
             (player, pos, state, be) -> !((PotBlockEntity) be).isBoiling() && ((PotBlockEntity) be).getOutput() == null,
-            null);
+            FuelStaysInTheFire::new, StationType.Orientation.FIXED);
 
     private FireStations() {
+    }
+
+    /**
+     * Logs and other firepit fuel go into the fire, never onto it: TFC's pot and grill take any item, so without this a shift-click
+     * of logs would fill the fuel slot and spill the rest into the soup.
+     */
+    private static final class FuelStaysInTheFire implements StationLogic {
+        FuelStaysInTheFire(StationContext station) {
+        }
+
+        @Override
+        public boolean mayPlace(StationContext station, Player player, SlotRef slot, ItemStack stack) {
+            return !(INPUT.equals(slot.group()) && stack.is(TFCTags.Items.FIREPIT_FUEL));
+        }
     }
 
     public static void register() {

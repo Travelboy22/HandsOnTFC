@@ -36,8 +36,10 @@ public final class MetalStations {
             null, BellowsLogic::new, StationType.Orientation.FIXED);
 
     public static final StationType CRUCIBLE = Device.build("crucible", Device.blocks(TFCBlocks.CRUCIBLE), CrucibleBlockEntity.class,
-            List.of(Device.Group.of(INPUT, CrucibleBlockEntity.SLOT_INPUT_START, 9),
-                    Device.Group.of(OUTPUT, CrucibleBlockEntity.SLOT_OUTPUT, 1)),
+            // The pour spot first: a shift-clicked mold or vessel goes where the melt fills it, not into the melt (TFC's input
+            // takes molds too). Ingots and ore don't fit the pour spot, so they still drop into the crucible.
+            List.of(Device.Group.of(OUTPUT, CrucibleBlockEntity.SLOT_OUTPUT, 1),
+                    Device.Group.of(INPUT, CrucibleBlockEntity.SLOT_INPUT_START, 9)),
             null, null);
 
     private MetalStations() {

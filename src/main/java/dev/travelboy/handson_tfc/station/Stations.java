@@ -19,5 +19,6 @@ public final class Stations {
         ScribingStation.register();
         WaterStations.register();
         FurnaceStations.register();
+        TfcScreen.register();
     }
 }

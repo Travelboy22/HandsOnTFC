@@ -43,7 +43,7 @@ public final class StorageStations {
             context -> new Seal(state -> PowderkegBlock.toggleSeal(context.level(), context.pos(), state)));
 
     public static final StationType NEST_BOX = Device.build("nest_box", () -> TfcBlocks.ofClass(NestBoxBlock.class),
-            NestBoxBlockEntity.class, List.of(Device.Group.of(ITEMS, 0, NestBoxBlockEntity.SLOTS)), null, null);
+            NestBoxBlockEntity.class, List.of(Device.Group.of(ITEMS, 0, NestBoxBlockEntity.SLOTS)), null, null, StationType.Orientation.FIXED);
 
     public static final StationType CRATE = Device.build("crate", () -> TfcBlocks.ofClass(CrateBlock.class),
             CrateBlockEntity.class, List.of(Device.Group.of(ITEMS, 0, CrateBlockEntity.SLOTS)), null, null);

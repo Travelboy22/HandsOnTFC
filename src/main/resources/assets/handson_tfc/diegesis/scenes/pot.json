@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's pot over a firepit: what goes in floats on the water (input_0..4, TFC's slots 4..8), logs go under it. Water, soup and lighting stay TFC's own uses with a bucket, a bowl or a firestarter in hand.",
+  "$comment": "TFC's pot over a firepit, in the world's own frame. TFC draws what is in it in the water, stacked in the middle; mouth is a drop zone over the water (food goes into TFC's first free slot 4..8), input_0..4 hidden pads to take things back out. Logs go under it. Water, soup and lighting stay TFC's own uses with a bucket, a bowl or a firestarter in hand.",
   "camera": {
     "position": [
       8,
@@ -61,7 +61,9 @@
       ],
       "slot": {
         "slot": "input[0]",
-        "size": 3.5
+        "size": 3.5,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
@@ -73,7 +75,9 @@
       ],
       "slot": {
         "slot": "input[1]",
-        "size": 3.5
+        "size": 3.5,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
@@ -85,7 +89,9 @@
       ],
       "slot": {
         "slot": "input[2]",
-        "size": 3.5
+        "size": 3.5,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
@@ -97,7 +103,9 @@
       ],
       "slot": {
         "slot": "input[3]",
-        "size": 3.5
+        "size": 3.5,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
@@ -109,7 +117,9 @@
       ],
       "slot": {
         "slot": "input[4]",
-        "size": 3.5
+        "size": 3.5,
+        "display": "hidden",
+        "counts": "never"
       }
     },
     {
@@ -132,6 +142,58 @@
         ]
       },
       "tooltip": "handson_tfc.heat"
+    },
+    {
+      "id": "tfc_screen",
+      "pos": [
+        -3,
+        0.2,
+        3
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": 0.3,
+      "visual": {
+        "item": "minecraft:paper",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8,
+          -8,
+          -2
+        ],
+        "to": [
+          8,
+          8,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.tfc_screen"
+    },
+    {
+      "id": "mouth",
+      "drop_zone": "input",
+      "collider": {
+        "from": [
+          3,
+          9,
+          3
+        ],
+        "to": [
+          13,
+          12,
+          13
+        ]
+      },
+      "tooltip": "handson_tfc.pot.mouth"
     }
   ],
   "inventory_drawer": {

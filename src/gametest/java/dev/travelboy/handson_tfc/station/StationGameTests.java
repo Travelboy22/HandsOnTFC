@@ -460,6 +460,7 @@ public class StationGameTests {
             check(h, station.place(FireStations.FUEL, 0, stack("tfc:wood/log/oak", 1)), type.id() + " refused a log");
             check(h, !station.place(FireStations.FUEL, 0, stack("minecraft:dirt", 1)), type.id() + " took dirt as fuel");
             check(h, station.place(FireStations.INPUT, 0, stack("tfc:food/beef", 1)), type.id() + " refused beef");
+            check(h, !station.place(FireStations.INPUT, 1 % (type == FireStations.FIREPIT ? 1 : 5), stack("tfc:wood/log/oak", 1)), type.id() + " took a log as food");
         }
         FakeStation firepitStation = FakeStation.block(FireStations.FIREPIT, h.getLevel(), firepit, player);
         check(h, !firepitStation.place(FireStations.OUTPUT, 0, stack("tfc:food/beef", 1)), "the firepit's output took an item");

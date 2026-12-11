@@ -5,6 +5,14 @@
 - A firestarter, torch, flint and steel, bucket, jug or any other tool or fluid container in hand no longer opens a device station (firepit, grill, pot, forge, crucible and the rest). It gets TFC's own use again: lighting the fire, filling the pot. Before, the pot took any of them as an ingredient and opened its station instead.
 - The blast furnace's tuyere slot, and every other device slot, now also follows the slot rules TFC keeps on the block entity. Before, the tuyere slot took any item.
 - Output slots (quern flour, barrel's returned container, firepit outputs, mold table casts) refuse items in the slot storage itself, not only in the station's rules.
+- Logs and other fuel shift-clicked into a pot or grill go into the fire only. Before, the extra logs spilled into the soup ingredients or onto the grate.
+- A mold or vessel shift-clicked into the crucible goes to the pouring spot, where TFC fills it. Before, it went into the melt.
+- The grill, pot, nest box, charcoal forge and quern no longer draw their contents twice (once by TFC, once by the station). The station's slots now sit exactly where TFC draws the items.
+- README: TFC's screen was documented as sneak and use, which gives TFC's sneak action instead. The config file is `config/handson_tfc-server.toml`, overridable per world in `serverconfig/`.
+
+## New
+
+- A sheet of paper beside every station that has a TFC screen (anvil, barrel, firepit, grill, pot, charcoal forge, crucible, large vessel, powderkeg, nest box, crate, blast furnace, firebox, log pile, sewing table, scribing table). Clicking it opens TFC's usual screen.
 
 ## Tests
 

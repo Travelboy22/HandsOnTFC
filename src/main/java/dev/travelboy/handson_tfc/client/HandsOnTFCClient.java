@@ -28,6 +28,9 @@ public final class HandsOnTFCClient {
     }
 
     private static void registerBehaviors() {
+        for (var type : dev.travelboy.handson_tfc.station.TfcScreen.stations()) {
+            DiegesisClient.addBehavior(type.id(), TfcScreenBehavior::new);
+        }
         DiegesisClient.registerBehavior(QuernStation.ID, QuernBehavior::new);
         DiegesisClient.registerBehavior(AnvilStation.ID, AnvilBehavior::new);
         DiegesisClient.addBook(AnvilStation.ID, view -> new AnvilBook());

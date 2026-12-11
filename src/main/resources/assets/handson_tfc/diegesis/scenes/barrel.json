@@ -116,6 +116,41 @@
         ]
       },
       "hidden": true
+    },
+    {
+      "id": "tfc_screen",
+      "pos": [
+        -3,
+        0.2,
+        3
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": 0.3,
+      "visual": {
+        "item": "minecraft:paper",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8,
+          -8,
+          -2
+        ],
+        "to": [
+          8,
+          8,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.tfc_screen"
     }
   ],
   "inventory_drawer": {

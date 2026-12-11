@@ -2,7 +2,7 @@
 
 Work TerraFirmaCraft's blocks with your own hands, right in the world. Using a TFC workstation brings the camera to it, and you work with the block itself instead of a screen. You turn the quern by its handle, strike the anvil where each technique lands, knock flakes off a stone, pump the bellows and draw the shuttle across the loom.
 
-Every result still comes from TerraFirmaCraft. Its recipes, timers, heat, wear and rules decide everything, so the mod changes how you give TFC its input, not what TFC makes. Sneak and use a block to open TFC's usual screen.
+Every result still comes from TerraFirmaCraft. Its recipes, timers, heat, wear and rules decide everything, so the mod changes how you give TFC its input, not what TFC makes. Every station with a TFC screen has a sheet of paper beside the block: click it to open TFC's usual screen.
 
 A fork of [Hands-On Fishing](https://github.com/Pocky-l/handson-fishing) by Pocky, built on Pocky's library [Diegesis](https://www.curseforge.com/minecraft/mc-mods/diegesis).
 
@@ -37,14 +37,15 @@ Glassworking, the bloomery, the pit kiln and TFC's mechanical blocks have no scr
 ## Controls
 
 - **Open a station:** use the block (right click) without sneaking. With a prospector's pick, a firestarter, a bucket, a bowl or any item the block does not take, TFC's own use of the block runs instead.
-- **TFC's screen:** sneak and use the block.
+- **TFC's screen:** click the sheet of paper beside the block in the station view. Sneak and use keeps TFC's own sneak action (sealing a barrel, taking an item off), as in TFC.
+- **Tools and containers:** a firestarter, torch, bucket, jug, mold or any tool in hand gets TFC's own use of the block. Open the station with an empty hand and put molds or containers in from the item strip.
 - **Leave:** Escape or E, or walk away.
 - **Items:** click, shift-click, drag and the wheel work as in any inventory.
 - **Next station:** with stations side by side, move the cursor to the screen's edge to fly over to the next one.
 
 ## Configuration
 
-`serverconfig/handson_tfc-server.toml` in the world folder (defaults can go in `defaultconfigs/`). It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `loom`, `scraping`, `large_vessel`, `powderkeg`, `nest_box`, `crate`, `sewing_table`, `salad`, `scribing_table`, `sluice`, `pan`, `blast_furnace`, `firebox`, `log_pile`, `mold_table`.
+`config/handson_tfc-server.toml` in the game folder; a copy in a world's `serverconfig/` folder overrides it for that world. Changes apply without a restart. It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `loom`, `scraping`, `large_vessel`, `powderkeg`, `nest_box`, `crate`, `sewing_table`, `salad`, `scribing_table`, `sluice`, `pan`, `blast_furnace`, `firebox`, `log_pile`, `mold_table`.
 
 A station switched off keeps TFC's screen. The server's file decides for every player, because NeoForge sends it to each client that joins.
 
