@@ -19,13 +19,13 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
 /**
- * The firepit's waiting logs: TFC's fuel slots 1 to 3 (the logs after the burning one) lean on the stones on the pit's east side
+ * The firepit's waiting logs: TFC's fuel slots 0 to 2 (the burning log is out of the slots, TFC takes it as it catches) lean on the stones on the pit's east side
  * (the player's left in the firepit's view, which always looks from the north), each drawn as its own log, bark and rings of
- * its wood, never alight. Slot 0, the burning log, lies in the fire as TFC draws it.
+ * its wood, never alight. While the pit burns, one log lies in the fire.
  */
 public final class FirepitLogs {
-    /** Where a waiting slot's log lies along the pit's side: the next to burn nearest the player (north), the fuel place (slot 3) at the top of the pile. */
-    private static final float[] ALONG = {0.0F, 2.5F / 16.0F, 6.5F / 16.0F, 10.5F / 16.0F};
+    /** Where a waiting slot's log lies along the pit's side: the next to burn (slot 0) nearest the player (north). */
+    private static final float[] ALONG = {2.5F / 16.0F, 6.5F / 16.0F, 10.5F / 16.0F};
 
     private FirepitLogs() {
     }
@@ -37,6 +37,12 @@ public final class FirepitLogs {
         }
         BlockState state = item.getBlock().defaultBlockState();
         return state.hasProperty(RotatedPillarBlock.AXIS) ? state.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X) : state;
+    }
+
+    /** The log in the fire while it burns: TFC's own first log, glowing. */
+    public static BakedModel burning() {
+        return Minecraft.getInstance().getModelManager().getModel(net.minecraft.client.resources.model.ModelResourceLocation.standalone(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "block/firepit_log_1_red")));
     }
 
     public static BakedModel model(BlockState log) {

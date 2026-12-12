@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.28 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The firepit hid one of its logs. TFC takes the log that burns out of its fuel slots as it catches, so the first slot holds the next log to burn, not the burning one. Now one log burns in the fire while it is lit, the next three wait on the pile beside it, each in its own wood, and the log the player puts in floats in front of the pile again, where it was.
+
 # Hands-On TerraFirmaCraft 1.0.27 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

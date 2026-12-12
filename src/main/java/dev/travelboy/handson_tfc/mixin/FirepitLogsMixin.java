@@ -31,9 +31,10 @@ import dev.travelboy.handson_tfc.HandsOnConfig;
 import dev.travelboy.handson_tfc.client.FirepitLogs;
 
 /**
- * TFC draws one log in the firepit for each of its four fuel slots, burning or not. With the firepit station on, only the
- * burning one (slot 0) lies in the fire; the other three lean on the stones on the pit's east side as plain logs of their own
- * wood, never alight, whichever way the pit lies.
+ * TFC draws one log in the firepit for each of its four fuel slots. But the log that burns is no longer in them: TFC takes it
+ * out of slot 0 as it catches, so slot 0 is the next to burn. With the firepit station on, one log lies in the fire while it
+ * burns, and the next three (slots 0 to 2) lean on the stones on the pit's east side as plain logs of their own wood, never
+ * alight, whichever way the pit lies; slot 3, where the player puts logs, the station shows as a floating item.
  */
 @Mixin(value = FirepitBlockEntityRenderer.class, remap = false)
 public abstract class FirepitLogsMixin {
@@ -64,12 +65,16 @@ public abstract class FirepitLogsMixin {
             }
         }
         handson_tfc$drawn++;
-        if (slot < 1 || !HandsOnConfig.enabled("firepit") || !fire.getBlockState().is(TFCBlocks.FIREPIT.get())) {
+        if (slot < 0 || !HandsOnConfig.enabled("firepit") || !fire.getBlockState().is(TFCBlocks.FIREPIT.get())) {
             original.call(renderer, level, model, state, pos, pose, buffer, checkSides, random, seed, overlay, data, type);
+            return;
+        }
+        if (slot == 3) {
             return;
         }
         net.minecraft.world.level.block.state.BlockState log = FirepitLogs.log(fire.getInventory().getStackInSlot(slot));
         if (log == null) {
+            // Fuel that is not a log (peat, a stick bundle) keeps TFC's own look.
             original.call(renderer, level, model, state, pos, pose, buffer, checkSides, random, seed, overlay, data, type);
             return;
         }
@@ -82,6 +87,27 @@ public abstract class FirepitLogsMixin {
         }
         FirepitLogs.lean(pose, slot);
         FirepitLogs.draw(pose, buffer, log, light);
+        pose.popPose();
+    }
+
+    /** The log burning: drawn in the fire, as TFC draws its first log, while the pit is lit. */
+    @Inject(method = "render(Lnet/dries007/tfc/common/blockentities/AbstractFirepitBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            at = @At("TAIL"), require = 0)
+    private void handson_tfc$burningLog(AbstractFirepitBlockEntity<?> fire, float partialTick, PoseStack pose, MultiBufferSource buffers,
+            int light, int overlay, CallbackInfo ci) {
+        if (fire.getLevel() == null || !HandsOnConfig.enabled("firepit") || !fire.getBlockState().is(TFCBlocks.FIREPIT.get())
+                || !fire.getBlockState().getValue(FirepitBlock.LIT)) {
+            return;
+        }
+        pose.pushPose();
+        if (fire.getBlockState().getValue(FirepitBlock.AXIS) == Direction.Axis.Z) {
+            pose.translate(0.5F, 0.5F, 0.5F);
+            pose.mulPose(Axis.YP.rotationDegrees(90.0F));
+            pose.translate(-0.5F, -0.5F, -0.5F);
+        }
+        net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getModelRenderer().tesselateWithAO(fire.getLevel(),
+                FirepitLogs.burning(), fire.getBlockState(), fire.getBlockPos(), pose, buffers.getBuffer(RenderType.solid()), true,
+                RandomSource.create(), 42L, overlay, ModelData.EMPTY, RenderType.solid());
         pose.popPose();
     }
 }
