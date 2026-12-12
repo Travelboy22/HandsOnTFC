@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.27 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The place to put logs on the firepit is the top log of the pile beside it, instead of a log floating in front. All three waiting logs lean on the pile; click the top one to put logs in or take one back. While it is empty, TFC's oak log shows there in grey.
+
 # Hands-On TerraFirmaCraft 1.0.26 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

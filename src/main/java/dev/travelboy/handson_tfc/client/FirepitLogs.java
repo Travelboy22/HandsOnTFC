@@ -24,8 +24,8 @@ import com.mojang.math.Axis;
  * its wood, never alight. Slot 0, the burning log, lies in the fire as TFC draws it.
  */
 public final class FirepitLogs {
-    /** Where a waiting slot's log lies along the pit's side; the newest (slot 3) nearest the player, on the north. */
-    private static final float[] ALONG = {0.0F, 10.5F / 16.0F, 6.5F / 16.0F, 2.5F / 16.0F};
+    /** Where a waiting slot's log lies along the pit's side: the next to burn nearest the player (north), the fuel place (slot 3) at the top of the pile. */
+    private static final float[] ALONG = {0.0F, 2.5F / 16.0F, 6.5F / 16.0F, 10.5F / 16.0F};
 
     private FirepitLogs() {
     }
