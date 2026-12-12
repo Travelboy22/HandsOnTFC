@@ -2,6 +2,8 @@ package dev.travelboy.handson_tfc.client;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 import com.pockyl.diegesis.api.client.DiegesisClient;
 
@@ -25,6 +27,7 @@ public final class HandsOnTFCClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(HandsOnTFCClient::registerBehaviors));
+        NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, event -> WorkedQuerns.nextFrame());
     }
 
     private static void registerBehaviors() {

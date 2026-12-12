@@ -61,4 +61,12 @@ public abstract class QuernRendererMixin {
             original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
         }
     }
+
+    /** The stone's turn: eased from where the hand left it when the player has just stepped away from the station. */
+    @WrapOperation(
+            method = "render(Lnet/dries007/tfc/common/blockentities/QuernBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            at = @At(value = "INVOKE", target = "Lnet/dries007/tfc/common/blockentities/QuernBlockEntity;getRotationAngle(F)F"))
+    private float handson_tfc$settleFromHand(QuernBlockEntity quern, float partialTick, Operation<Float> original) {
+        return WorkedQuerns.handstoneAngle(quern.getBlockPos(), original.call(quern, partialTick));
+    }
 }

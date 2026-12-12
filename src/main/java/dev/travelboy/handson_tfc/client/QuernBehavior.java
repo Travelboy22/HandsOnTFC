@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 
 import com.pockyl.diegesis.api.client.StationBehavior;
 import com.pockyl.diegesis.api.client.StationView;
@@ -37,6 +38,10 @@ final class QuernBehavior implements StationBehavior {
     private float lastCursor = Float.NaN;
     private float angle;
     private float unsent;
+    /** Whether the station's stone stands in for TFC's this frame. */
+    private boolean showing;
+    /** Set when the scene is ready: the station's stone starts where TFC's stands. */
+    private boolean started;
 
     QuernBehavior(StationView view) {
     }
@@ -48,7 +53,29 @@ final class QuernBehavior implements StationBehavior {
 
     @Override
     public void onClose(StationView view) {
-        WorkedQuerns.forget(view.pos());
+        handBack(view);
+    }
+
+    /**
+     * The scene turns with the side the player works from, TFC's stone with the world. The scene's turn is measured where the
+     * scene puts its +x in the world, as a turn about +Y (degrees). The station's stone turns about +Y by the scene's turn less
+     * its own angle, TFC's by less TFC's angle, so TFC's angle is the station's less the scene's turn.
+     */
+    private static float sceneTurn(StationView view) {
+        Vec3 middle = view.toWorld(MIDDLE, 0.0F, MIDDLE);
+        Vec3 east = view.toWorld(MIDDLE + 8.0F, 0.0F, MIDDLE).subtract(middle);
+        return (float) Math.toDegrees(Math.atan2(-east.z, east.x));
+    }
+
+    private static float tfcAngle(StationView view, float stationAngle) {
+        return stationAngle - sceneTurn(view);
+    }
+
+    private void handBack(StationView view) {
+        if (showing) {
+            showing = false;
+            WorkedQuerns.left(view.pos(), tfcAngle(view, angle));
+        }
     }
 
     @Override
@@ -68,6 +95,12 @@ final class QuernBehavior implements StationBehavior {
 
     @Override
     public void frame(StationView view, float deltaSeconds) {
+        if (!started) {
+            started = true;
+            if (view.level().getBlockEntity(view.pos()) instanceof QuernBlockEntity quern) {
+                angle = Mth.positiveModulo((float) Math.toDegrees(quern.getRotationAngle(0.0F)) + sceneTurn(view), 360.0F);
+            }
+        }
         if (turning) {
             Optional<Vector3f> cursor = view.cursorOn(TOP);
             if (cursor.isPresent()) {
@@ -94,10 +127,16 @@ final class QuernBehavior implements StationBehavior {
         });
         // The scene's handstone stands in for TFC's only while the block is hidden for working it, and only over a real one.
         // Otherwise TFC draws the quern itself, and an empty quern would show a handstone that is not there.
-        boolean real = view.level().getBlockEntity(view.pos()) instanceof QuernBlockEntity quern && quern.hasHandstone();
-        view.node(HANDSTONE).ifPresent(node -> node.setVisible(real && view.isBlockHidden()));
-        if (view.isBlockHidden()) {
-            WorkedQuerns.seen(view.pos());
+        // Exactly one of the two stones is drawn each frame: TFC leaves its own out just while the station's shows, and takes over
+        // at the station's angle when it stops, easing back to its own.
+        QuernBlockEntity quern = view.level().getBlockEntity(view.pos()) instanceof QuernBlockEntity found ? found : null;
+        boolean show = quern != null && quern.hasHandstone() && view.isBlockHidden();
+        view.node(HANDSTONE).ifPresent(node -> node.setVisible(show));
+        if (show) {
+            WorkedQuerns.seen(view.pos(), tfcAngle(view, angle));
+            showing = true;
+        } else {
+            handBack(view);
         }
     }
 

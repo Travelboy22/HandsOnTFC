@@ -38,8 +38,9 @@ public final class QuernStation {
             .logic(QuernLogic::new)
             .openWhen(QuernStation::opens)
             .hidesBlock()
-            // The quern has no facing, and TFC draws the flour at a fixed edge of the stone: the scene stays in the world's frame.
-            .orientation(StationType.Orientation.FIXED)
+            // The view comes from the player's side, so stepping in and out does not swing the camera round the quern. The
+            // station's stone takes over from TFC's at TFC's angle and hands it back at its own (QuernBehavior).
+            .orientation(StationType.Orientation.PLAYER)
             .build();
 
     private QuernStation() {

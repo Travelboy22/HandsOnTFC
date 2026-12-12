@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.7 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Stepping away from the quern no longer flashes: for a moment no handstone was drawn, then TFC's jumped back to its own angle. Now TFC's handstone takes over exactly where your hand left it and turns smoothly back to its resting angle.
+- The quern's view comes from the side you stand on, so stepping in and out no longer swings the camera round the quern. The handstone starts at the angle TFC shows it at.
+
 # Hands-On TerraFirmaCraft 1.0.6 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
