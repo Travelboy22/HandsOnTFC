@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.5 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The quern's flour can be taken at the station: it lies on the ledge with its count, and a click picks it up. Before, it could not be reached there.
+- The grain on the quern showed twice, once with its count and once as TFC draws it, cutting through each other. While you work the quern, only the station's grain and flour are drawn.
+- The quern's handle zone is the wooden peg on the handstone, and it goes round with the stone. Before, it covered the whole stone, so the grain and flour under it could not be clicked.
+
 # Hands-On TerraFirmaCraft 1.0.4 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
