@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.19 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- On a stone anvil, the pieces, flux and hammer landed away from where the player put them, and the hammer and flux lay upside down, whenever the anvil was used from any side but one. A stone anvil has no front, so its view turned to whichever side you came from, while the items always lay the same way. The view now keeps to one side, and the items lie as on a metal anvil, each on its own picture, from whatever side you use it.
+
 # Hands-On TerraFirmaCraft 1.0.18 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

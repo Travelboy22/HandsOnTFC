@@ -53,6 +53,9 @@ public final class AnvilStation {
                         .build())
                 .logic(AnvilLogic::new)
                 .openWhen(AnvilStation::opens)
+                // A stone anvil has no facing, and TFC lays its items the same way whatever side it is used from: the view
+                // must keep to that one side too, or the pieces land away from their places.
+                .orientation(rock ? StationType.Orientation.FIXED : StationType.Orientation.AUTO)
                 .build();
     }
 

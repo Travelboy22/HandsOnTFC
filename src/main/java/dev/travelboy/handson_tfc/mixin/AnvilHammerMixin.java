@@ -8,9 +8,13 @@ import net.minecraft.world.level.Level;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.dries007.tfc.client.render.blockentity.AnvilBlockEntityRenderer;
+import net.dries007.tfc.common.blockentities.AnvilBlockEntity;
+import net.dries007.tfc.common.blocks.rock.RockAnvilBlock;
+import org.joml.Quaternionf;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -19,7 +23,8 @@ import dev.travelboy.handson_tfc.HandsOnConfig;
 /**
  * TFC lays the hammer on the anvil (its first item) with its handle over the flux, and the flux (its last) where the ingots
  * cover it. With the anvil station on, the hammer lies a little further toward the horn, mirrored, and the flux a little toward the
- * horn too, so all of them show; the station's places match.
+ * horn too, so all of them show; the station's places match. A stone anvil has no facing and TFC lays its items as if it faced
+ * south; the stone anvil station keeps to the north, so there they lie as on a metal anvil facing north.
  */
 @Mixin(value = AnvilBlockEntityRenderer.class, remap = false)
 public abstract class AnvilHammerMixin {
@@ -66,5 +71,17 @@ public abstract class AnvilHammerMixin {
         pose.translate(FLUX_TOWARD_HORN, FLUX_UP, 0.0F);
         original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
         pose.popPose();
+    }
+
+    @WrapOperation(
+            method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            at = @At(value = "INVOKE", target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;", ordinal = 1),
+            require = 0)
+    private Quaternionf handson_tfc$stoneAnvilFacesNorth(Axis axis, float degrees, Operation<Quaternionf> original,
+            @Local(argsOnly = true) AnvilBlockEntity anvil) {
+        if (HandsOnConfig.enabled("anvil") && anvil.getBlockState().getBlock() instanceof RockAnvilBlock) {
+            degrees += 180.0F;
+        }
+        return original.call(axis, degrees);
     }
 }
