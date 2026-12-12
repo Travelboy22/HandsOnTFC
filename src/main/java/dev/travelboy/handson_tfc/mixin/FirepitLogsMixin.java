@@ -86,6 +86,7 @@ public abstract class FirepitLogsMixin {
             return;
         }
         FirepitLogs.drawPile(fire, pose, buffers, light, partialTick);
+        FirepitLogs.drawDone(fire, pose, buffers, light, overlay);
         if (!fire.getBlockState().getValue(FirepitBlock.LIT)) {
             return;
         }

@@ -265,4 +265,27 @@ public final class FirepitLogs {
         pile.logs.clear();
         pile.logs.addAll(next);
     }
+
+    /** The firepit's two places for what is done, on the ring's front stones, as the firepit's view has them: x, y, z in pixels. */
+    private static final float[][] DONE = {{11.0F, 2.05F, 2.5F}, {5.0F, 2.05F, 1.5F}};
+    private static final float DONE_SIZE = 3.5F / 16.0F;
+
+    /** Draws what is done lying on the ring's stones, in the world as in the firepit's view (which only clicks them). */
+    public static void drawDone(AbstractFirepitBlockEntity<?> fire, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        int[] slots = {net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_OUTPUT_1,
+                net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_OUTPUT_2};
+        for (int i = 0; i < slots.length; i++) {
+            ItemStack stack = fire.getInventory().getStackInSlot(slots[i]);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            pose.pushPose();
+            pose.translate(DONE[i][0] / 16.0F, DONE[i][1] / 16.0F, DONE[i][2] / 16.0F);
+            pose.mulPose(Axis.XP.rotationDegrees(90.0F));
+            pose.scale(DONE_SIZE, DONE_SIZE, DONE_SIZE);
+            Minecraft.getInstance().getItemRenderer().renderStatic(stack, net.minecraft.world.item.ItemDisplayContext.FIXED, light, overlay,
+                    pose, buffers, fire.getLevel(), (int) fire.getBlockPos().asLong() + i);
+            pose.popPose();
+        }
+    }
 }

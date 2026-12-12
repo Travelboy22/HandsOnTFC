@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.30 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- What the firepit has finished cooking lies on the front stones of its ring in the world, where the firepit's view has it, not only while the view is open.
+
 # Hands-On TerraFirmaCraft 1.0.29 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
