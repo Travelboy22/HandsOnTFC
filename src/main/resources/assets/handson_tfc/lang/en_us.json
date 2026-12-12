@@ -25,5 +25,9 @@
   "handson_tfc.blast_furnace.contents": "Ore %s, fuel %s, flux %s (holds %s)",
   "handson_tfc.sewing.yarn": "String for the stitches",
   "handson_tfc.tfc_screen": "Open TerraFirmaCraft's screen",
-  "handson_tfc.pot.mouth": "Drop food into the pot"
+  "handson_tfc.pot.mouth": "Drop food into the pot",
+  "handson_tfc.anvil.place_main": "Piece to work: a hot ingot or piece",
+  "handson_tfc.anvil.place_second": "Second piece, to weld onto the first",
+  "handson_tfc.anvil.place_hammer": "Hammer",
+  "handson_tfc.anvil.place_flux": "Flux, for welding"
 }

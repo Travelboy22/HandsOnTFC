@@ -1,19 +1,19 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "A TFC anvil seen from its side (the +x side; hardy prongs at z 13..16 on the left, horn at z 0..5 on the right). The face is x 5.5..10.5, z 5..13 at 11 px. TFC's own renderer draws what lies on the face, glowing with its heat: the hammer, the flux, the piece, the second piece; the slots are hidden pads over those places. Near the player lie TFC's eight technique buttons as its own screen lays them out, two rows of four (light, medium, punch, bend over hard, draw, upset, shrink), each drawn with TFC's button and icon. Floating between them and the anvil, tilted to the player, is TFC's work bar (work_card), drawn by WorkBarPainter straight from TFC's anvil texture exactly as TFC's screen draws it. Under it the plan's three rules (rules) show TFC's icon for each on a green (met) or red button. The buttons and rule icons are sprites cut from tfc:textures/gui/anvil.png (written tfc:gui/anvil) by assets/minecraft/atlases/blocks.json.",
+  "$comment": "A TFC anvil seen from its side (the +x side; hardy prongs at z 13..16 on the left, horn at z 0..5 on the right). The face is x 5.5..10.5, z 5..13 at 11 px. TFC's own renderer draws what lies on the face, glowing with its heat: the hammer, the flux, the piece, the second piece; the slots are hidden pads over those places. Near the player lie TFC's eight technique buttons as its own screen lays them out, two rows of four (light, medium, punch, bend over hard, draw, upset, shrink), each drawn with TFC's button and icon. Floating between them and the anvil, tilted to the player, is TFC's work bar (work_card), drawn by WorkBarPainter straight from TFC's anvil texture exactly as TFC's screen draws it. Just above it, in its tilted plane, the plan's three rules (rules) show TFC's icon for each on a green (met) or red button. The buttons and rules are drawn by TfcButtonPainter from TFC's own anvil texture (as shipped in TFC), the bar by WorkBarPainter from the texture in use.",
   "idle_visible": false,
   "camera": {
     "position": [
-      48,
-      30,
+      36,
+      40,
       8.5
     ],
     "target": [
       15,
-      3,
+      1,
       8.5
     ],
-    "fov": 48
+    "fov": 44
   },
   "interface": {
     "hover_outline": true,
@@ -48,7 +48,24 @@
         "size": 2.2,
         "display": "hidden",
         "counts": "never"
-      }
+      },
+      "tooltip": "handson_tfc.anvil.place_main",
+      "children": [
+        {
+          "id": "main_hint",
+          "pos": [
+            0,
+            0.1,
+            0
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "pickable": false
+        }
+      ]
     },
     {
       "id": "second",
@@ -62,7 +79,24 @@
         "size": 2.2,
         "display": "hidden",
         "counts": "never"
-      }
+      },
+      "tooltip": "handson_tfc.anvil.place_second",
+      "children": [
+        {
+          "id": "second_hint",
+          "pos": [
+            0,
+            0.1,
+            0
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "pickable": false
+        }
+      ]
     },
     {
       "id": "hammer",
@@ -74,12 +108,26 @@
       "slot": {
         "slot": "hammer",
         "size": 2.2,
-        "ghost": [
-          "#c:tools/hammer"
-        ],
         "display": "hidden",
         "counts": "never"
-      }
+      },
+      "tooltip": "handson_tfc.anvil.place_hammer",
+      "children": [
+        {
+          "id": "hammer_hint",
+          "pos": [
+            0,
+            0.1,
+            0
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "pickable": false
+        }
+      ]
     },
     {
       "id": "flux",
@@ -91,17 +139,31 @@
       "slot": {
         "slot": "flux",
         "size": 2.2,
-        "ghost": [
-          "#tfc:welding_flux"
-        ],
         "display": "hidden",
         "counts": "never"
-      }
+      },
+      "tooltip": "handson_tfc.anvil.place_flux",
+      "children": [
+        {
+          "id": "flux_hint",
+          "pos": [
+            0,
+            0.1,
+            0
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "pickable": false
+        }
+      ]
     },
     {
       "id": "hit_light",
       "pos": [
-        24.0,
+        23.4,
         0.05,
         14.4
       ],
@@ -118,31 +180,6 @@
         ]
       },
       "tooltip": "tfc.enum.forgestep.hit_light",
-      "children": [
-        {
-          "id": "hit_light_button",
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_hit_light",
-            "double_sided": true
-          },
-          "pickable": false
-        },
-        {
-          "id": "hit_light_icon",
-          "pos": [
-            0,
-            0.08,
-            0
-          ],
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/icon_hit_light",
-            "double_sided": true
-          },
-          "pickable": false
-        }
-      ],
       "rotation": [
         0,
         180,
@@ -152,7 +189,7 @@
     {
       "id": "hit_medium",
       "pos": [
-        24.0,
+        23.4,
         0.05,
         10.6
       ],
@@ -169,31 +206,6 @@
         ]
       },
       "tooltip": "tfc.enum.forgestep.hit_medium",
-      "children": [
-        {
-          "id": "hit_medium_button",
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_hit_medium",
-            "double_sided": true
-          },
-          "pickable": false
-        },
-        {
-          "id": "hit_medium_icon",
-          "pos": [
-            0,
-            0.08,
-            0
-          ],
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/icon_hit_medium",
-            "double_sided": true
-          },
-          "pickable": false
-        }
-      ],
       "rotation": [
         0,
         180,
@@ -203,7 +215,7 @@
     {
       "id": "punch",
       "pos": [
-        24.0,
+        23.4,
         0.05,
         6.8
       ],
@@ -220,31 +232,6 @@
         ]
       },
       "tooltip": "tfc.enum.forgestep.punch",
-      "children": [
-        {
-          "id": "punch_button",
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_punch",
-            "double_sided": true
-          },
-          "pickable": false
-        },
-        {
-          "id": "punch_icon",
-          "pos": [
-            0,
-            0.08,
-            0
-          ],
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/icon_punch",
-            "double_sided": true
-          },
-          "pickable": false
-        }
-      ],
       "rotation": [
         0,
         180,
@@ -254,7 +241,7 @@
     {
       "id": "bend",
       "pos": [
-        24.0,
+        23.4,
         0.05,
         3.0
       ],
@@ -271,31 +258,6 @@
         ]
       },
       "tooltip": "tfc.enum.forgestep.bend",
-      "children": [
-        {
-          "id": "bend_button",
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_bend",
-            "double_sided": true
-          },
-          "pickable": false
-        },
-        {
-          "id": "bend_icon",
-          "pos": [
-            0,
-            0.08,
-            0
-          ],
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/icon_bend",
-            "double_sided": true
-          },
-          "pickable": false
-        }
-      ],
       "rotation": [
         0,
         180,
@@ -305,7 +267,7 @@
     {
       "id": "hit_hard",
       "pos": [
-        27.8,
+        26.8,
         0.05,
         14.4
       ],
@@ -322,31 +284,6 @@
         ]
       },
       "tooltip": "tfc.enum.forgestep.hit_hard",
-      "children": [
-        {
-          "id": "hit_hard_button",
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_hit_hard",
-            "double_sided": true
-          },
-          "pickable": false
-        },
-        {
-          "id": "hit_hard_icon",
-          "pos": [
-            0,
-            0.08,
-            0
-          ],
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/icon_hit_hard",
-            "double_sided": true
-          },
-          "pickable": false
-        }
-      ],
       "rotation": [
         0,
         180,
@@ -356,7 +293,7 @@
     {
       "id": "draw",
       "pos": [
-        27.8,
+        26.8,
         0.05,
         10.6
       ],
@@ -373,31 +310,6 @@
         ]
       },
       "tooltip": "tfc.enum.forgestep.draw",
-      "children": [
-        {
-          "id": "draw_button",
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_draw",
-            "double_sided": true
-          },
-          "pickable": false
-        },
-        {
-          "id": "draw_icon",
-          "pos": [
-            0,
-            0.08,
-            0
-          ],
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/icon_draw",
-            "double_sided": true
-          },
-          "pickable": false
-        }
-      ],
       "rotation": [
         0,
         180,
@@ -407,7 +319,7 @@
     {
       "id": "upset",
       "pos": [
-        27.8,
+        26.8,
         0.05,
         6.8
       ],
@@ -424,31 +336,6 @@
         ]
       },
       "tooltip": "tfc.enum.forgestep.upset",
-      "children": [
-        {
-          "id": "upset_button",
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_upset",
-            "double_sided": true
-          },
-          "pickable": false
-        },
-        {
-          "id": "upset_icon",
-          "pos": [
-            0,
-            0.08,
-            0
-          ],
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/icon_upset",
-            "double_sided": true
-          },
-          "pickable": false
-        }
-      ],
       "rotation": [
         0,
         180,
@@ -458,7 +345,7 @@
     {
       "id": "shrink",
       "pos": [
-        27.8,
+        26.8,
         0.05,
         3.0
       ],
@@ -475,31 +362,6 @@
         ]
       },
       "tooltip": "tfc.enum.forgestep.shrink",
-      "children": [
-        {
-          "id": "shrink_button",
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_shrink",
-            "double_sided": true
-          },
-          "pickable": false
-        },
-        {
-          "id": "shrink_icon",
-          "pos": [
-            0,
-            0.08,
-            0
-          ],
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/icon_shrink",
-            "double_sided": true
-          },
-          "pickable": false
-        }
-      ],
       "rotation": [
         0,
         180,
@@ -549,12 +411,12 @@
     {
       "id": "work_card",
       "pos": [
-        17.0,
-        8.0,
+        20.9,
+        3.0,
         8.5
       ],
       "rotation": [
-        -37,
+        -62,
         90,
         0
       ]
@@ -562,154 +424,91 @@
     {
       "id": "rules",
       "pos": [
-        17.2,
-        2.5,
+        16.4,
+        4.85,
         8.5
       ],
       "rotation": [
         0,
         180,
-        0
+        22.2
       ],
       "children": [
         {
           "id": "rule_0",
           "pos": [
-            -3.3,
             0,
-            -3.6
+            0,
+            -4.4
           ],
           "collider": {
             "from": [
-              -1.7,
+              -2.2,
               -0.2,
-              -1.7
+              -2.0
             ],
             "to": [
-              1.7,
+              2.2,
               0.6,
-              1.7
+              2.0
             ]
-          },
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_hit_light",
-            "double_sided": true
-          },
-          "children": [
-            {
-              "id": "rule_0_icon",
-              "pos": [
-                0,
-                0.08,
-                0
-              ],
-              "visual": {
-                "mesh": "handson_tfc:anvil_tile",
-                "texture": "handson_tfc:anvil/icon_hit_light",
-                "double_sided": true
-              },
-              "pickable": false
-            }
-          ]
+          }
         },
         {
           "id": "rule_1",
           "pos": [
-            -3.3,
+            0,
             0,
             0
           ],
           "collider": {
             "from": [
-              -1.7,
+              -2.2,
               -0.2,
-              -1.7
+              -2.0
             ],
             "to": [
-              1.7,
+              2.2,
               0.6,
-              1.7
+              2.0
             ]
-          },
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_hit_light",
-            "double_sided": true
-          },
-          "children": [
-            {
-              "id": "rule_1_icon",
-              "pos": [
-                0,
-                0.08,
-                0
-              ],
-              "visual": {
-                "mesh": "handson_tfc:anvil_tile",
-                "texture": "handson_tfc:anvil/icon_hit_light",
-                "double_sided": true
-              },
-              "pickable": false
-            }
-          ]
+          }
         },
         {
           "id": "rule_2",
           "pos": [
-            -3.3,
             0,
-            3.6
+            0,
+            4.4
           ],
           "collider": {
             "from": [
-              -1.7,
+              -2.2,
               -0.2,
-              -1.7
+              -2.0
             ],
             "to": [
-              1.7,
+              2.2,
               0.6,
-              1.7
+              2.0
             ]
-          },
-          "visual": {
-            "mesh": "handson_tfc:anvil_tile",
-            "texture": "handson_tfc:anvil/button_hit_light",
-            "double_sided": true
-          },
-          "children": [
-            {
-              "id": "rule_2_icon",
-              "pos": [
-                0,
-                0.08,
-                0
-              ],
-              "visual": {
-                "mesh": "handson_tfc:anvil_tile",
-                "texture": "handson_tfc:anvil/icon_hit_light",
-                "double_sided": true
-              },
-              "pickable": false
-            }
-          ]
+          }
         }
       ]
     },
     {
       "id": "book_open",
       "pos": [
-        10,
-        12,
-        26
+        15,
+        9,
+        27
       ],
       "rotation": [
-        -50,
-        -60,
+        -62,
+        -70,
         0
       ],
-      "scale": 0.8,
+      "scale": 1.25,
       "hidden": true,
       "collider": {
         "from": [
@@ -727,9 +526,9 @@
     {
       "id": "tfc_screen",
       "pos": [
-        26,
+        25.1,
         0.2,
-        -1.8
+        -1.6
       ],
       "rotation": [
         -90,

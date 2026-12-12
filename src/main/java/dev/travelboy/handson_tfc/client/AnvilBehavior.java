@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import com.pockyl.diegesis.api.client.StationBehavior;
 import com.pockyl.diegesis.api.client.StationView;
 import com.pockyl.diegesis.api.event.SceneEvent;
-import com.pockyl.diegesis.api.scene.Visual;
 import com.pockyl.diegesis.api.state.SlotRef;
 import com.pockyl.diegesis.api.state.StationState;
 import net.dries007.tfc.common.component.forge.ForgeRule;
@@ -20,29 +19,21 @@ import net.dries007.tfc.common.component.forge.Forging;
 import net.dries007.tfc.common.component.forge.ForgingCapability;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
 
-import dev.travelboy.handson_tfc.HandsOnTFC;
 import dev.travelboy.handson_tfc.station.AnvilStation;
 
 /**
  * The hand at the anvil. Each of TFC's eight techniques is a button in front of the anvil (a node named after the step, drawn with
- * TFC's own button and icon); a click brings the hammer down on the piece and asks the server for that blow. Floating between the
- * buttons and the anvil is TFC's own work bar ({@link WorkBarPainter}), and under it the plan's rules show TFC's icon for each
- * on a green button once met, red until then.
+ * TFC's own button and icon by {@link TfcButtonPainter}); a click brings the hammer down on the piece and asks the server for that blow. Floating between the
+ * buttons and the anvil is TFC's own work bar ({@link WorkBarPainter}), and over it the plan's rules as TFC draws them ({@link RulePainter}).
  */
 final class AnvilBehavior implements StationBehavior {
     /** TFC's work bar card: one pixel of TFC's screen in scene pixels (its 168 pixel strip 24 scene pixels wide). */
     private static final float SCREEN_PIXEL = 24.0F / 168.0F;
     private static final String WORK_CARD = "work_card";
-    private static final ResourceLocation TILE = HandsOnTFC.id("anvil_tile");
-    private static final ResourceLocation MET = HandsOnTFC.id("anvil/button_punch");
-    private static final ResourceLocation NOT_MET = HandsOnTFC.id("anvil/button_hit_light");
-    /** TFC's step icons by their x on its sheet (row 240), for the rules' icons. */
-    private static final String[] ICON_AT = {"punch", "bend", "upset", "shrink", "hit_light", "hit_medium", "hit_hard", "draw"};
     private static final String HAMMER_HEAD = "hammer_blow";
     private static final String RULE = "rule_";
     private static final String WELD = "weld";
-    private static final int GREY = 0xFFA0A0A0;
-    private static final int WHITE = 0xFFFFFFFF;
+    private final RulePainter[] rulePainters = new RulePainter[3];
 
     private float blowTime = -1.0F;
     private final WorkBarPainter bar = new WorkBarPainter(SCREEN_PIXEL);
@@ -96,6 +87,20 @@ final class AnvilBehavior implements StationBehavior {
     @Override
     public void onSceneReady(StationView view) {
         view.node(WORK_CARD).ifPresent(card -> card.setPainter(bar));
+        for (ForgeStep step : ForgeStep.VALUES) {
+            view.node(step.name().toLowerCase(Locale.ROOT)).ifPresent(button ->
+                    button.setPainter(new TfcButtonPainter(step.buttonX(), step.buttonY(), step.iconX(), step.iconY())));
+        }
+        // Where each item goes: TFC's faint slot pictures, from its screen (the slots at 22,76 22,20 138,76 and 22,38).
+        hint(view, AnvilStation.MAIN, 22, 76);
+        hint(view, AnvilStation.SECOND, 22, 20);
+        hint(view, "hammer", 138, 76);
+        hint(view, "flux", 22, 38);
+        for (int i = 0; i < 3; i++) {
+            rulePainters[i] = new RulePainter();
+            final RulePainter painter = rulePainters[i];
+            view.node(RULE + i).ifPresent(button -> button.setPainter(painter));
+        }
         refresh(view);
     }
 
@@ -104,11 +109,20 @@ final class AnvilBehavior implements StationBehavior {
         refresh(view);
     }
 
+    private static void hint(StationView view, String slot, int u, int v) {
+        view.node(slot + "_hint").ifPresent(node -> node.setPainter(new SlotHintPainter(u, v)));
+    }
+
     /** Moves the pegs and colours the rule marks from the forging data TFC keeps on the piece itself. */
     private void refresh(StationView view) {
         ItemStack piece = view.state().getItem(SlotRef.of(AnvilStation.MAIN, 0));
         ItemStack second = view.state().getItem(SlotRef.of(AnvilStation.SECOND, 0));
         view.node(WELD).ifPresent(node -> node.setEnabled(!second.isEmpty()));
+        // A slot's picture shows only while the slot is empty.
+        for (String slot : new String[] {AnvilStation.MAIN, AnvilStation.SECOND, "hammer", "flux"}) {
+            boolean empty = view.state().getItem(SlotRef.of(slot, 0)).isEmpty();
+            view.node(slot + "_hint").ifPresent(node -> node.setVisible(empty));
+        }
         Forging forging = piece.isEmpty() ? null : ForgingCapability.get(piece);
         AnvilRecipe recipe = forging == null ? null : forging.getRecipe();
         bar.show(forging != null && recipe != null, forging == null ? 0 : forging.work(), forging == null ? 0 : forging.target());
@@ -119,28 +133,19 @@ final class AnvilBehavior implements StationBehavior {
                 if (index < rules.size()) {
                     ForgeRule rule = rules.get(index);
                     boolean met = forging.matches(rule);
+                    rulePainters[index].show(rule, met);
                     button.setVisible(true);
-                    button.setVisual(Visual.ofMesh(TILE, met ? MET : NOT_MET).withTint(met || !forging.lastSteps().isEmpty() ? WHITE : GREY));
                     button.setTooltip(rule.getDescriptionId());
-                    view.node(RULE + index + "_icon").ifPresent(icon -> {
-                        icon.setVisible(true);
-                        icon.setVisual(Visual.ofMesh(TILE, HandsOnTFC.id("anvil/icon_" + iconOf(rule))));
-                    });
                 } else {
                     button.setVisible(false);
-                    view.node(RULE + index + "_icon").ifPresent(icon -> icon.setVisible(false));
                 }
             });
         }
-        view.node(AnvilStation.MAIN).ifPresent(node -> node.setTooltip(recipe == null
+        view.node(AnvilStation.MAIN).ifPresent(node -> node.setTooltip(piece.isEmpty()
+                ? Component.translatable("handson_tfc.anvil.place_main")
+                : recipe == null
                 ? Component.translatable("handson_tfc.anvil.no_plan")
                 : Component.translatable("handson_tfc.anvil.plan", recipe.getResultItem(view.level().registryAccess()).getHoverName())));
-    }
-
-    /** The step whose icon TFC shows for a rule (its icon's place on TFC's sheet). */
-    private static String iconOf(ForgeRule rule) {
-        int at = rule.iconX() / 16;
-        return rule.iconY() == 240 && at >= 0 && at < ICON_AT.length ? ICON_AT[at] : rule.getSerializedName().split("_")[0].replace("hit", "hit_light");
     }
 
     static ResourceLocation recipeId(AnvilRecipe recipe) {

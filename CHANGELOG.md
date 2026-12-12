@@ -1,3 +1,12 @@
+# Hands-On TerraFirmaCraft 1.0.10 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The anvil's view is higher and closer, looking down with the anvil at the top. The work bar sits right above the technique buttons, and the plan book is larger, on the left.
+- Each empty place on the anvil shows TFC's own faint slot picture, see-through: the ingot, the second ingot, the flux and the hammer.
+- The plan's rules sit over the bar and are drawn as on TFC's screen, with the frame that shows when the step must come (last, second last, third last, not last), green once met.
+- Under a resource pack that writes numbers over TFC's work bar (such as Perfected Anvil Helper), the numbers show on the bar too. The buttons and rules always use TFC's own art, so they stay readable under packs made for another TFC version.
+
 # Hands-On TerraFirmaCraft 1.0.9 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
