@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.15 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The anvil's plan book tilts toward you (1.0.14 had tilted it away by mistake).
+- On the anvil, the flux lies a little toward the horn, clear of the ingots, and the hammer is mirrored so it points away from the flux. The station's flux place and its faint picture moved with it.
+
 # Hands-On TerraFirmaCraft 1.0.14 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

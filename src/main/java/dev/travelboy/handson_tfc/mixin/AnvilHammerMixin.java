@@ -17,13 +17,15 @@ import org.spongepowered.asm.mixin.injection.At;
 import dev.travelboy.handson_tfc.HandsOnConfig;
 
 /**
- * TFC lays the hammer on the anvil (its first item) with its handle over the flux. With the anvil station on, the hammer lies a
- * little further toward the horn and turned over, so the flux shows; the station's hammer place matches it.
+ * TFC lays the hammer on the anvil (its first item) with its handle over the flux, and the flux (its last) where the ingots
+ * cover it. With the anvil station on, the hammer lies a little further toward the horn, mirrored, and the flux a little toward the
+ * horn too, so all of them show; the station's places match.
  */
 @Mixin(value = AnvilBlockEntityRenderer.class, remap = false)
 public abstract class AnvilHammerMixin {
     /** Toward the horn, in TFC's item steps (its 1.15 apart): about one and a half pixels. */
     private static final float TOWARD_HORN = -0.3F;
+    private static final float FLUX_TOWARD_HORN = -0.35F;
 
     @WrapOperation(
             method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
@@ -39,7 +41,27 @@ public abstract class AnvilHammerMixin {
         }
         pose.pushPose();
         pose.translate(TOWARD_HORN, 0.0F, 0.0F);
-        pose.mulPose(Axis.XP.rotationDegrees(180.0F));
+        // Turned over top to bottom, then end to end: TFC's hammer mirrored left to right.
+        pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
+        pose.popPose();
+    }
+
+    /** The flux, toward the horn by about a pixel (in TFC's flux frame, scaled 0.6), off the ingots. */
+    @WrapOperation(
+            method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            at = @At(value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V",
+                    ordinal = 3),
+            require = 0)
+    private void handson_tfc$fluxOffIngots(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
+            PoseStack pose, MultiBufferSource buffers, Level level, int seed, Operation<Void> original) {
+        if (!HandsOnConfig.enabled("anvil")) {
+            original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
+            return;
+        }
+        pose.pushPose();
+        pose.translate(FLUX_TOWARD_HORN, 0.0F, 0.0F);
         original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
         pose.popPose();
     }
