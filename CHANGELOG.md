@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.33 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The firepit's logs could jump instead of rolling or falling. The game often stalls for a moment as the firepit changes, and the movement skipped ahead past it; now each firepit's movement waits out a stall instead, so the logs always roll down the pile and tumble into the fire. The movement is a little slower too.
+- When the fire takes two logs at once (as it often does when lit), they tumbled in on top of each other; now one goes in after the other.
+- A new firepit in the place of an old one could start by showing the old one's logs falling.
+- Changes made while nobody was looking at the firepit are no longer played late when it comes into view.
+- Shift clicking food into the firepit's view showed it on the place for logs, where it never went (the food stayed in the inventory). Shift clicks now go where the firepit takes them: logs to the logs, food over the fire. The same for the grill and the pot.
+
 # Hands-On TerraFirmaCraft 1.0.32 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

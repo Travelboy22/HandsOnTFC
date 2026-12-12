@@ -28,25 +28,30 @@ public final class FireStations {
     public static final String OUTPUT = "output";
 
     public static final StationType FIREPIT = Device.build("firepit", Device.blocks(TFCBlocks.FIREPIT, TFCBlocks.STOVE), FirepitBlockEntity.class,
-            List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
-                    Device.Group.of(INPUT, FirepitBlockEntity.SLOT_ITEM_INPUT, 1),
+            List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1).taking(FireStations::isFuel),
+                    Device.Group.of(INPUT, FirepitBlockEntity.SLOT_ITEM_INPUT, 1).taking(stack -> !isFuel(stack)),
                     Device.Group.output(OUTPUT, FirepitBlockEntity.SLOT_OUTPUT_1, 2)),
             // Seen always from the same side: the waiting logs lean on one side of the pit in the world, so the view keeps to it.
             null, FuelStaysInTheFire::new, StationType.Orientation.FIXED);
 
     public static final StationType GRILL = Device.build("grill", Device.blocks(TFCBlocks.GRILL), GrillBlockEntity.class,
-            List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
-                    Device.Group.of(INPUT, GrillBlockEntity.SLOT_EXTRA_INPUT_START, 5)),
+            List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1).taking(FireStations::isFuel),
+                    Device.Group.of(INPUT, GrillBlockEntity.SLOT_EXTRA_INPUT_START, 5).taking(stack -> !isFuel(stack))),
             null, FuelStaysInTheFire::new, StationType.Orientation.FIXED);
 
     public static final StationType POT = Device.build("pot", Device.blocks(TFCBlocks.POT, TFCBlocks.STOVE_POT), PotBlockEntity.class,
-            List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
-                    Device.Group.of(INPUT, 4, 5)),
+            List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1).taking(FireStations::isFuel),
+                    Device.Group.of(INPUT, 4, 5).taking(stack -> !isFuel(stack))),
             // While it boils or holds soup, the pot is TFC's: nothing goes in until it is ladled out.
             (player, pos, state, be) -> !((PotBlockEntity) be).isBoiling() && ((PotBlockEntity) be).getOutput() == null,
             FuelStaysInTheFire::new, StationType.Orientation.FIXED);
 
     private FireStations() {
+    }
+
+    /** Firepit fuel: what TFC's fuel slots take (logs, peat, stick bundles). */
+    static boolean isFuel(net.minecraft.world.item.ItemStack stack) {
+        return stack.is(TFCTags.Items.FIREPIT_FUEL);
     }
 
     /**

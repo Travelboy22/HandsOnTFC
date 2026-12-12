@@ -39,14 +39,23 @@ import com.mojang.math.Axis;
  * here, so a log that moves down rolls along the pile to its new place, and the one taken tumbles off the pile into the fire.
  */
 public final class FirepitLogs {
-    /** Ticks a log takes to roll one place down the pile, and to tumble into the fire. */
-    private static final float ROLL_TICKS = 8.0F;
-    private static final float FALL_TICKS = 12.0F;
+    /** Ticks a log takes to roll one place down the pile, and to tumble into the fire; and between two logs taken at once. */
+    private static final float ROLL_TICKS = 10.0F;
+    private static final float FALL_TICKS = 16.0F;
+    private static final float FALL_APART = 10.0F;
+    /**
+     * The most a pile's clock moves on in one frame, in ticks. The game may stall for a moment as the firepit changes (its block is
+     * redrawn); the movement then waits for it rather than jumping ahead.
+     */
+    private static final float MAX_STEP = 1.5F;
+    /** Game ticks unseen after which a pile catches up without moving: changes nobody watched are not played late. */
+    private static final float UNSEEN = 10.0F;
     /** The log's thickness, and its roll: a turn of the log for each 1.5 pixels it rolls (its radius). */
     private static final float THICK = 3.0F / 16.0F;
     private static final float ROLL_PER_PLACE = 4.0F / 1.5F;
 
-    private static final Map<BlockPos, Pile> PILES = new HashMap<>();
+    /** Each firepit's pile, as long as the firepit is there: a new firepit in the same place starts afresh. */
+    private static final Map<AbstractFirepitBlockEntity<?>, Pile> PILES = new java.util.WeakHashMap<>();
 
     /** How far TFC's first log lies from the middle of the pit (its middle, turned 45 degrees about the block's middle), in blocks. */
     public static final float BURNING_OFF_X = 1.77F / 16.0F;
@@ -68,7 +77,19 @@ public final class FirepitLogs {
     private static final class Pile {
         final List<Log> logs = new ArrayList<>();
         final List<Falling> falling = new ArrayList<>();
-        long seen;
+        /** The pile's own clock, in ticks, and the game time it last moved on from. */
+        float clock;
+        float last = Float.NaN;
+        boolean wasUnseen;
+
+        float tick(float gameNow) {
+            wasUnseen = Float.isNaN(last) || gameNow - last > UNSEEN;
+            if (!Float.isNaN(last)) {
+                clock += Math.max(0.0F, Math.min(MAX_STEP, gameNow - last));
+            }
+            last = gameNow;
+            return clock;
+        }
     }
 
     private FirepitLogs() {
@@ -156,9 +177,8 @@ public final class FirepitLogs {
         if (level == null) {
             return;
         }
-        float now = level.getGameTime() + partialTick;
-        Pile pile = PILES.computeIfAbsent(fire.getBlockPos().immutable(), pos -> new Pile());
-        pile.seen = level.getGameTime();
+        Pile pile = PILES.computeIfAbsent(fire, f -> new Pile());
+        float now = pile.tick(level.getGameTime() + partialTick);
         follow(pile, fire, now);
         VertexConsumer out = buffers.getBuffer(RenderType.solid());
         int index = 0;
@@ -187,7 +207,8 @@ public final class FirepitLogs {
             if (state == null) {
                 continue;
             }
-            float k = Math.min(1.0F, (now - f.start()) / FALL_TICKS);
+            // A log taken with another waits on the pile for its turn.
+            float k = Math.min(1.0F, Math.max(0.0F, (now - f.start()) / FALL_TICKS));
             float e = k * k * (3.0F - 2.0F * k);
             // From the front of the pile to the middle of the pit, in a low arc under where food sits over the fire.
             float x = lerp(e, 22.5F / 16.0F, 8.0F / 16.0F);
@@ -203,10 +224,6 @@ public final class FirepitLogs {
             pose.translate(0.0F, -THICK / 2.0F, -THICK / 2.0F);
             draw(pose, out, state, light);
             pose.popPose();
-        }
-        if (level.getGameTime() % 200 == 0) {
-            long tick = level.getGameTime();
-            PILES.values().removeIf(p -> tick - p.seen > 200);
         }
     }
 
@@ -245,10 +262,12 @@ public final class FirepitLogs {
             }
         }
         gone = Math.min(gone, old.size());
-        boolean lit = fire.getBlockState().getValue(net.dries007.tfc.common.blocks.devices.FirepitBlock.LIT);
+        // A change made while nobody was looking (or the first look at this pile) is shown as it is now, not played late.
+        boolean watched = !pile.wasUnseen;
+        boolean lit = watched && fire.getBlockState().getValue(net.dries007.tfc.common.blocks.devices.FirepitBlock.LIT);
         for (int i = 0; i < gone; i++) {
             if (lit) {
-                pile.falling.add(new Falling(old.get(i).item(), old.get(i).at(now), now));
+                pile.falling.add(new Falling(old.get(i).item(), old.get(i).at(now), now + i * FALL_APART));
             }
         }
         List<Log> next = new ArrayList<>();
@@ -257,7 +276,7 @@ public final class FirepitLogs {
             if (gone + i < old.size()) {
                 Log was = old.get(gone + i);
                 float at = was.at(now);
-                next.add(at == to ? new Log(items.get(i), to, to, now) : new Log(items.get(i), at, to, now));
+                next.add(!watched || at == to ? new Log(items.get(i), to, to, now) : new Log(items.get(i), at, to, now));
             } else {
                 next.add(new Log(items.get(i), to, to, now));
             }
@@ -273,13 +292,14 @@ public final class FirepitLogs {
     /** Ticks finished food takes to hop from the fire onto its stone, and where it starts: over the fire, as the view has it. */
     private static final float HOP_TICKS = 10.0F;
     private static final float[] OVER_FIRE = {8.0F, 6.0F, 8.0F};
-    private static final Map<BlockPos, Done> DONES = new HashMap<>();
+    private static final Map<AbstractFirepitBlockEntity<?>, Done> DONES = new java.util.WeakHashMap<>();
 
     /** What lies on each of the two stones, and since when (for the hop from the fire). */
     private static final class Done {
         final Item[] items = new Item[2];
         final float[] since = {-1000.0F, -1000.0F};
-        long seen;
+        float clock;
+        float last = Float.NaN;
     }
 
     /**
@@ -289,8 +309,7 @@ public final class FirepitLogs {
     public static void drawDone(AbstractFirepitBlockEntity<?> fire, PoseStack pose, MultiBufferSource buffers, int light, int overlay,
             float partialTick) {
         Level level = fire.getLevel();
-        float now = level.getGameTime() + partialTick;
-        Done done = DONES.computeIfAbsent(fire.getBlockPos().immutable(), pos -> {
+        Done done = DONES.computeIfAbsent(fire, f -> {
             Done fresh = new Done();
             for (int i = 0; i < 2; i++) {
                 ItemStack stack = fire.getInventory().getStackInSlot(DONE_SLOTS[i]);
@@ -298,13 +317,21 @@ public final class FirepitLogs {
             }
             return fresh;
         });
-        done.seen = level.getGameTime();
+        // Its own clock, as the pile's: a stall waits instead of skipping the hop.
+        float gameNow = level.getGameTime() + partialTick;
+        boolean watched = !Float.isNaN(done.last) && gameNow - done.last <= UNSEEN;
+        if (!Float.isNaN(done.last)) {
+            done.clock += Math.max(0.0F, Math.min(MAX_STEP, gameNow - done.last));
+        }
+        done.last = gameNow;
+        float now = done.clock;
         for (int i = 0; i < 2; i++) {
             ItemStack stack = fire.getInventory().getStackInSlot(DONE_SLOTS[i]);
             Item item = stack.isEmpty() ? null : stack.getItem();
             if (item != done.items[i]) {
                 if (item != null) {
-                    done.since[i] = now;
+                    // Food that finished while nobody looked is simply there.
+                    done.since[i] = watched ? now : -1000.0F;
                 }
                 done.items[i] = item;
             }
@@ -324,10 +351,6 @@ public final class FirepitLogs {
             Minecraft.getInstance().getItemRenderer().renderStatic(stack, net.minecraft.world.item.ItemDisplayContext.FIXED, light, overlay,
                     pose, buffers, level, (int) fire.getBlockPos().asLong() + i);
             pose.popPose();
-        }
-        if (level.getGameTime() % 200 == 0) {
-            long tick = level.getGameTime();
-            DONES.values().removeIf(d -> tick - d.seen > 200);
         }
     }
 

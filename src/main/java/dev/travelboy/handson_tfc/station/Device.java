@@ -33,14 +33,23 @@ import dev.travelboy.handson_tfc.HandsOnTFC;
  * as TFC made them: a pot takes any item as an ingredient, but a firestarter must still light the fire under it.
  */
 public final class Device {
-    /** One slot group: {@code count} TFC slots from {@code start}; {@code takeOnly} for outputs. */
-    public record Group(String name, int start, int count, boolean takeOnly) {
+    /**
+     * One slot group: {@code count} TFC slots from {@code start}; {@code takeOnly} for outputs; {@code accepts}, when set, what the
+     * player's own game may place there (TFC's {@code isItemValid} decides on the server; this lets a shift click on the client go
+     * where the server will put the stack, instead of showing it in a slot that will not take it).
+     */
+    public record Group(String name, int start, int count, boolean takeOnly, java.util.function.Predicate<net.minecraft.world.item.ItemStack> accepts) {
         public static Group of(String name, int start, int count) {
-            return new Group(name, start, count, false);
+            return new Group(name, start, count, false, null);
         }
 
         public static Group output(String name, int start, int count) {
-            return new Group(name, start, count, true);
+            return new Group(name, start, count, true, null);
+        }
+
+        /** The same group, taking only what {@code accepts} passes. */
+        public Group taking(java.util.function.Predicate<net.minecraft.world.item.ItemStack> accepts) {
+            return new Group(name, start, count, takeOnly, accepts);
         }
     }
 
@@ -67,7 +76,8 @@ public final class Device {
         StationSchema.Builder schema = StationSchema.builder();
         for (Group group : groups) {
             SlotRules rules = SlotRules.DEFAULT.kept();
-            schema.slots(group.name(), group.count(), group.takeOnly() ? rules.accepts(stack -> false) : rules);
+            schema.slots(group.name(), group.count(), group.takeOnly() ? rules.accepts(stack -> false)
+                    : group.accepts() != null ? rules.accepts(group.accepts()) : rules);
         }
         StationType.Builder builder = Diegesis.station(id)
                 .blocks(blocks)
