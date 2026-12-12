@@ -55,8 +55,10 @@ public final class BarrelStation {
     }
 
     static boolean opens(Player player, BlockPos pos, BlockState state) {
+        // A bucket, jug or other fluid container fills or empties the barrel by TFC's own right click, without the station.
         return HandsOnConfig.enabled("barrel")
                 && Hands.mayOpen(player)
+                && player.getMainHandItem().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM) == null
                 && state.getBlock() instanceof BarrelBlock
                 && state.getValue(BarrelBlock.FACING) == Direction.UP
                 && player.level().getBlockEntity(pos) instanceof BarrelBlockEntity;

@@ -370,6 +370,13 @@ public class StationGameTests {
     public static void barrelFillsFromABucketAndSeals(GameTestHelper h) {
         BlockPos pos = put(h, 4, 4, block("tfc:wood/barrel/oak").defaultBlockState());
         ServerPlayer player = player(h, pos);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        check(h, opens(BarrelStation.TYPE, player, pos), "the barrel did not open with an empty hand");
+        for (String container : List.of("minecraft:water_bucket", "minecraft:bucket", "tfc:wooden_bucket", "tfc:ceramic/jug")) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack(container, 1));
+            check(h, !opens(BarrelStation.TYPE, player, pos), "the barrel opened for " + container + " (TFC fills or empties it)");
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         FakeStation station = FakeStation.block(BarrelStation.TYPE, h.getLevel(), pos, player);
         ItemStack water = stack("minecraft:water_bucket", 1);
         check(h, station.place(BarrelStation.FLUID_IN, 0, water), "a water bucket was refused on the bung");

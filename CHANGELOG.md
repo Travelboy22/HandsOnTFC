@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.22 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Right clicking a barrel with a bucket, jug or other fluid container opened the barrel instead of filling or emptying it. It now fills or empties the barrel as TFC does, without opening it.
+
 # Hands-On TerraFirmaCraft 1.0.21 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
