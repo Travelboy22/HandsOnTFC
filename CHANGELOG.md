@@ -1,3 +1,15 @@
+# Hands-On TerraFirmaCraft 1.0.21 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The barrel's lid is TFC's own lid, in the barrel's wood, instead of a wooden plank. It rests tilted just off the barrel's top, to the side, leaving the mouth clear.
+- Putting the lid on swings it down onto the barrel, then seals it; taking it off lifts it back to where it rests.
+- The places to set a bucket or jug, to fill or empty the barrel, sit higher, beside the barrel's upper half instead of on the ground.
+
+## Fixed
+
+- After sealing a barrel, the barrel looked open until the player left it and came back. The lid now stays on the barrel while it is sealed.
+
 # Hands-On TerraFirmaCraft 1.0.20 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

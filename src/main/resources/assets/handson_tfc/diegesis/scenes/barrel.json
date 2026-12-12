@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "An upright TFC barrel seen from above. TFC's own model and renderer stay (the liquid and the item show inside as TFC draws them; the lid as its sealed state). item is the pad in the barrel's mouth, fluid_in is the spot on the barrel's right where a bucket or jug is set (TFC fills or empties it), fluid_out on its left gives the container back. lid is the wooden lid lying beside it: a click seals the barrel (the lid then hides, the barrel's own model shows it on), a click on the closed barrel opens it.",
+  "$comment": "An upright TFC barrel seen from above. TFC's own model and renderer stay (the liquid and the item show inside as TFC draws them; the lid as its sealed state). item is the pad in the barrel's mouth, fluid_in is the spot beside the barrel, at the height of its upper half, where a bucket or jug is set (TFC fills or empties it), fluid_out on its left gives the container back. lid is TFC's own barrel lid (models/block/barrel_lid, the wood's sheet, set per wood by BarrelLids) propped just off the barrel's top, leaning back (BarrelBehavior tilts it and swings it on and off): a click seals the barrel (the lid then hides, the barrel's own model shows it on), a click on the closed barrel opens it.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -36,8 +36,8 @@
       "id": "fluid_in",
       "pos": [
         -4,
-        0.2,
-        6
+        10,
+        8
       ],
       "slot": {
         "slot": "fluid_in",
@@ -54,8 +54,8 @@
       "id": "fluid_out",
       "pos": [
         20,
-        0.2,
-        6
+        10,
+        8
       ],
       "slot": {
         "slot": "fluid_out",
@@ -66,29 +66,25 @@
     {
       "id": "lid",
       "pos": [
-        27,
-        0,
-        15
+        14.0,
+        19.5,
+        11.0
       ],
       "collider": {
         "from": [
-          -8,
-          0,
-          -8
+          -5,
+          -0.5,
+          -5
         ],
         "to": [
-          8,
-          16,
-          8
+          5,
+          1.5,
+          5
         ]
       },
-      "scale": [
-        0.75,
-        0.08,
-        0.75
-      ],
+      "scale": 1,
       "visual": {
-        "block": "tfc:wood/planks/oak",
+        "model": "handson_tfc:block/barrel_lid/oak",
         "anchor": [
           8,
           0,
