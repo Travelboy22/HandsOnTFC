@@ -144,7 +144,7 @@ public class StationGameTests {
                 Map.entry("tfc:quern", QuernStation.TYPE),
                 Map.entry("tfc:metal/anvil/copper", AnvilStation.TYPE),
                 Map.entry("tfc:metal/anvil/red_steel", AnvilStation.TYPE),
-                Map.entry("tfc:rock/anvil/granite", AnvilStation.TYPE),
+                Map.entry("tfc:rock/anvil/granite", AnvilStation.ROCK_TYPE),
                 Map.entry("tfc:wood/barrel/oak", BarrelStation.TYPE),
                 Map.entry("tfc:wood/barrel/kapok", BarrelStation.TYPE),
                 Map.entry("tfc:firepit", FireStations.FIREPIT),

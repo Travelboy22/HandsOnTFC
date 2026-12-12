@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.18 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Stone anvils now have a view of their own. The camera stands further back, so the whole top of the block shows above the work bar. The faint pictures of where the piece, the second piece, the flux and the hammer go now sit on the stone's top, where TFC lays those items. The weld button sits on the top's near corner, clear of the hammer.
+
+## Checked
+
+- Every metal anvil (copper, bronze, wrought iron, steel and the rest), facing any way, uses the same view as the copper anvil.
+
 # Hands-On TerraFirmaCraft 1.0.17 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

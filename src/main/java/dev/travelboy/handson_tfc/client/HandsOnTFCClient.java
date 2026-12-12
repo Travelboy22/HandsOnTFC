@@ -42,8 +42,10 @@ public final class HandsOnTFCClient {
             DiegesisClient.addBehavior(type.id(), TfcScreenBehavior::new);
         }
         DiegesisClient.registerBehavior(QuernStation.ID, QuernBehavior::new);
-        DiegesisClient.registerBehavior(AnvilStation.ID, AnvilBehavior::new);
-        DiegesisClient.addBook(AnvilStation.ID, view -> new AnvilBook());
+        for (var id : new net.minecraft.resources.ResourceLocation[] {AnvilStation.ID, AnvilStation.ROCK_ID}) {
+            DiegesisClient.registerBehavior(id, AnvilBehavior::new);
+            DiegesisClient.addBook(id, view -> new AnvilBook());
+        }
         DiegesisClient.registerBehavior(KnappingStation.ID, KnappingBehavior::new);
         DiegesisClient.registerBehavior(BarrelStation.ID, BarrelBehavior::new);
         for (var type : new com.pockyl.diegesis.api.station.StationType[] {FireStations.FIREPIT, FireStations.GRILL, FireStations.POT,

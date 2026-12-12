@@ -28,7 +28,7 @@ public final class TfcScreen {
 
     /** The stations whose block has a TFC screen. */
     public static List<StationType> stations() {
-        return List.of(AnvilStation.TYPE, BarrelStation.TYPE, FireStations.FIREPIT, FireStations.GRILL, FireStations.POT,
+        return List.of(AnvilStation.TYPE, AnvilStation.ROCK_TYPE, BarrelStation.TYPE, FireStations.FIREPIT, FireStations.GRILL, FireStations.POT,
                 MetalStations.CHARCOAL_FORGE, MetalStations.CRUCIBLE, StorageStations.LARGE_VESSEL, StorageStations.POWDERKEG,
                 StorageStations.NEST_BOX, StorageStations.CRATE, FurnaceStations.BLAST_FURNACE, FurnaceStations.FIREBOX,
                 FurnaceStations.LOG_PILE, SewingStation.TYPE, ScribingStation.TYPE);
