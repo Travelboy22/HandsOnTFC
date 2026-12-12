@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.25 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The firepit's view turned to whichever side the player came from, so the waiting logs and the paper for TFC's screen swapped sides. The firepit is now always seen from the same side, as the grill and pot are: the waiting logs and the place to put logs on the left, the paper on the right.
+- Only two of the three waiting logs were shown. All three lean on the stones now.
+- The waiting logs' bark was squeezed, differently for each wood. Each log now shows its bark at the block's own pixel size, the same for every wood.
+
 # Hands-On TerraFirmaCraft 1.0.24 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

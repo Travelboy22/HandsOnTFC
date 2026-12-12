@@ -32,8 +32,8 @@ import dev.travelboy.handson_tfc.client.FirepitLogs;
 
 /**
  * TFC draws one log in the firepit for each of its four fuel slots, burning or not. With the firepit station on, only the
- * burning one (slot 0) lies in the fire; the next two lean on the stones on the pit's east side as plain logs of their own wood,
- * never alight, whichever way the pit lies; the last (slot 3, where logs are put) TFC does not draw at all, the station shows it.
+ * burning one (slot 0) lies in the fire; the other three lean on the stones on the pit's east side as plain logs of their own
+ * wood, never alight, whichever way the pit lies.
  */
 @Mixin(value = FirepitBlockEntityRenderer.class, remap = false)
 public abstract class FirepitLogsMixin {
@@ -53,7 +53,8 @@ public abstract class FirepitLogsMixin {
             require = 0)
     private void handson_tfc$leanWaitingLogs(ModelBlockRenderer renderer, BlockAndTintGetter level, BakedModel model, BlockState state,
             BlockPos pos, PoseStack pose, VertexConsumer buffer, boolean checkSides, RandomSource random, long seed, int overlay,
-            ModelData data, RenderType type, Operation<Void> original, @Local(argsOnly = true) AbstractFirepitBlockEntity<?> fire) {
+            ModelData data, RenderType type, Operation<Void> original, @Local(argsOnly = true) AbstractFirepitBlockEntity<?> fire,
+            @Local(argsOnly = true, ordinal = 0) int light) {
         // The k-th log TFC draws is the k-th filled fuel slot.
         int slot = -1;
         for (int i = 0, seen = 0; i < 4; i++) {
@@ -65,9 +66,6 @@ public abstract class FirepitLogsMixin {
         handson_tfc$drawn++;
         if (slot < 1 || !HandsOnConfig.enabled("firepit") || !fire.getBlockState().is(TFCBlocks.FIREPIT.get())) {
             original.call(renderer, level, model, state, pos, pose, buffer, checkSides, random, seed, overlay, data, type);
-            return;
-        }
-        if (slot == 3) {
             return;
         }
         net.minecraft.world.level.block.state.BlockState log = FirepitLogs.log(fire.getInventory().getStackInSlot(slot));
@@ -83,7 +81,7 @@ public abstract class FirepitLogsMixin {
             pose.translate(-0.5F, -0.5F, -0.5F);
         }
         FirepitLogs.lean(pose, slot);
-        original.call(renderer, level, FirepitLogs.model(log), log, pos, pose, buffer, false, random, seed, overlay, data, type);
+        FirepitLogs.draw(pose, buffer, log, light);
         pose.popPose();
     }
 }

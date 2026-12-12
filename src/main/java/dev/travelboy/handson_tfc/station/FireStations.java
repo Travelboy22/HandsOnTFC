@@ -31,7 +31,8 @@ public final class FireStations {
             List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
                     Device.Group.of(INPUT, FirepitBlockEntity.SLOT_ITEM_INPUT, 1),
                     Device.Group.output(OUTPUT, FirepitBlockEntity.SLOT_OUTPUT_1, 2)),
-            null, FuelStaysInTheFire::new);
+            // Seen always from the same side: the waiting logs lean on one side of the pit in the world, so the view keeps to it.
+            null, FuelStaysInTheFire::new, StationType.Orientation.FIXED);
 
     public static final StationType GRILL = Device.build("grill", Device.blocks(TFCBlocks.GRILL), GrillBlockEntity.class,
             List.of(Device.Group.of(FUEL, AbstractFirepitBlockEntity.SLOT_FUEL_INPUT, 1),
