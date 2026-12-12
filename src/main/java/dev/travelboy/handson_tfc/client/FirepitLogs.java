@@ -1,6 +1,17 @@
 package dev.travelboy.handson_tfc.client;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+
+import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -19,13 +30,46 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
 /**
- * The firepit's waiting logs: TFC's fuel slots 0 to 2 (the burning log is out of the slots, TFC takes it as it catches) lean on the stones on the pit's east side
- * (the player's left in the firepit's view, which always looks from the north), each drawn as its own log, bark and rings of
- * its wood, never alight. While the pit burns, one log lies in the fire.
+ * The firepit's waiting logs: TFC's fuel slots 0 to 2 (the burning log is out of the slots, TFC takes it as it catches) lean on
+ * the stones on the pit's east side (the player's left in the firepit's view, which always looks from the north), each drawn as
+ * its own log, bark and rings of its wood, never alight; slot 3, where logs are put, the station shows floating. While the pit
+ * burns, one log lies in the middle of the fire.
+ * <p>
+ * The logs are a queue: TFC moves them down a slot at a time and takes the front one to burn. Each firepit's queue is followed
+ * here, so a log that moves down rolls along the pile to its new place, and the one taken tumbles off the pile into the fire.
  */
 public final class FirepitLogs {
-    /** Where a waiting slot's log lies along the pit's side: the next to burn (slot 0) nearest the player (north). */
-    private static final float[] ALONG = {2.5F / 16.0F, 6.5F / 16.0F, 10.5F / 16.0F};
+    /** Ticks a log takes to roll one place down the pile, and to tumble into the fire. */
+    private static final float ROLL_TICKS = 8.0F;
+    private static final float FALL_TICKS = 12.0F;
+    /** The log's thickness, and its roll: a turn of the log for each 1.5 pixels it rolls (its radius). */
+    private static final float THICK = 3.0F / 16.0F;
+    private static final float ROLL_PER_PLACE = 4.0F / 1.5F;
+
+    private static final Map<BlockPos, Pile> PILES = new HashMap<>();
+
+    /** How far TFC's first log lies from the middle of the pit (its middle, turned 45 degrees about the block's middle), in blocks. */
+    public static final float BURNING_OFF_X = 1.77F / 16.0F;
+    public static final float BURNING_OFF_Z = 1.77F / 16.0F;
+
+    /** One log on the pile: where it is going, where it started, and when. */
+    private record Log(Item item, float from, float to, float start) {
+        float at(float now) {
+            float k = Math.min(1.0F, Math.max(0.0F, (now - start) / (ROLL_TICKS * Math.max(1.0F, Math.abs(from - to)))));
+            k = k * k * (3.0F - 2.0F * k);
+            return from + (to - from) * k;
+        }
+    }
+
+    /** A log going into the fire, from the place on the pile it was at. */
+    private record Falling(Item item, float from, float start) {
+    }
+
+    private static final class Pile {
+        final List<Log> logs = new ArrayList<>();
+        final List<Falling> falling = new ArrayList<>();
+        long seen;
+    }
 
     private FirepitLogs() {
     }
@@ -98,13 +142,127 @@ public final class FirepitLogs {
         }
     }
 
+    /** Along the pile, in blocks, of a place on it: 0 the front (next to burn), 2 the back, 3 behind it (the fuel place). */
+    private static float along(float place) {
+        return (2.5F + 4.0F * place) / 16.0F;
+    }
+
     /**
-     * Turns the pose (the pit's own corner, unturned) so the log drawn there (from 0 to 8 pixels along x), its low
-     * end on the ground east of the pit and its high end resting on the stones.
+     * Draws the firepit's waiting logs and the one going into the fire, the pose at the pit's own corner, unturned. Called each
+     * frame the firepit is drawn; it follows the fuel slots and starts the rolls and falls as TFC moves the logs.
      */
-    public static void lean(PoseStack pose, int slot) {
-        pose.translate(22.5F / 16.0F, 0.0F, ALONG[slot]);
-        pose.mulPose(Axis.ZP.rotationDegrees(-22.5F));
-        pose.translate(-0.5F, 0.0F, 0.0F);
+    public static void drawPile(AbstractFirepitBlockEntity<?> fire, PoseStack pose, MultiBufferSource buffers, int light, float partialTick) {
+        Level level = fire.getLevel();
+        if (level == null) {
+            return;
+        }
+        float now = level.getGameTime() + partialTick;
+        Pile pile = PILES.computeIfAbsent(fire.getBlockPos().immutable(), pos -> new Pile());
+        pile.seen = level.getGameTime();
+        follow(pile, fire, now);
+        VertexConsumer out = buffers.getBuffer(RenderType.solid());
+        int index = 0;
+        for (Log log : pile.logs) {
+            float place = log.at(now);
+            if (log.to() <= 2.0F || place < 2.999F) {
+                BlockState state = log(new ItemStack(log.item()));
+                if (state != null) {
+                    pose.pushPose();
+                    pose.translate(22.5F / 16.0F, 0.0F, along(place));
+                    pose.mulPose(Axis.ZP.rotationDegrees(-22.5F));
+                    pose.translate(-0.5F, 0.0F, 0.0F);
+                    // Rolled about its own length by how far it still has to go.
+                    pose.translate(0.0F, THICK / 2.0F, THICK / 2.0F);
+                    pose.mulPose(Axis.XP.rotation((place - log.to()) * ROLL_PER_PLACE));
+                    pose.translate(0.0F, -THICK / 2.0F, -THICK / 2.0F);
+                    draw(pose, out, state, light);
+                    pose.popPose();
+                }
+            }
+            index++;
+        }
+        pile.falling.removeIf(f -> now - f.start() > FALL_TICKS);
+        for (Falling f : pile.falling) {
+            BlockState state = log(new ItemStack(f.item()));
+            if (state == null) {
+                continue;
+            }
+            float k = Math.min(1.0F, (now - f.start()) / FALL_TICKS);
+            float e = k * k * (3.0F - 2.0F * k);
+            // From the front of the pile to the middle of the pit, in a low arc under where food sits over the fire.
+            float x = lerp(e, 22.5F / 16.0F, 8.0F / 16.0F);
+            float y = lerp(e, 0.0F, 0.5F / 16.0F) + (float) Math.sin(Math.PI * k) * (2.5F / 16.0F);
+            float z = lerp(e, along(f.from()), 8.0F / 16.0F);
+            pose.pushPose();
+            pose.translate(x, y, z);
+            pose.mulPose(Axis.YP.rotationDegrees(lerp(e, 0.0F, 45.0F)));
+            pose.mulPose(Axis.ZP.rotationDegrees(lerp(e, -22.5F, 0.0F)));
+            pose.translate(lerp(e, -0.5F, -0.25F), 0.0F, lerp(e, 0.0F, -THICK / 2.0F));
+            pose.translate(0.0F, THICK / 2.0F, THICK / 2.0F);
+            pose.mulPose(Axis.XP.rotation(e * 2.0F * ROLL_PER_PLACE));
+            pose.translate(0.0F, -THICK / 2.0F, -THICK / 2.0F);
+            draw(pose, out, state, light);
+            pose.popPose();
+        }
+        if (level.getGameTime() % 200 == 0) {
+            long tick = level.getGameTime();
+            PILES.values().removeIf(p -> tick - p.seen > 200);
+        }
+    }
+
+    private static float lerp(float k, float a, float b) {
+        return a + (b - a) * k;
+    }
+
+    /** Matches the fuel slots to the pile: logs taken from the front fall into the fire; the rest roll down to their slots. */
+    private static void follow(Pile pile, AbstractFirepitBlockEntity<?> fire, float now) {
+        List<Integer> slots = new ArrayList<>();
+        List<Item> items = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            ItemStack stack = fire.getInventory().getStackInSlot(i);
+            if (!stack.isEmpty()) {
+                slots.add(i);
+                items.add(stack.getItem());
+            }
+        }
+        List<Log> old = pile.logs;
+        boolean same = old.size() == items.size();
+        for (int i = 0; same && i < items.size(); i++) {
+            same = old.get(i).item() == items.get(i) && old.get(i).to() == slots.get(i);
+        }
+        if (same) {
+            return;
+        }
+        // How many logs left the front: the fewest for which the logs still here are the old ones in the same order.
+        int gone = 0;
+        for (; gone <= old.size(); gone++) {
+            boolean fits = true;
+            for (int i = 0; fits && i < items.size() && gone + i < old.size(); i++) {
+                fits = old.get(gone + i).item() == items.get(i);
+            }
+            if (fits) {
+                break;
+            }
+        }
+        gone = Math.min(gone, old.size());
+        boolean lit = fire.getBlockState().getValue(net.dries007.tfc.common.blocks.devices.FirepitBlock.LIT);
+        for (int i = 0; i < gone; i++) {
+            if (lit) {
+                pile.falling.add(new Falling(old.get(i).item(), old.get(i).at(now), now));
+            }
+        }
+        List<Log> next = new ArrayList<>();
+        for (int i = 0; i < items.size(); i++) {
+            float to = slots.get(i);
+            if (gone + i < old.size()) {
+                Log was = old.get(gone + i);
+                float at = was.at(now);
+                next.add(at == to ? new Log(items.get(i), to, to, now) : new Log(items.get(i), at, to, now));
+            } else {
+                next.add(new Log(items.get(i), to, to, now));
+            }
+        }
+        pile.logs.clear();
+        pile.logs.addAll(next);
     }
 }

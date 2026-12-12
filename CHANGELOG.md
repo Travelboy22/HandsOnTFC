@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.29 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The log burning in the firepit lies in the middle of the fire.
+- When the firepit takes its next log, that log tumbles off the pile into the fire, and the logs behind it roll down the pile to their new places. The movement stays low, under anything cooking over the fire, and only on a plain firepit: a grill, a pot or a stove keeps TFC's own look.
+
 # Hands-On TerraFirmaCraft 1.0.28 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
