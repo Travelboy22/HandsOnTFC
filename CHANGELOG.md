@@ -1,3 +1,14 @@
+# Hands-On TerraFirmaCraft 1.0.20 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Knapping clicks could strike a square next to the one under the cursor. Each square's place to click is now exactly the square's top, flush with its neighbours, so the square under the cursor is always the one knocked off.
+
+## Changed
+
+- Knapping is seen from more above, so the piece faces the player.
+- Holding the click and dragging across the piece knocks off every square the cursor passes over, as on TFC's knapping screen.
+
 # Hands-On TerraFirmaCraft 1.0.19 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

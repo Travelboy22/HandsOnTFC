@@ -23,11 +23,36 @@ import dev.travelboy.handson_tfc.station.KnappingStation;
 /**
  * The piece in front of the face: 25 small squares of the material, row by row as in TFC's screen. A click knocks a square off;
  * squares the server says are gone hide. The squares are drawn as the material's block: the raw rock of a loose rock, clay, fire
- * clay, leather as tanned brown, a horn as bone.
+ * clay, leather as tanned brown, a horn as bone. Each square's place to click is a flat tile on its top, one grid step wide, flush
+ * with its neighbours, so the square under the cursor is always the one struck. Held down and dragged, the click knocks off every
+ * square the cursor crosses, as on TFC's screen.
  */
 final class KnappingBehavior implements StationBehavior {
     private static final String CELL = "cell_";
     private static final int SQUARES = 25;
+    private static final int SIDE = 5;
+    /** The grid as knapping.json lays it, in scene pixels: the first square's centre, the step, the squares' top. */
+    private static final float FIRST = 12.4F;
+    private static final float STEP = 2.2F;
+    private static final float TOP = 6.0F + 16.0F * 0.08F;
+
+    /** Squares knocked off, not yet confirmed gone by the server; and whether a drag across the grid is under way. */
+    private int knocked;
+    private boolean dragging;
+    /** The left button, as the game's screen saw it pressed and released (real clicks and scripted ones alike). */
+    private static boolean buttonDown;
+
+    static void onMouse(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
+        if (event.getButton() == 0) {
+            buttonDown = true;
+        }
+    }
+
+    static void onMouse(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonReleased.Pre event) {
+        if (event.getButton() == 0) {
+            buttonDown = false;
+        }
+    }
 
     KnappingBehavior(StationView view) {
     }
@@ -51,8 +76,9 @@ final class KnappingBehavior implements StationBehavior {
     private void refresh(StationView view) {
         CompoundTag data = view.state().data();
         int bits = data.contains(KnappingStation.PATTERN) ? data.getInt(KnappingStation.PATTERN) : (1 << SQUARES) - 1;
+        knocked &= bits;
         for (int i = 0; i < SQUARES; i++) {
-            boolean standing = ((bits >> i) & 1) == 1;
+            boolean standing = ((bits >> i) & 1) == 1 && ((knocked >> i) & 1) == 0;
             view.node(CELL + i).ifPresent(node -> node.setVisible(standing));
         }
     }
@@ -66,19 +92,66 @@ final class KnappingBehavior implements StationBehavior {
             } catch (NumberFormatException e) {
                 return;
             }
-            CompoundTag data = new CompoundTag();
-            data.putInt(KnappingStation.INDEX, index);
-            view.sendAction(KnappingStation.ACTION_KNOCK, data);
-            view.node(click.node()).ifPresent(node -> node.setVisible(false));
-            KnappingType type = KnappingType.get(view.heldStack());
-            if (type != null) {
-                view.playSound(type.clickSound().value(), click.node(), 0.8F, 1.0F);
-                if (type.spawnsParticles()) {
-                    view.spawnParticles(DiegesisParticles.DUST, click.node(), 4, 0xFF9A9A9A);
-                }
-            }
-            view.playGesture("press");
+            dragging = true;
+            knock(view, index);
         }
+    }
+
+    @Override
+    public void frame(StationView view, float partialTick) {
+        if (!dragging) {
+            return;
+        }
+        if (!buttonDown && !view.isPointerHeld()) {
+            dragging = false;
+            return;
+        }
+        view.cursorOn(TOP).ifPresent(point -> {
+            int index = cellAt(point.x(), point.z());
+            if (index >= 0) {
+                knock(view, index);
+            }
+        });
+    }
+
+    @Override
+    public void onClose(StationView view) {
+        dragging = false;
+    }
+
+    /** The square whose tile holds this point of the grid's top, or -1 off the grid. */
+    static int cellAt(float x, float z) {
+        int column = Math.round((FIRST - x) / STEP);
+        int row = Math.round((FIRST - z) / STEP);
+        if (column < 0 || column >= SIDE || row < 0 || row >= SIDE) {
+            return -1;
+        }
+        return column + SIDE * row;
+    }
+
+    private void knock(StationView view, int index) {
+        if (index < 0 || index >= SQUARES || ((knocked >> index) & 1) == 1 || !standing(view, index)) {
+            return;
+        }
+        knocked |= 1 << index;
+        CompoundTag data = new CompoundTag();
+        data.putInt(KnappingStation.INDEX, index);
+        view.sendAction(KnappingStation.ACTION_KNOCK, data);
+        String node = CELL + index;
+        view.node(node).ifPresent(cell -> cell.setVisible(false));
+        KnappingType type = KnappingType.get(view.heldStack());
+        if (type != null) {
+            view.playSound(type.clickSound().value(), node, 0.8F, 1.0F);
+            if (type.spawnsParticles()) {
+                view.spawnParticles(DiegesisParticles.DUST, node, 4, 0xFF9A9A9A);
+            }
+        }
+        view.playGesture("press");
+    }
+
+    private static boolean standing(StationView view, int index) {
+        CompoundTag data = view.state().data();
+        return !data.contains(KnappingStation.PATTERN) || ((data.getInt(KnappingStation.PATTERN) >> index) & 1) == 1;
     }
 
     /** The block the squares are drawn as. */
