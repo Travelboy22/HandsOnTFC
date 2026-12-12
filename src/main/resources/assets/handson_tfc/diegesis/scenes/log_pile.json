@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's log pile: its sixteen places, four by four, on top of the pile.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

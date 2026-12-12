@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's scribing table from above. item is laid on the left of the page, ink beside the inkwell (TFC's slots 0 and 1); result is the named item. page is the line on the right of the page where the name shows as it is typed (its tooltip); quill bobs with each letter.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

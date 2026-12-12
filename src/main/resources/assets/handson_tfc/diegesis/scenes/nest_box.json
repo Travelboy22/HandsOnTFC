@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's nest box, in the world's own frame: hidden pads over the four places where TFC's renderer draws the eggs.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

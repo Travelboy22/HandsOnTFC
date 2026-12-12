@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED: the forge has no facing and TFC draws its contents at fixed places). input_0..4 and extra_0..3 are hidden pads over the places TFC's renderer draws TFC's slots 5..13 (glowing with their heat); fuel_0..4 are TFC's fuel slots in a row along the near edge. bellows_handle is pulled down to push the TFC bellows next to the forge.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

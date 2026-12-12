@@ -9,6 +9,7 @@ import com.pockyl.diegesis.api.client.StationBehavior;
 import com.pockyl.diegesis.api.client.StationView;
 import com.pockyl.diegesis.api.event.SceneEvent;
 import com.pockyl.diegesis.api.state.StationState;
+import net.dries007.tfc.common.blockentities.QuernBlockEntity;
 import org.joml.Vector3f;
 
 import dev.travelboy.handson_tfc.station.QuernStation;
@@ -23,6 +24,7 @@ final class QuernBehavior implements StationBehavior {
     private static final float TOP = 14.0F;
     private static final String STONE = "stone";
     private static final String HANDLE = "handle";
+    private static final String HANDSTONE = "handstone";
     /** A hand cannot turn more than this in one frame; a jump of the cursor is not a turn. */
     private static final float MOST_PER_FRAME = 40.0F;
 
@@ -32,6 +34,11 @@ final class QuernBehavior implements StationBehavior {
     private float unsent;
 
     QuernBehavior(StationView view) {
+    }
+
+    @Override
+    public void onSceneReady(StationView view) {
+        view.node(HANDSTONE).ifPresent(node -> node.setVisible(false));
     }
 
     @Override
@@ -68,6 +75,10 @@ final class QuernBehavior implements StationBehavior {
             }
         }
         view.node(STONE).ifPresent(node -> node.rotateTo(0.0F, -angle, 0.0F, 0.0F));
+        // The scene's handstone stands in for TFC's only while the block is hidden for working it, and only over a real one.
+        // Otherwise TFC draws the quern itself, and an empty quern would show a handstone that is not there.
+        boolean real = view.level().getBlockEntity(view.pos()) instanceof QuernBlockEntity quern && quern.hasHandstone();
+        view.node(HANDSTONE).ifPresent(node -> node.setVisible(real && view.isBlockHidden()));
     }
 
     @Override

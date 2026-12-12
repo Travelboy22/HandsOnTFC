@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "A soaked hide on a log, seen from above in the world's own frame (orientation FIXED) so the scene's pixels are TFC's 4x4 patches. hide is the stroke zone the knife is drawn over.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

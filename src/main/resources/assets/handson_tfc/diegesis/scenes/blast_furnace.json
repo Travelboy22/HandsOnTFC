@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's blast furnace from the front. tuyere is TFC's one slot (the tuyere goes in at its front); heat tells the heat and what is inside; bellows_handle pumps the TFC bellows next to it. Ore, flux and fuel still go in at the chimney top as TFC has it.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

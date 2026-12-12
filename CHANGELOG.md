@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.3 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- A station no longer draws its own parts on the block while nobody is working it. Before, an empty quern showed a handstone that was not there, and the barrel, large vessel and powderkeg had a loose lid of planks beside them, the anvil its board and paper, and every station with a TFC screen its sheet of paper. Now TFC draws the block as usual, and the station's parts appear only while someone works it.
+
 # Hands-On TerraFirmaCraft 1.0.2 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

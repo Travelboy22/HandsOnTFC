@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's firebox: its sixteen fuel places, four by four, on the grate; heat tells its heat; bellows_handle pumps the bellows beside it.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

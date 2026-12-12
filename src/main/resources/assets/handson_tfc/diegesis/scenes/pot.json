@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's pot over a firepit, in the world's own frame. TFC draws what is in it in the water, stacked in the middle; mouth is a drop zone over the water (food goes into TFC's first free slot 4..8), input_0..4 hidden pads to take things back out. Logs go under it. Water, soup and lighting stay TFC's own uses with a bucket, a bowl or a firestarter in hand.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

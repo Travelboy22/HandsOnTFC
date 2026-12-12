@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's powderkeg: twelve slots of powder in its mouth (TFC's 0..11), lid lies beside it: a click seals it (and hides), a click on the sealed keg opens it.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "An upright TFC barrel seen from above. TFC's own model and renderer stay (the liquid and the item show inside as TFC draws them; the lid as its sealed state). item is the pad in the barrel's mouth, fluid_in is the spot on the barrel's right where a bucket or jug is set (TFC fills or empties it), fluid_out on its left gives the container back. lid is the wooden lid lying beside it: a click seals the barrel (the lid then hides, the barrel's own model shows it on), a click on the closed barrel opens it.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

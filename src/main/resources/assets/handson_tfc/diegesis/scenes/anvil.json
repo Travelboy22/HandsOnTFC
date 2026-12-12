@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "A TFC anvil seen from above. Its blockstate turns the model a quarter, so in the scene (block facing north) the horn points at the player (z 0..5), the face is x 5.5..10.5, z 5..13 at 11 px, the hardy prongs stand at the back (z 13..16). TFC's own renderer draws what lies on the face, glowing with its heat, down the middle of it: the hammer, the flux, the piece, the second piece. The slots here are hidden pads over those places. The eight technique zones (named after TFC's ForgeStep, each with a faint chalk mark) sit on the free sides of the face: the three hits on the left side, draw, shrink and upset on the right, bend on the horn, punch on the hardy. The scale on the left of the anvil, running from the horn end (work 0) to the back (work 150), is TFC's work bar: work_peg (iron) is the piece's work, target_peg (copper) the plan's target, rule_0..2 the plan's rules, green once met.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

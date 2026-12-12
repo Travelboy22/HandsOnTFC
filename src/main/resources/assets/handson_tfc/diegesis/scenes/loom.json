@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's loom, from its front. recipe is the beam where yarn or string goes on (TFC's slot 0, filled up to the recipe's count), output the cloth (slot 1). shuttle is the stroke zone across the warp: drawn across, one pass.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

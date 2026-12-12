@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's firepit. TFC draws the logs, the fire and the item. fuel is a drop zone over the pit (logs go into TFC's fuel slot), input sits on the fire, output_0/1 are TFC's two output slots in front.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

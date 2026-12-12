@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's crucible seen from above. input_0..8 are TFC's nine input slots, dropped into its mouth; output is the pouring spot in front where a mold or vessel is filled with the melt.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

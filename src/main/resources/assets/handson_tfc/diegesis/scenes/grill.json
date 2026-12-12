@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's grill, in the world's own frame (orientation FIXED: the grill has no facing and TFC draws the food at fixed places). input_0..4 are hidden pads over the places on the grate where TFC's renderer draws its slots 4..8; fuel is dropped under it.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,

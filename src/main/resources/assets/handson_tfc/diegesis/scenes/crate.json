@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
   "$comment": "TFC's crate: its 36 slots laid on its lid, six by six.",
+  "idle_visible": false,
   "camera": {
     "position": [
       8,
