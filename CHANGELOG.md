@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.12 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The hammer lies on the anvil a little further toward the horn and turned over, so it no longer covers the flux. Its place at the anvil station, and its faint slot picture, moved with it. (With the anvil station switched off, TFC lays the hammer as before.)
+
 # Hands-On TerraFirmaCraft 1.0.11 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
