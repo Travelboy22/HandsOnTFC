@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.14 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The anvil's work bar sits a little higher, clear of the technique buttons, and the plan book is tilted further toward you.
+
 # Hands-On TerraFirmaCraft 1.0.13 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
