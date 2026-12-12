@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.16 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The second ingot on the anvil (the one to weld) could not be taken off: the hidden weld zone lay over it, and the places to click were much smaller than the ingots as drawn. Both ingots now come off with a click anywhere on them, as in TFC's screen.
+
+## Changed
+
+- The weld button is TFC's own, lit when a weld can be struck, and sits on the tip of the anvil's horn (the right end).
+
 # Hands-On TerraFirmaCraft 1.0.15 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

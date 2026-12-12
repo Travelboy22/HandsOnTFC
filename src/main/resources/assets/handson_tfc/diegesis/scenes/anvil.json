@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "A TFC anvil seen from its side (the +x side; hardy prongs at z 13..16 on the left, horn at z 0..5 on the right). The face is x 5.5..10.5, z 5..13 at 11 px. TFC's own renderer draws what lies on the face, glowing with its heat: the hammer, the flux, the piece, the second piece; the slots are hidden pads over those places. Near the player lie TFC's eight technique buttons as its own screen lays them out, two rows of four (light, medium, punch, bend over hard, draw, upset, shrink), each drawn with TFC's button and icon. Floating between them and the anvil, tilted to the player, is TFC's work bar (work_card), drawn by WorkBarPainter straight from TFC's anvil texture exactly as TFC's screen draws it. Just above it, in its tilted plane, the plan's three rules (rules) show TFC's icon for each on a green (met) or red button. The buttons and rules are drawn by TfcButtonPainter from TFC's own anvil texture (as shipped in TFC), the bar by WorkBarPainter from the texture in use.",
+  "$comment": "A TFC anvil seen from its side (the +x side; hardy prongs at z 13..16 on the left, horn at z 0..5 on the right). The face is x 5.5..10.5, z 5..13 at 11 px. TFC's own renderer draws what lies on the face, glowing with its heat: the hammer, the flux, the piece, the second piece; the slots are hidden pads over those places. Near the player lie TFC's eight technique buttons as its own screen lays them out, two rows of four (light, medium, punch, bend over hard, draw, upset, shrink), each drawn with TFC's button and icon. Floating between them and the anvil, tilted to the player, is TFC's work bar (work_card), drawn by WorkBarPainter straight from TFC's anvil texture exactly as TFC's screen draws it. Just above it, in its tilted plane, the plan's three rules (rules) show TFC's icon for each on a green (met) or red button. The buttons and rules are drawn by TfcButtonPainter from TFC's own anvil texture (as shipped in TFC), the bar by WorkBarPainter from the texture in use. weld is TFC's weld button, drawn by WeldButtonPainter, on the tip of the horn (the right end).",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -45,7 +45,7 @@
       ],
       "slot": {
         "slot": "main",
-        "size": 2.2,
+        "size": 3.4,
         "display": "hidden",
         "counts": "never"
       },
@@ -72,11 +72,11 @@
       "pos": [
         8,
         11.1,
-        12.9
+        13.4
       ],
       "slot": {
         "slot": "second",
-        "size": 2.2,
+        "size": 3.6,
         "display": "hidden",
         "counts": "never"
       },
@@ -372,22 +372,27 @@
       "id": "weld",
       "pos": [
         8,
-        11.6,
-        12.9
+        10.7,
+        1.6
       ],
       "collider": {
         "from": [
-          -1.1,
-          0,
-          -1.1
+          -1.7,
+          -0.2,
+          -1.7
         ],
         "to": [
-          1.1,
-          1,
-          1.1
+          1.7,
+          0.6,
+          1.7
         ]
       },
-      "tooltip": "handson_tfc.anvil.weld"
+      "tooltip": "handson_tfc.anvil.weld",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
     },
     {
       "id": "hammer_blow",

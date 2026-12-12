@@ -13,6 +13,7 @@ import com.pockyl.diegesis.api.client.StationView;
 import com.pockyl.diegesis.api.event.SceneEvent;
 import com.pockyl.diegesis.api.state.SlotRef;
 import com.pockyl.diegesis.api.state.StationState;
+import net.dries007.tfc.common.blockentities.AnvilBlockEntity;
 import net.dries007.tfc.common.component.forge.ForgeRule;
 import net.dries007.tfc.common.component.forge.ForgeStep;
 import net.dries007.tfc.common.component.forge.Forging;
@@ -37,6 +38,7 @@ final class AnvilBehavior implements StationBehavior {
 
     private float blowTime = -1.0F;
     private final WorkBarPainter bar = new WorkBarPainter(SCREEN_PIXEL);
+    private final WeldButtonPainter weld = new WeldButtonPainter();
 
     AnvilBehavior(StationView view) {
     }
@@ -49,7 +51,7 @@ final class AnvilBehavior implements StationBehavior {
         String node = click.node();
         if (WELD.equals(node)) {
             view.sendAction(AnvilStation.ACTION_WELD, new CompoundTag());
-            blow(view, node);
+            blow(view, AnvilStation.SECOND);
             return;
         }
         for (ForgeStep step : ForgeStep.VALUES) {
@@ -77,6 +79,11 @@ final class AnvilBehavior implements StationBehavior {
     }
 
     @Override
+    public void tick(StationView view) {
+        weld.show(view.level().getBlockEntity(view.pos()) instanceof AnvilBlockEntity anvil && anvil.canWeldNow());
+    }
+
+    @Override
     public void frame(StationView view, float deltaSeconds) {
         if (blowTime >= 0.0F && view.age() - blowTime > 0.25F) {
             view.node(HAMMER_HEAD).ifPresent(hammer -> hammer.setVisible(false));
@@ -87,6 +94,7 @@ final class AnvilBehavior implements StationBehavior {
     @Override
     public void onSceneReady(StationView view) {
         view.node(WORK_CARD).ifPresent(card -> card.setPainter(bar));
+        view.node(WELD).ifPresent(button -> button.setPainter(weld));
         for (ForgeStep step : ForgeStep.VALUES) {
             view.node(step.name().toLowerCase(Locale.ROOT)).ifPresent(button ->
                     button.setPainter(new TfcButtonPainter(step.buttonX(), step.buttonY(), step.iconX(), step.iconY())));
@@ -117,7 +125,6 @@ final class AnvilBehavior implements StationBehavior {
     private void refresh(StationView view) {
         ItemStack piece = view.state().getItem(SlotRef.of(AnvilStation.MAIN, 0));
         ItemStack second = view.state().getItem(SlotRef.of(AnvilStation.SECOND, 0));
-        view.node(WELD).ifPresent(node -> node.setEnabled(!second.isEmpty()));
         // A slot's picture shows only while the slot is empty.
         for (String slot : new String[] {AnvilStation.MAIN, AnvilStation.SECOND, "hammer", "flux"}) {
             boolean empty = view.state().getItem(SlotRef.of(slot, 0)).isEmpty();
