@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.4 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Turning the quern showed two handstones: the one in your hand, turning, and TFC's own, standing still and cutting through it. While you work the quern, TFC now leaves its handstone out, and only the turning one is drawn.
+
 # Hands-On TerraFirmaCraft 1.0.3 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

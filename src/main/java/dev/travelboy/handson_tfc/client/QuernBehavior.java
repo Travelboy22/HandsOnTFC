@@ -42,6 +42,11 @@ final class QuernBehavior implements StationBehavior {
     }
 
     @Override
+    public void onClose(StationView view) {
+        WorkedQuerns.forget(view.pos());
+    }
+
+    @Override
     public void onEvent(StationView view, SceneEvent event) {
         if (event instanceof SceneEvent.Stroke stroke && HANDLE.equals(stroke.node())) {
             switch (stroke.phase()) {
@@ -79,6 +84,9 @@ final class QuernBehavior implements StationBehavior {
         // Otherwise TFC draws the quern itself, and an empty quern would show a handstone that is not there.
         boolean real = view.level().getBlockEntity(view.pos()) instanceof QuernBlockEntity quern && quern.hasHandstone();
         view.node(HANDSTONE).ifPresent(node -> node.setVisible(real && view.isBlockHidden()));
+        if (view.isBlockHidden()) {
+            WorkedQuerns.seen(view.pos());
+        }
     }
 
     @Override
