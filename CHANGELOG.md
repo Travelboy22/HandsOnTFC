@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.26 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The firepit's waiting logs show their bark and rings finer, two texture pixels to each pixel of the log, the same for every wood.
+
 # Hands-On TerraFirmaCraft 1.0.25 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

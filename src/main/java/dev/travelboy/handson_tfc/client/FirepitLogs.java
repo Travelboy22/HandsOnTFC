@@ -44,8 +44,8 @@ public final class FirepitLogs {
     }
 
     /**
-     * Draws the log as a piece 8 pixels long and 3 thick (the pose already leaned): its bark cut from the wood's own bark at the
-     * block's pixel size, the same for every wood, and its two ends showing the wood's rings.
+     * Draws the log as a piece 8 pixels long and 3 thick (the pose already leaned): its bark and its ring ends from the wood's own
+     * textures, two texture pixels to each pixel of the log, the same for every wood.
      */
     public static void draw(PoseStack pose, VertexConsumer out, BlockState log, int light) {
         BakedModel model = model(log);
@@ -55,20 +55,20 @@ public final class FirepitLogs {
         PoseStack.Pose last = pose.last();
         float l = 0.5F;
         float t = 3.0F / 16.0F;
-        // Bark: 8 by 3 pixels of the bark texture, not squeezed.
+        // Bark: 16 by 6 pixels of the bark texture, two to each pixel of the log both ways, the same for every wood.
         float bu0 = bark.getU(0.0F);
-        float bu1 = bark.getU(0.5F);
+        float bu1 = bark.getU(1.0F);
         float bv0 = bark.getV(0.0F);
-        float bv1 = bark.getV(3.0F / 16.0F);
+        float bv1 = bark.getV(6.0F / 16.0F);
         quad(out, last, light, 0.80F, 0, 0, -1, bu0, bv0, bu1, bv1, l, t, 0, 0, t, 0, 0, 0, 0, l, 0, 0);
         quad(out, last, light, 0.80F, 0, 0, 1, bu0, bv0, bu1, bv1, 0, t, t, l, t, t, l, 0, t, 0, 0, t);
         quad(out, last, light, 1.00F, 0, 1, 0, bu0, bv0, bu1, bv1, 0, t, 0, l, t, 0, l, t, t, 0, t, t);
         quad(out, last, light, 0.50F, 0, -1, 0, bu0, bv0, bu1, bv1, 0, 0, t, l, 0, t, l, 0, 0, 0, 0, 0);
-        // Ends: the wood's rings.
-        float ru0 = rings.getU0();
-        float ru1 = rings.getU1();
-        float rv0 = rings.getV0();
-        float rv1 = rings.getV1();
+        // Ends: the middle 6 by 6 of the wood's rings, two to a pixel as the bark.
+        float ru0 = rings.getU(5.0F / 16.0F);
+        float ru1 = rings.getU(11.0F / 16.0F);
+        float rv0 = rings.getV(5.0F / 16.0F);
+        float rv1 = rings.getV(11.0F / 16.0F);
         quad(out, last, light, 0.65F, 1, 0, 0, ru0, rv0, ru1, rv1, l, t, t, l, t, 0, l, 0, 0, l, 0, t);
         quad(out, last, light, 0.65F, -1, 0, 0, ru0, rv0, ru1, rv1, 0, t, 0, 0, t, t, 0, 0, t, 0, 0, 0);
     }
