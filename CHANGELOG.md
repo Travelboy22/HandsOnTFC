@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.11 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The count on a stack carried over a station (and on the hand tray) drew its grey shadow over the white number, at every station. The number is in front again, as the slot counts have been since 1.0.6.
+
 # Hands-On TerraFirmaCraft 1.0.10 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
