@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import com.pockyl.diegesis.api.client.StationBehavior;
 import com.pockyl.diegesis.api.client.StationView;
 import com.pockyl.diegesis.api.event.SceneEvent;
+import com.pockyl.diegesis.api.scene.Visual;
 import com.pockyl.diegesis.api.state.SlotRef;
 import com.pockyl.diegesis.api.state.StationState;
 import net.dries007.tfc.common.component.forge.ForgeRule;
@@ -19,30 +20,32 @@ import net.dries007.tfc.common.component.forge.Forging;
 import net.dries007.tfc.common.component.forge.ForgingCapability;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
 
+import dev.travelboy.handson_tfc.HandsOnTFC;
 import dev.travelboy.handson_tfc.station.AnvilStation;
 
 /**
  * The hand at the anvil. Each of TFC's eight techniques is a button in front of the anvil (a node named after the step, drawn with
- * TFC's own button and icon); a click brings the hammer down on the piece and asks the server for that blow. The wooden scale
- * between the buttons and the anvil (along z, work 0 on the left) shows TFC's work bar: the iron peg is where the piece is, the
- * copper peg the plan's target, and the three marks the plan's rules, green once they are met.
+ * TFC's own button and icon); a click brings the hammer down on the piece and asks the server for that blow. Floating between the
+ * buttons and the anvil is TFC's own work bar ({@link WorkBarPainter}), and under it the plan's rules show TFC's icon for each
+ * on a green button once met, red until then.
  */
 final class AnvilBehavior implements StationBehavior {
-    /** The scale's length in scene pixels and its left end, for TFC's work from 0 to {@link ForgeStep#LIMIT}. */
-    private static final float SCALE_FROM = 1.0F;
-    private static final float SCALE_LENGTH = 14.0F;
-    /** The pegs stand on the board: scene pixels above the scale's root. */
-    private static final float PEG_HEIGHT = 1.8F;
-    private static final String WORK_PEG = "work_peg";
-    private static final String TARGET_PEG = "target_peg";
+    /** TFC's work bar card: one pixel of TFC's screen in scene pixels (its 168 pixel strip 24 scene pixels wide). */
+    private static final float SCREEN_PIXEL = 24.0F / 168.0F;
+    private static final String WORK_CARD = "work_card";
+    private static final ResourceLocation TILE = HandsOnTFC.id("anvil_tile");
+    private static final ResourceLocation MET = HandsOnTFC.id("anvil/button_punch");
+    private static final ResourceLocation NOT_MET = HandsOnTFC.id("anvil/button_hit_light");
+    /** TFC's step icons by their x on its sheet (row 240), for the rules' icons. */
+    private static final String[] ICON_AT = {"punch", "bend", "upset", "shrink", "hit_light", "hit_medium", "hit_hard", "draw"};
     private static final String HAMMER_HEAD = "hammer_blow";
     private static final String RULE = "rule_";
     private static final String WELD = "weld";
-    private static final int GREEN = 0xFF5FBF4F;
-    private static final int RED = 0xFFBF4F3F;
-    private static final int GREY = 0xFF8F8F8F;
+    private static final int GREY = 0xFFA0A0A0;
+    private static final int WHITE = 0xFFFFFFFF;
 
     private float blowTime = -1.0F;
+    private final WorkBarPainter bar = new WorkBarPainter(SCREEN_PIXEL);
 
     AnvilBehavior(StationView view) {
     }
@@ -92,6 +95,7 @@ final class AnvilBehavior implements StationBehavior {
 
     @Override
     public void onSceneReady(StationView view) {
+        view.node(WORK_CARD).ifPresent(card -> card.setPainter(bar));
         refresh(view);
     }
 
@@ -107,29 +111,24 @@ final class AnvilBehavior implements StationBehavior {
         view.node(WELD).ifPresent(node -> node.setEnabled(!second.isEmpty()));
         Forging forging = piece.isEmpty() ? null : ForgingCapability.get(piece);
         AnvilRecipe recipe = forging == null ? null : forging.getRecipe();
-        view.node(WORK_PEG).ifPresent(peg -> {
-            peg.setVisible(forging != null);
-            if (forging != null) {
-                peg.moveTo(0.0F, PEG_HEIGHT, along(forging.work()), 0.15F);
-            }
-        });
-        view.node(TARGET_PEG).ifPresent(peg -> {
-            peg.setVisible(recipe != null);
-            if (forging != null && recipe != null) {
-                peg.moveTo(0.0F, PEG_HEIGHT, along(forging.target()), 0.0F);
-            }
-        });
+        bar.show(forging != null && recipe != null, forging == null ? 0 : forging.work(), forging == null ? 0 : forging.target());
         List<ForgeRule> rules = recipe == null ? List.of() : recipe.getRules();
         for (int i = 0; i < 3; i++) {
             final int index = i;
-            view.node(RULE + i).ifPresent(mark -> {
+            view.node(RULE + i).ifPresent(button -> {
                 if (index < rules.size()) {
                     ForgeRule rule = rules.get(index);
-                    mark.setVisible(true);
-                    mark.setTint(forging.matches(rule) ? GREEN : forging.lastSteps().isEmpty() ? GREY : RED);
-                    mark.setTooltip(rule.getDescriptionId());
+                    boolean met = forging.matches(rule);
+                    button.setVisible(true);
+                    button.setVisual(Visual.ofMesh(TILE, met ? MET : NOT_MET).withTint(met || !forging.lastSteps().isEmpty() ? WHITE : GREY));
+                    button.setTooltip(rule.getDescriptionId());
+                    view.node(RULE + index + "_icon").ifPresent(icon -> {
+                        icon.setVisible(true);
+                        icon.setVisual(Visual.ofMesh(TILE, HandsOnTFC.id("anvil/icon_" + iconOf(rule))));
+                    });
                 } else {
-                    mark.setVisible(false);
+                    button.setVisible(false);
+                    view.node(RULE + index + "_icon").ifPresent(icon -> icon.setVisible(false));
                 }
             });
         }
@@ -138,8 +137,10 @@ final class AnvilBehavior implements StationBehavior {
                 : Component.translatable("handson_tfc.anvil.plan", recipe.getResultItem(view.level().registryAccess()).getHoverName())));
     }
 
-    private static float along(int work) {
-        return SCALE_FROM + SCALE_LENGTH * Math.clamp(work, 0, ForgeStep.LIMIT) / ForgeStep.LIMIT;
+    /** The step whose icon TFC shows for a rule (its icon's place on TFC's sheet). */
+    private static String iconOf(ForgeRule rule) {
+        int at = rule.iconX() / 16;
+        return rule.iconY() == 240 && at >= 0 && at < ICON_AT.length ? ICON_AT[at] : rule.getSerializedName().split("_")[0].replace("hit", "hit_light");
     }
 
     static ResourceLocation recipeId(AnvilRecipe recipe) {

@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.9 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The anvil is seen from its other side.
+- The wooden scale with iron and copper pegs is gone. TFC's own work bar floats in front of the anvil, tilted to you, drawn from TFC's anvil texture exactly as TFC's screen draws it: the green work arrow and the red target mark (or TFC's range brackets, when the server gives one) sit on the same pixel as on the screen, one per point of work. A resource pack that adds ticks or numbers to TFC's anvil bar shows on it too.
+- The plan's rules sit under the bar as TFC's icons on green buttons once met, red until then.
+
 # Hands-On TerraFirmaCraft 1.0.8 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
