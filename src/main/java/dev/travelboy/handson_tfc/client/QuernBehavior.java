@@ -24,9 +24,12 @@ final class QuernBehavior implements StationBehavior {
     private static final float TOP = 14.0F;
     private static final String STONE = "stone";
     private static final String HANDLE = "handle";
+    /**
+     * The wooden peg on TFC's handstone, off the stone's middle in scene pixels: model 3,3 about 8,8, drawn at scale 1.25 and
+     * halved by the item's fixed display.
+     */
+    private static final float PEG = -3.125F;
     private static final String HANDSTONE = "handstone";
-    /** The wooden peg on TFC's handstone, off the stone's middle in scene pixels (model 3,3 drawn at scale 1.25 about 8,8). */
-    private static final float PEG = -6.25F;
     /** A hand cannot turn more than this in one frame; a jump of the cursor is not a turn. */
     private static final float MOST_PER_FRAME = 40.0F;
 
@@ -82,10 +85,12 @@ final class QuernBehavior implements StationBehavior {
             }
         }
         view.node(STONE).ifPresent(node -> node.rotateTo(0.0F, -angle, 0.0F, 0.0F));
-        // The peg is what the hand takes: its zone goes round with the stone, wherever the stone's turn puts it.
+        // The peg is what the hand takes: its zone goes round with the stone. moveTo is an offset from where the scene sets the
+        // zone, which is the peg at rest, so the zone moves by where the turn puts the peg less where it started.
         view.node(STONE).ifPresent(stone -> {
-            Vector3f peg = stone.sceneMatrix().transformPosition(new Vector3f(PEG, 0.0F, PEG));
-            view.node(HANDLE).ifPresent(node -> node.moveTo(peg.x(), peg.y(), peg.z(), 0.0F));
+            Vector3f rest = new Vector3f(MIDDLE + PEG, 0.0F, MIDDLE + PEG);
+            Vector3f now = stone.sceneMatrix().transformPosition(new Vector3f(PEG, 0.0F, PEG));
+            view.node(HANDLE).ifPresent(node -> node.moveTo(now.x() - rest.x(), 0.0F, now.z() - rest.z(), 0.0F));
         });
         // The scene's handstone stands in for TFC's only while the block is hidden for working it, and only over a real one.
         // Otherwise TFC draws the quern itself, and an empty quern would show a handstone that is not there.

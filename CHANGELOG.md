@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.6 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The quern's handle could not be taken again once the stone had turned part way: its zone drifted away from the wooden peg. The zone now sits on the peg wherever the turn leaves it.
+- Item counts at every station drew their dark shadow over the white number. The number is in front again.
+
 # Hands-On TerraFirmaCraft 1.0.5 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
