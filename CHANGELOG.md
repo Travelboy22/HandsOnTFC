@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.23 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The firepit shows one log in the fire, the one burning. The logs waiting their turn lean on the stones beside the pit, close by, and change colour as they dry, as TFC's logs in the fire do.
+- The place to put logs is the front of that pile. While it is empty it shows TFC's oak log in grey, see-through.
+- The firepit's two finished-item places lie on the stones of the ring, under the food.
+
 # Hands-On TerraFirmaCraft 1.0.22 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

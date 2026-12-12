@@ -25,6 +25,7 @@ final class HeatBehavior implements StationBehavior {
     private static final String HEAT = "heat";
     private static final String HANDLE = "bellows_handle";
     private static final float PUSH = 2.0F;
+    private static final String FUEL_HINT = "fuel_hint";
 
     private float startY = Float.NaN;
     private boolean pushed;
@@ -33,7 +34,15 @@ final class HeatBehavior implements StationBehavior {
     }
 
     @Override
+    public void onSceneReady(StationView view) {
+        view.node(FUEL_HINT).ifPresent(node -> node.setPainter(new LogHintPainter()));
+    }
+
+    @Override
     public void tick(StationView view) {
+        // The grey log shows on the fuel place while it is empty.
+        boolean noFuel = view.state().getItem(com.pockyl.diegesis.api.state.SlotRef.of("fuel", 0)).isEmpty();
+        view.node(FUEL_HINT).ifPresent(node -> node.setVisible(noFuel));
         float temperature = temperatureOf(view.level().getBlockEntity(view.pos()));
         if (temperature < 0) {
             return;

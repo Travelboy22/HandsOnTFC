@@ -29,6 +29,7 @@ public final class HandsOnTFCClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional.class, BarrelLids::register);
+        modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional.class, FirepitLogs::register);
         modBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(HandsOnTFCClient::registerBehaviors));
         NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, event -> WorkedQuerns.nextFrame());
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre.class, KnappingBehavior::onMouse);
