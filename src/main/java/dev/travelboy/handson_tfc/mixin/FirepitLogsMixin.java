@@ -31,8 +31,9 @@ import dev.travelboy.handson_tfc.HandsOnConfig;
 import dev.travelboy.handson_tfc.client.FirepitLogs;
 
 /**
- * TFC draws one log in the firepit for each of its four fuel slots. With the firepit station on, only the burning one (slot 0)
- * lies in the fire; the three waiting (slots 1 to 3) lean on the stones on the pit's west side, whichever way the pit lies.
+ * TFC draws one log in the firepit for each of its four fuel slots, burning or not. With the firepit station on, only the
+ * burning one (slot 0) lies in the fire; the next two lean on the stones on the pit's east side as plain logs of their own wood,
+ * never alight, whichever way the pit lies; the last (slot 3, where logs are put) TFC does not draw at all, the station shows it.
  */
 @Mixin(value = FirepitBlockEntityRenderer.class, remap = false)
 public abstract class FirepitLogsMixin {
@@ -66,15 +67,23 @@ public abstract class FirepitLogsMixin {
             original.call(renderer, level, model, state, pos, pose, buffer, checkSides, random, seed, overlay, data, type);
             return;
         }
+        if (slot == 3) {
+            return;
+        }
+        net.minecraft.world.level.block.state.BlockState log = FirepitLogs.log(fire.getInventory().getStackInSlot(slot));
+        if (log == null) {
+            original.call(renderer, level, model, state, pos, pose, buffer, checkSides, random, seed, overlay, data, type);
+            return;
+        }
         pose.pushPose();
         if (fire.getBlockState().getValue(FirepitBlock.AXIS) == Direction.Axis.Z) {
-            // TFC turned the pit a quarter for this axis; the waiting logs keep to the west whichever way it lies.
+            // TFC turned the pit a quarter for this axis; the waiting logs keep to the east whichever way it lies.
             pose.translate(0.5F, 0.5F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
             pose.translate(-0.5F, -0.5F, -0.5F);
         }
-        original.call(renderer, level, FirepitLogs.leaning(slot, fire.getBurnStage(slot)), state, pos, pose, buffer, checkSides, random,
-                seed, overlay, data, type);
+        FirepitLogs.lean(pose, slot);
+        original.call(renderer, level, FirepitLogs.model(log), log, pos, pose, buffer, false, random, seed, overlay, data, type);
         pose.popPose();
     }
 }

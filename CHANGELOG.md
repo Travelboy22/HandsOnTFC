@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.24 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The firepit's waiting logs lay on the wrong side of the pit, and showed TFC's burning-log colours: one looked burnt, and all of them glowed when the fire was lit. They now lean on the other side and are drawn as the logs they are, in their own wood (birch, kapok, oak and the rest), never alight. Only the log in the middle burns.
+
+## Changed
+
+- The log on the fuel place floats there as an item, to take back or add to, instead of leaning with the others.
+
 # Hands-On TerraFirmaCraft 1.0.23 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

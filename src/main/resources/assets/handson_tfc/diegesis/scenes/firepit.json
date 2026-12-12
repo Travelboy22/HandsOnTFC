@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's firepit. TFC draws the burning log and the fire; FirepitLogsMixin leans the three waiting logs (fuel slots 1 to 3) on the stones west of the pit (scene +x), the newest in front, and fuel_slot (TFC's fuel input, slot 3) is that front log, with fuel_hint, a grey log, while it is empty. fuel is also a drop zone over the pit. input sits on the fire; output_0/1 lie on the ring's front stones under it.",
+  "$comment": "TFC's firepit. TFC draws the burning log and the fire; FirepitLogsMixin leans the next two logs (fuel slots 1 and 2) on the stones east of the pit (scene -x, the player's right) as their own wood, and draws no log for slot 3. fuel_slot (TFC's fuel input, slot 3) floats at the front of that pile, with fuel_hint, TFC's oak log in grey, while it is empty. fuel is also a drop zone over the pit. input sits on the fire; output_0/1 lie on the ring's front stones under it.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -40,22 +40,22 @@
     {
       "id": "fuel_slot",
       "pos": [
-        18.5,
-        1.6,
-        4.5
+        -4.0,
+        2.0,
+        0.5
       ],
       "slot": {
         "slot": "fuel",
         "size": 4,
-        "display": "hidden"
+        "display": "upright"
       }
     },
     {
       "id": "fuel_hint",
       "pos": [
-        19.0,
+        -4.0,
         3.0,
-        4.5
+        0.5
       ],
       "rotation": [
         -35,
@@ -125,7 +125,7 @@
     {
       "id": "tfc_screen",
       "pos": [
-        -3,
+        19,
         0.2,
         3
       ],
