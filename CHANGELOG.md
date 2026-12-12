@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.13 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The anvil's work bar floats higher again, with the technique buttons moved up right under it and the plan's rules just above it.
+
 # Hands-On TerraFirmaCraft 1.0.12 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
