@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's firepit, always seen from the north (FIXED). While lit, one log burns in the fire (FirepitLogsMixin; TFC takes the burning log out of its slots). The next three logs (fuel slots 0 to 2) lean on the stones east of the pit (scene +x, the player's left) as their own wood. fuel_slot (TFC's fuel input, slot 3), where logs are put, floats in front of that pile, with fuel_hint, TFC's oak log in grey, while it is empty. fuel is also a drop zone over the pit. input sits on the fire; output_0/1 are the ring's front stones, where FirepitLogs draws what is done in the world too (so here they only click); tfc_screen, the paper for TFC's own screen, lies on the right.",
+  "$comment": "TFC's firepit, always seen from the north (FIXED). While lit, one log burns in the fire (FirepitLogsMixin; TFC takes the burning log out of its slots). The next three logs (fuel slots 0 to 2) lean on the stones east of the pit (scene +x, the player's left) as their own wood. fuel_slot (TFC's fuel input, slot 3), where logs are put, floats in front of that pile, with fuel_hint, TFC's oak log in grey, while it is empty. fuel is also a drop zone over the pit. input sits on the fire; output_0/1 are the ring's front stones, where FirepitLogs draws what is done in the world too while this view is not showing; tfc_screen, the paper for TFC's own screen, lies on the right.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -85,7 +85,7 @@
       "slot": {
         "slot": "output[0]",
         "size": 3.5,
-        "display": "hidden"
+        "display": "flat"
       }
     },
     {
@@ -98,7 +98,7 @@
       "slot": {
         "slot": "output[1]",
         "size": 3.5,
-        "display": "hidden"
+        "display": "flat"
       }
     },
     {

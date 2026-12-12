@@ -270,8 +270,14 @@ public final class FirepitLogs {
     private static final float[][] DONE = {{11.0F, 2.05F, 2.5F}, {5.0F, 2.05F, 1.5F}};
     private static final float DONE_SIZE = 3.5F / 16.0F;
 
-    /** Draws what is done lying on the ring's stones, in the world as in the firepit's view (which only clicks them). */
+    /**
+     * Draws what is done lying on the ring's stones where the firepit's view has it, while the view is not showing there (the
+     * view draws them itself then, with its own movement as they arrive and are taken).
+     */
     public static void drawDone(AbstractFirepitBlockEntity<?> fire, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        if (com.pockyl.diegesis.api.client.DiegesisClient.isSceneDrawn(fire.getBlockPos())) {
+            return;
+        }
         int[] slots = {net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_OUTPUT_1,
                 net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_OUTPUT_2};
         for (int i = 0; i < slots.length; i++) {

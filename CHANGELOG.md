@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.31 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- In 1.0.30 the firepit's finished food lost its movement in the firepit's view as it arrived on the stones and was taken. The view draws it again, with its movement, while it is open; the rest of the time the food lies on the stones in the world as before.
+
 # Hands-On TerraFirmaCraft 1.0.30 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
