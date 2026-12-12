@@ -1,6 +1,6 @@
 # Hands-On TerraFirmaCraft
 
-Work TerraFirmaCraft's blocks with your own hands, right in the world. Using a TFC workstation brings the camera to it, and you work with the block itself instead of a screen. You turn the quern by its handle, strike the anvil where each technique lands, knock flakes off a stone, pump the bellows and draw the shuttle across the loom.
+Work TerraFirmaCraft's blocks with your own hands, right in the world. Using a TFC workstation brings the camera to it, and you work with the block itself instead of a screen. You turn the quern by its handle, strike the anvil with each technique, knock flakes off a stone, pump the bellows and draw the shuttle across the loom.
 
 Every result still comes from TerraFirmaCraft. Its recipes, timers, heat, wear and rules decide everything, so the mod changes how you give TFC its input, not what TFC makes. Every station with a TFC screen has a sheet of paper beside the block: click it to open TFC's usual screen.
 
@@ -11,7 +11,7 @@ A fork of [Hands-On Fishing](https://github.com/Pocky-l/handson-fishing) by Pock
 | Block | How it is worked |
 |---|---|
 | Quern | Put what you grind on the stone, hold the handle and turn it. Each full turn is one grind of TFC's quern recipe, with TFC's wear on the handstone. A quern driven by an axle stays automatic. |
-| Anvil (stone and metal) | The piece lies on the anvil as TFC draws it, glowing with its heat. Click the chalk marks to strike: three hits on one side of the face, draw, shrink and upset on the other, bend on the horn, punch on the hardy. A wooden scale beside the anvil shows TFC's work (iron peg), the target (copper peg) and the plan's three rules, green once met. Pick the plan in the book. Two pieces and flux weld with a strike on the second piece. |
+| Anvil (stone and metal) | Seen from its side. The piece lies on the anvil as TFC draws it, glowing with its heat. TFC's eight technique buttons lie in front of it with TFC's own icons, two rows of four as on TFC's anvil screen; click one to strike. A wooden scale between them and the anvil is TFC's work bar, left to right: the work (iron peg), the target (copper peg) and the plan's three rules, green once met. Pick the plan in the book. Two pieces and flux weld with a strike on the second piece. |
 | Knapping | Right click with rock, clay, fire clay, leather, a goat horn or TFC Textile's insulation. The piece floats in front of you as TFC's 5 by 5 grid; click squares off. The finished item floats beside it. |
 | Barrel (upright) | Drop the item into the barrel. Set a bucket or jug on the spot beside it and TFC fills or empties it; the container comes back on the other side. Put the lid that lies next to the barrel on to seal it, click the barrel to open it. |
 | Firepit, stove | Drop logs into the fire, put what cooks on it, take what is done. |

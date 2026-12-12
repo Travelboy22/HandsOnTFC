@@ -1,0 +1,124 @@
+{
+  "sources": [
+    {
+      "type": "unstitch",
+      "resource": "tfc:gui/anvil",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        {
+          "sprite": "handson_tfc:anvil/button_hit_light",
+          "x": 53,
+          "y": 56,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/icon_hit_light",
+          "x": 64,
+          "y": 240,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/button_hit_medium",
+          "x": 71,
+          "y": 56,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/icon_hit_medium",
+          "x": 80,
+          "y": 240,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/button_hit_hard",
+          "x": 53,
+          "y": 74,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/icon_hit_hard",
+          "x": 96,
+          "y": 240,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/button_draw",
+          "x": 71,
+          "y": 74,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/icon_draw",
+          "x": 112,
+          "y": 240,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/button_punch",
+          "x": 89,
+          "y": 56,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/icon_punch",
+          "x": 0,
+          "y": 240,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/button_bend",
+          "x": 107,
+          "y": 56,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/icon_bend",
+          "x": 16,
+          "y": 240,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/button_upset",
+          "x": 89,
+          "y": 74,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/icon_upset",
+          "x": 32,
+          "y": 240,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/button_shrink",
+          "x": 107,
+          "y": 74,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "sprite": "handson_tfc:anvil/icon_shrink",
+          "x": 48,
+          "y": 240,
+          "width": 16,
+          "height": 16
+        }
+      ]
+    }
+  ]
+}

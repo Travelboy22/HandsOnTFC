@@ -1,19 +1,19 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "A TFC anvil seen from above. Its blockstate turns the model a quarter, so in the scene (block facing north) the horn points at the player (z 0..5), the face is x 5.5..10.5, z 5..13 at 11 px, the hardy prongs stand at the back (z 13..16). TFC's own renderer draws what lies on the face, glowing with its heat, down the middle of it: the hammer, the flux, the piece, the second piece. The slots here are hidden pads over those places. The eight technique zones (named after TFC's ForgeStep, each with a faint chalk mark) sit on the free sides of the face: the three hits on the left side, draw, shrink and upset on the right, bend on the horn, punch on the hardy. The scale on the left of the anvil, running from the horn end (work 0) to the back (work 150), is TFC's work bar: work_peg (iron) is the piece's work, target_peg (copper) the plan's target, rule_0..2 the plan's rules, green once met.",
+  "$comment": "A TFC anvil seen from its side (the -x side; horn at z 0..5 on the left, hardy prongs at z 13..16 on the right). The face is x 5.5..10.5, z 5..13 at 11 px. TFC's own renderer draws what lies on the face, glowing with its heat: the hammer, the flux, the piece, the second piece; the slots are hidden pads over those places. In front of the anvil lie TFC's eight technique buttons as its own screen lays them out, two rows of four (light, medium, punch, bend over hard, draw, upset, shrink), each drawn with TFC's button and icon (sprites cut from tfc:textures/gui/anvil.png, written tfc:gui/anvil by assets/minecraft/atlases/blocks.json). Between them and the anvil runs the scale, TFC's work bar, left (work 0) to right (work 150): work_peg (iron) the piece's work, target_peg (copper) the plan's target, rule_0..2 the plan's rules, green once met.",
   "idle_visible": false,
   "camera": {
     "position": [
-      8,
+      -30,
       30,
-      1
+      8.5
     ],
     "target": [
-      8,
-      9,
-      9.5
+      0,
+      2,
+      8.5
     ],
-    "fov": 48
+    "fov": 46
   },
   "interface": {
     "hover_outline": true,
@@ -101,328 +101,368 @@
     {
       "id": "hit_light",
       "pos": [
-        10,
-        11.02,
-        6.2
+        -6.0,
+        0.05,
+        2.6
       ],
       "collider": {
         "from": [
-          -0.8,
+          -1.7,
           0,
-          -0.8
+          -1.7
         ],
         "to": [
-          0.8,
+          1.7,
           0.6,
-          0.8
+          1.7
         ]
       },
       "tooltip": "tfc.enum.forgestep.hit_light",
       "children": [
         {
-          "id": "hit_light_mark",
-          "scale": [
-            0.1,
-            0.01,
-            0.1
-          ],
-          "pickable": false,
+          "id": "hit_light_button",
           "visual": {
-            "block": "minecraft:white_concrete",
-            "anchor": [
-              8,
-              0,
-              8
-            ],
-            "tint": "#66FFFFFF"
-          }
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/button_hit_light",
+            "double_sided": true
+          },
+          "pickable": false
+        },
+        {
+          "id": "hit_light_icon",
+          "pos": [
+            0,
+            0.08,
+            0
+          ],
+          "visual": {
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/icon_hit_light",
+            "double_sided": true
+          },
+          "pickable": false
         }
       ]
     },
     {
       "id": "hit_medium",
       "pos": [
-        10,
-        11.02,
-        8.6
+        -6.0,
+        0.05,
+        6.4
       ],
       "collider": {
         "from": [
-          -0.8,
+          -1.7,
           0,
-          -0.8
+          -1.7
         ],
         "to": [
-          0.8,
+          1.7,
           0.6,
-          0.8
+          1.7
         ]
       },
       "tooltip": "tfc.enum.forgestep.hit_medium",
       "children": [
         {
-          "id": "hit_medium_mark",
-          "scale": [
-            0.1,
-            0.01,
-            0.1
-          ],
-          "pickable": false,
+          "id": "hit_medium_button",
           "visual": {
-            "block": "minecraft:white_concrete",
-            "anchor": [
-              8,
-              0,
-              8
-            ],
-            "tint": "#66FFFFFF"
-          }
-        }
-      ]
-    },
-    {
-      "id": "hit_hard",
-      "pos": [
-        10,
-        11.02,
-        11.0
-      ],
-      "collider": {
-        "from": [
-          -0.8,
-          0,
-          -0.8
-        ],
-        "to": [
-          0.8,
-          0.6,
-          0.8
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.hit_hard",
-      "children": [
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/button_hit_medium",
+            "double_sided": true
+          },
+          "pickable": false
+        },
         {
-          "id": "hit_hard_mark",
-          "scale": [
-            0.1,
-            0.01,
-            0.1
+          "id": "hit_medium_icon",
+          "pos": [
+            0,
+            0.08,
+            0
           ],
-          "pickable": false,
           "visual": {
-            "block": "minecraft:white_concrete",
-            "anchor": [
-              8,
-              0,
-              8
-            ],
-            "tint": "#66FFFFFF"
-          }
-        }
-      ]
-    },
-    {
-      "id": "draw",
-      "pos": [
-        6,
-        11.02,
-        11.0
-      ],
-      "collider": {
-        "from": [
-          -0.8,
-          0,
-          -0.8
-        ],
-        "to": [
-          0.8,
-          0.6,
-          0.8
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.draw",
-      "children": [
-        {
-          "id": "draw_mark",
-          "scale": [
-            0.1,
-            0.01,
-            0.1
-          ],
-          "pickable": false,
-          "visual": {
-            "block": "minecraft:white_concrete",
-            "anchor": [
-              8,
-              0,
-              8
-            ],
-            "tint": "#66FFFFFF"
-          }
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/icon_hit_medium",
+            "double_sided": true
+          },
+          "pickable": false
         }
       ]
     },
     {
       "id": "punch",
       "pos": [
-        8,
-        11.02,
-        14.6
+        -6.0,
+        0.05,
+        10.2
       ],
       "collider": {
         "from": [
-          -1.2,
+          -1.7,
           0,
-          -1.2
+          -1.7
         ],
         "to": [
-          1.2,
+          1.7,
           0.6,
-          1.2
+          1.7
         ]
       },
       "tooltip": "tfc.enum.forgestep.punch",
       "children": [
         {
-          "id": "punch_mark",
-          "scale": [
-            0.15,
-            0.01,
-            0.15
-          ],
-          "pickable": false,
+          "id": "punch_button",
           "visual": {
-            "block": "minecraft:white_concrete",
-            "anchor": [
-              8,
-              0,
-              8
-            ],
-            "tint": "#66FFFFFF"
-          }
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/button_punch",
+            "double_sided": true
+          },
+          "pickable": false
+        },
+        {
+          "id": "punch_icon",
+          "pos": [
+            0,
+            0.08,
+            0
+          ],
+          "visual": {
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/icon_punch",
+            "double_sided": true
+          },
+          "pickable": false
         }
       ]
     },
     {
       "id": "bend",
       "pos": [
-        8,
-        10.5,
-        2.5
+        -6.0,
+        0.05,
+        14.0
       ],
       "collider": {
         "from": [
-          -1.2,
+          -1.7,
           0,
-          -1.2
+          -1.7
         ],
         "to": [
-          1.2,
+          1.7,
           0.6,
-          1.2
+          1.7
         ]
       },
       "tooltip": "tfc.enum.forgestep.bend",
       "children": [
         {
-          "id": "bend_mark",
-          "scale": [
-            0.15,
-            0.01,
-            0.15
-          ],
-          "pickable": false,
+          "id": "bend_button",
           "visual": {
-            "block": "minecraft:white_concrete",
-            "anchor": [
-              8,
-              0,
-              8
-            ],
-            "tint": "#66FFFFFF"
-          }
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/button_bend",
+            "double_sided": true
+          },
+          "pickable": false
+        },
+        {
+          "id": "bend_icon",
+          "pos": [
+            0,
+            0.08,
+            0
+          ],
+          "visual": {
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/icon_bend",
+            "double_sided": true
+          },
+          "pickable": false
+        }
+      ]
+    },
+    {
+      "id": "hit_hard",
+      "pos": [
+        -9.8,
+        0.05,
+        2.6
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.hit_hard",
+      "children": [
+        {
+          "id": "hit_hard_button",
+          "visual": {
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/button_hit_hard",
+            "double_sided": true
+          },
+          "pickable": false
+        },
+        {
+          "id": "hit_hard_icon",
+          "pos": [
+            0,
+            0.08,
+            0
+          ],
+          "visual": {
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/icon_hit_hard",
+            "double_sided": true
+          },
+          "pickable": false
+        }
+      ]
+    },
+    {
+      "id": "draw",
+      "pos": [
+        -9.8,
+        0.05,
+        6.4
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.draw",
+      "children": [
+        {
+          "id": "draw_button",
+          "visual": {
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/button_draw",
+            "double_sided": true
+          },
+          "pickable": false
+        },
+        {
+          "id": "draw_icon",
+          "pos": [
+            0,
+            0.08,
+            0
+          ],
+          "visual": {
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/icon_draw",
+            "double_sided": true
+          },
+          "pickable": false
         }
       ]
     },
     {
       "id": "upset",
       "pos": [
-        6,
-        11.02,
-        6.2
+        -9.8,
+        0.05,
+        10.2
       ],
       "collider": {
         "from": [
-          -0.8,
+          -1.7,
           0,
-          -0.8
+          -1.7
         ],
         "to": [
-          0.8,
+          1.7,
           0.6,
-          0.8
+          1.7
         ]
       },
       "tooltip": "tfc.enum.forgestep.upset",
       "children": [
         {
-          "id": "upset_mark",
-          "scale": [
-            0.1,
-            0.01,
-            0.1
-          ],
-          "pickable": false,
+          "id": "upset_button",
           "visual": {
-            "block": "minecraft:white_concrete",
-            "anchor": [
-              8,
-              0,
-              8
-            ],
-            "tint": "#66FFFFFF"
-          }
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/button_upset",
+            "double_sided": true
+          },
+          "pickable": false
+        },
+        {
+          "id": "upset_icon",
+          "pos": [
+            0,
+            0.08,
+            0
+          ],
+          "visual": {
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/icon_upset",
+            "double_sided": true
+          },
+          "pickable": false
         }
       ]
     },
     {
       "id": "shrink",
       "pos": [
-        6,
-        11.02,
-        8.6
+        -9.8,
+        0.05,
+        14.0
       ],
       "collider": {
         "from": [
-          -0.8,
+          -1.7,
           0,
-          -0.8
+          -1.7
         ],
         "to": [
-          0.8,
+          1.7,
           0.6,
-          0.8
+          1.7
         ]
       },
       "tooltip": "tfc.enum.forgestep.shrink",
       "children": [
         {
-          "id": "shrink_mark",
-          "scale": [
-            0.1,
-            0.01,
-            0.1
-          ],
-          "pickable": false,
+          "id": "shrink_button",
           "visual": {
-            "block": "minecraft:white_concrete",
-            "anchor": [
-              8,
-              0,
-              8
-            ],
-            "tint": "#66FFFFFF"
-          }
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/button_shrink",
+            "double_sided": true
+          },
+          "pickable": false
+        },
+        {
+          "id": "shrink_icon",
+          "pos": [
+            0,
+            0.08,
+            0
+          ],
+          "visual": {
+            "mesh": "handson_tfc:anvil_tile",
+            "texture": "handson_tfc:anvil/icon_shrink",
+            "double_sided": true
+          },
+          "pickable": false
         }
       ]
     },
@@ -469,7 +509,7 @@
     {
       "id": "scale",
       "pos": [
-        17,
+        -2.2,
         0,
         0.5
       ],
@@ -638,13 +678,13 @@
     {
       "id": "book_open",
       "pos": [
-        30,
-        16,
-        14
+        6,
+        12,
+        -9
       ],
       "rotation": [
         -50,
-        30,
+        120,
         0
       ],
       "scale": 0.8,
@@ -665,9 +705,9 @@
     {
       "id": "tfc_screen",
       "pos": [
-        -3,
+        -8,
         0.2,
-        3
+        18.6
       ],
       "rotation": [
         -90,

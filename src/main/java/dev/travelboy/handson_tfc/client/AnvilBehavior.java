@@ -22,9 +22,10 @@ import net.dries007.tfc.common.recipes.AnvilRecipe;
 import dev.travelboy.handson_tfc.station.AnvilStation;
 
 /**
- * The hand at the anvil. Each of TFC's eight techniques is a place on the anvil (a node named after the step); a click there
- * brings the hammer down and asks the server for that blow. The wooden scale beside the anvil (along z, work 0 at the horn end) shows TFC's work bar: the iron peg
- * is where the piece is, the copper peg the plan's target, and the three marks the plan's rules, green once they are met.
+ * The hand at the anvil. Each of TFC's eight techniques is a button in front of the anvil (a node named after the step, drawn with
+ * TFC's own button and icon); a click brings the hammer down on the piece and asks the server for that blow. The wooden scale
+ * between the buttons and the anvil (along z, work 0 on the left) shows TFC's work bar: the iron peg is where the piece is, the
+ * copper peg the plan's target, and the three marks the plan's rules, green once they are met.
  */
 final class AnvilBehavior implements StationBehavior {
     /** The scale's length in scene pixels and its left end, for TFC's work from 0 to {@link ForgeStep#LIMIT}. */
@@ -63,13 +64,13 @@ final class AnvilBehavior implements StationBehavior {
                 CompoundTag data = new CompoundTag();
                 data.putString(AnvilStation.STEP, name);
                 view.sendAction(AnvilStation.ACTION_STRIKE, data);
-                blow(view, node);
+                blow(view, AnvilStation.MAIN);
                 return;
             }
         }
     }
 
-    /** The hammer comes down on the place that was clicked and lifts again. */
+    /** The hammer comes down on the piece (or the weld) and lifts again. */
     private void blow(StationView view, String target) {
         view.playGesture("hammer");
         view.node(target).ifPresent(zone -> view.node(HAMMER_HEAD).ifPresent(hammer -> {

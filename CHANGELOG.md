@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.8 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The anvil is seen from its side. Its eight techniques are buttons lying in front of it, drawn with TFC's own button and icon for each and laid out as on TFC's anvil screen: light hit, medium hit, punch and bend over hard hit, draw, upset and shrink. Before, they were faint chalk marks spread over the anvil. The hammer comes down on the piece.
+- The wooden work scale runs left to right in front of the anvil, as TFC's work bar does, and the plan book sits beside it.
+
 # Hands-On TerraFirmaCraft 1.0.7 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
