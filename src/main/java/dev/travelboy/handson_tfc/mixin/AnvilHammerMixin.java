@@ -26,6 +26,8 @@ public abstract class AnvilHammerMixin {
     /** Toward the horn, in TFC's item steps (its 1.15 apart): about one and a half pixels. */
     private static final float TOWARD_HORN = -0.3F;
     private static final float FLUX_TOWARD_HORN = -0.35F;
+    /** And toward the anvil's far side by about a pixel, onto the place the player clicks. */
+    private static final float FLUX_UP = 0.31F;
 
     @WrapOperation(
             method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
@@ -61,7 +63,7 @@ public abstract class AnvilHammerMixin {
             return;
         }
         pose.pushPose();
-        pose.translate(FLUX_TOWARD_HORN, 0.0F, 0.0F);
+        pose.translate(FLUX_TOWARD_HORN, FLUX_UP, 0.0F);
         original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
         pose.popPose();
     }

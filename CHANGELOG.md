@@ -1,3 +1,15 @@
+# Hands-On TerraFirmaCraft 1.0.17 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The faint slot pictures on the anvil were upside down; they read the right way up now.
+- The two ingot pictures touched, and the main ingot as TFC draws it covered the second ingot's picture, which then looked like an empty box. The pictures are smaller and spaced apart, the second one at the far end, and the main ingot's place matches where TFC draws it.
+- The flux lies on the place the player clicks to put it there.
+
+## Changed
+
+- The anvil's work bar sits a little higher.
+
 # Hands-On TerraFirmaCraft 1.0.16 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

@@ -15,7 +15,7 @@ import com.pockyl.diegesis.api.client.NodePainter;
  * and the sheet's top toward +x.
  */
 final class SlotHintPainter implements NodePainter {
-    private static final float HALF = 1.3F;
+    private static final float HALF = 1.15F;
     private static final int SEE_THROUGH = 0x8CFFFFFF;
 
     private final int u;
@@ -34,10 +34,10 @@ final class SlotHintPainter implements NodePainter {
         float u1 = (u + 16) / 256.0F;
         float v0 = v / 256.0F;
         float v1 = (v + 16) / 256.0F;
-        vertex(out, last, -HALF, -HALF, u0, v0);
-        vertex(out, last, -HALF, HALF, u1, v0);
-        vertex(out, last, HALF, HALF, u1, v1);
-        vertex(out, last, HALF, -HALF, u0, v1);
+        vertex(out, last, -HALF, -HALF, u0, v1);
+        vertex(out, last, -HALF, HALF, u1, v1);
+        vertex(out, last, HALF, HALF, u1, v0);
+        vertex(out, last, HALF, -HALF, u0, v0);
     }
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float z, float u, float v) {
