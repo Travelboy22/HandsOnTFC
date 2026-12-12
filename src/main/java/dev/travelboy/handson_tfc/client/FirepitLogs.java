@@ -270,28 +270,67 @@ public final class FirepitLogs {
     private static final float[][] DONE = {{11.0F, 2.05F, 2.5F}, {5.0F, 2.05F, 1.5F}};
     private static final float DONE_SIZE = 3.5F / 16.0F;
 
+    /** Ticks finished food takes to hop from the fire onto its stone, and where it starts: over the fire, as the view has it. */
+    private static final float HOP_TICKS = 10.0F;
+    private static final float[] OVER_FIRE = {8.0F, 6.0F, 8.0F};
+    private static final Map<BlockPos, Done> DONES = new HashMap<>();
+
+    /** What lies on each of the two stones, and since when (for the hop from the fire). */
+    private static final class Done {
+        final Item[] items = new Item[2];
+        final float[] since = {-1000.0F, -1000.0F};
+        long seen;
+    }
+
     /**
-     * Draws what is done lying on the ring's stones where the firepit's view has it, while the view is not showing there (the
-     * view draws them itself then, with its own movement as they arrive and are taken).
+     * Draws what is done lying on the ring's stones where the firepit's view has it, in the world and in the view alike (the view
+     * only clicks them). Food that has just finished hops there from over the fire.
      */
-    public static void drawDone(AbstractFirepitBlockEntity<?> fire, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        if (com.pockyl.diegesis.api.client.DiegesisClient.isSceneDrawn(fire.getBlockPos())) {
-            return;
-        }
-        int[] slots = {net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_OUTPUT_1,
-                net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_OUTPUT_2};
-        for (int i = 0; i < slots.length; i++) {
-            ItemStack stack = fire.getInventory().getStackInSlot(slots[i]);
+    public static void drawDone(AbstractFirepitBlockEntity<?> fire, PoseStack pose, MultiBufferSource buffers, int light, int overlay,
+            float partialTick) {
+        Level level = fire.getLevel();
+        float now = level.getGameTime() + partialTick;
+        Done done = DONES.computeIfAbsent(fire.getBlockPos().immutable(), pos -> {
+            Done fresh = new Done();
+            for (int i = 0; i < 2; i++) {
+                ItemStack stack = fire.getInventory().getStackInSlot(DONE_SLOTS[i]);
+                fresh.items[i] = stack.isEmpty() ? null : stack.getItem();
+            }
+            return fresh;
+        });
+        done.seen = level.getGameTime();
+        for (int i = 0; i < 2; i++) {
+            ItemStack stack = fire.getInventory().getStackInSlot(DONE_SLOTS[i]);
+            Item item = stack.isEmpty() ? null : stack.getItem();
+            if (item != done.items[i]) {
+                if (item != null) {
+                    done.since[i] = now;
+                }
+                done.items[i] = item;
+            }
             if (stack.isEmpty()) {
                 continue;
             }
+            float k = Math.min(1.0F, Math.max(0.0F, (now - done.since[i]) / HOP_TICKS));
+            float e = k * k * (3.0F - 2.0F * k);
+            float x = lerp(e, OVER_FIRE[0], DONE[i][0]);
+            float y = lerp(e, OVER_FIRE[1], DONE[i][1]) + (float) Math.sin(Math.PI * k) * 2.5F;
+            float z = lerp(e, OVER_FIRE[2], DONE[i][2]);
             pose.pushPose();
-            pose.translate(DONE[i][0] / 16.0F, DONE[i][1] / 16.0F, DONE[i][2] / 16.0F);
-            pose.mulPose(Axis.XP.rotationDegrees(90.0F));
+            pose.translate(x / 16.0F, y / 16.0F, z / 16.0F);
+            // From standing over the fire to lying flat on the stone.
+            pose.mulPose(Axis.XP.rotationDegrees(90.0F * e));
             pose.scale(DONE_SIZE, DONE_SIZE, DONE_SIZE);
             Minecraft.getInstance().getItemRenderer().renderStatic(stack, net.minecraft.world.item.ItemDisplayContext.FIXED, light, overlay,
-                    pose, buffers, fire.getLevel(), (int) fire.getBlockPos().asLong() + i);
+                    pose, buffers, level, (int) fire.getBlockPos().asLong() + i);
             pose.popPose();
         }
+        if (level.getGameTime() % 200 == 0) {
+            long tick = level.getGameTime();
+            DONES.values().removeIf(d -> tick - d.seen > 200);
+        }
     }
+
+    private static final int[] DONE_SLOTS = {net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_OUTPUT_1,
+            net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_OUTPUT_2};
 }

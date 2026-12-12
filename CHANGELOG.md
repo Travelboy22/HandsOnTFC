@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.32 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- When food finishes cooking on the firepit, it hops from over the fire onto its stone on the ring, in the firepit's view and in the world alike.
+
 # Hands-On TerraFirmaCraft 1.0.31 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
