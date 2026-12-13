@@ -81,6 +81,9 @@ public final class FirepitLogs {
         float clock;
         float last = Float.NaN;
         boolean wasUnseen;
+        /** The burning log's ticks left as last seen, and when (the pile's clock) they last jumped up: TFC took a log to burn. */
+        int lastBurn = -1;
+        float tookAt = -1000.0F;
 
         float tick(float gameNow) {
             wasUnseen = Float.isNaN(last) || gameNow - last > UNSEEN;
@@ -233,6 +236,15 @@ public final class FirepitLogs {
 
     /** Matches the fuel slots to the pile: logs taken from the front fall into the fire; the rest roll down to their slots. */
     private static void follow(Pile pile, AbstractFirepitBlockEntity<?> fire, float now) {
+        // TFC takes a log to burn and moves the rest down in one tick, and the burning log's ticks jump up with it. Logs all of one
+        // wood look the same after that as after the back one is taken out by hand; the jump tells the two apart.
+        int burn = ((dev.travelboy.handson_tfc.mixin.FirepitBurnAccessor) fire).handson_tfc$burnTicks();
+        // A real jump: the client counts the burning log down itself, and TFC's own count, sent now and then, may be a tick or two
+        // above it; any fuel burns for far longer than REFUEL.
+        if (pile.lastBurn >= 0 && burn > pile.lastBurn + REFUEL) {
+            pile.tookAt = now;
+        }
+        pile.lastBurn = burn;
         List<Integer> slots = new ArrayList<>();
         List<Item> items = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
@@ -250,21 +262,24 @@ public final class FirepitLogs {
         if (same) {
             return;
         }
-        // How many logs left the front: the fewest for which the logs still here are the old ones in the same order.
-        int gone = 0;
+        // How many logs left the front: the fewest for which the logs still here are the old ones in the same order, none moving
+        // up the pile; at least one if TFC just took a log to burn.
+        boolean took = now - pile.tookAt <= TOOK_TICKS;
+        int gone = took ? Math.min(Math.max(1, old.size() - items.size()), old.size()) : 0;
         for (; gone <= old.size(); gone++) {
-            boolean fits = true;
-            for (int i = 0; fits && i < items.size() && gone + i < old.size(); i++) {
-                fits = old.get(gone + i).item() == items.get(i);
-            }
-            if (fits) {
+            if (fits(old, items, slots, gone)) {
                 break;
             }
         }
         gone = Math.min(gone, old.size());
+        if (took) {
+            // Spent: the next change is the player's or TFC's next log.
+            pile.tookAt = -1000.0F;
+        }
         // A change made while nobody was looking (or the first look at this pile) is shown as it is now, not played late.
         boolean watched = !pile.wasUnseen;
-        boolean lit = watched && fire.getBlockState().getValue(net.dries007.tfc.common.blocks.devices.FirepitBlock.LIT);
+        // TFC taking a log means it burns, even if the lit firepit itself reaches this client a moment after the logs do.
+        boolean lit = watched && (took || fire.getBlockState().getValue(net.dries007.tfc.common.blocks.devices.FirepitBlock.LIT));
         for (int i = 0; i < gone; i++) {
             if (lit) {
                 pile.falling.add(new Falling(old.get(i).item(), old.get(i).at(now), now + i * FALL_APART));
@@ -283,6 +298,22 @@ public final class FirepitLogs {
         }
         pile.logs.clear();
         pile.logs.addAll(next);
+    }
+
+    /** How long after the burning log's ticks jump up a change to the logs counts as TFC's taking one, in the pile's ticks. */
+    private static final float TOOK_TICKS = 5.0F;
+    /** How far the burning log's ticks must jump up to be a new log taken, not the server's count catching the client's up. */
+    private static final int REFUEL = 40;
+
+    /** Whether the logs now are the old ones after the first {@code gone}, in order, each in the same slot or further down. */
+    private static boolean fits(List<Log> old, List<Item> items, List<Integer> slots, int gone) {
+        for (int i = 0; i < items.size() && gone + i < old.size(); i++) {
+            Log was = old.get(gone + i);
+            if (was.item() != items.get(i) || slots.get(i) > was.to()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** The firepit's two places for what is done, on the ring's front stones, as the firepit's view has them: x, y, z in pixels. */

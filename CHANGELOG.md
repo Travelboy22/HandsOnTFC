@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.34 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- With logs all of one wood, the firepit's logs never rolled down the pile or tumbled into the fire: when the fire took a log, the last one just vanished. The fire takes the front log and moves the rest down in the same moment, so the pile looked the same as one with its back log taken out. The firepit now goes by the fire's own burning time, which jumps up as it takes a log, so the front log tumbles in and the rest roll down whatever the wood, when lit and as each log burns out.
+
 # Hands-On TerraFirmaCraft 1.0.33 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
