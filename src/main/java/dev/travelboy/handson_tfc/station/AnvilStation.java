@@ -45,11 +45,14 @@ public final class AnvilStation {
         return Diegesis.station(id)
                 .tag(TFCTags.Blocks.ANVILS)
                 .when(state -> state.getBlock() instanceof RockAnvilBlock == rock)
+                // Shift-clicking fills the first group that takes the item, in this order. TFC lets a metal hammer lie in the work
+                // slots too (it can be heated), so the hammer and flux places come first, or a shift-clicked hammer lands on the
+                // work spot and TFC then asks for a hammer.
                 .schema(StationSchema.builder()
-                        .slots(MAIN, 1, SlotRules.DEFAULT.kept())
-                        .slots(SECOND, 1, SlotRules.DEFAULT.kept())
                         .slots(HAMMER, 1, SlotRules.DEFAULT.kept())
                         .slots(FLUX, 1, SlotRules.DEFAULT.kept())
+                        .slots(MAIN, 1, SlotRules.DEFAULT.kept())
+                        .slots(SECOND, 1, SlotRules.DEFAULT.kept())
                         .build())
                 .logic(AnvilLogic::new)
                 .openWhen(AnvilStation::opens)

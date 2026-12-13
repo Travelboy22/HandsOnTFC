@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.62 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Anvil: shift-clicking a hammer from the item strip puts it on the hammer place, and flux on the flux place. The anvil's slot groups are now tried hammer, flux, work piece, second piece: TFC lets a metal hammer lie on the work spot (it can be heated), so the hammer used to land there and TFC then asked for a hammer.
+
+## Documentation
+
+- README: current controls (what opens each station, Shift and the firestarter lights fires), the crucible's scrolling list, and the bellows buttons and thermometers of the blast furnace and firebox.
+
 # Hands-On TerraFirmaCraft 1.0.61 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
