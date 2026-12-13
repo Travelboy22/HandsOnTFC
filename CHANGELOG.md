@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.48 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The salad bowl's empty places are white outlines with the bowl showing clearly through them.
+- The salad view closes at once, without the bowl first sinking out of sight.
+
 # Hands-On TerraFirmaCraft 1.0.47 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

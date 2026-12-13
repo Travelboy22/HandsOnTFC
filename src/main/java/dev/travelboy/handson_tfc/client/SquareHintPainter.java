@@ -12,7 +12,7 @@ import com.pockyl.diegesis.api.client.NodePainter;
 
 import dev.travelboy.handson_tfc.HandsOnTFC;
 
-/** A faint square, flat and facing up, marking an empty place where something goes. */
+/** A white outline of a square, flat and facing up, marking an empty place where something goes; what lies under it shows through. */
 final class SquareHintPainter implements NodePainter {
     private static final ResourceLocation TEXTURE = HandsOnTFC.id("textures/gui/slot_square.png");
     private final float half;
@@ -23,7 +23,7 @@ final class SquareHintPainter implements NodePainter {
 
     @Override
     public void paint(PoseStack pose, MultiBufferSource buffers, int sceneLight) {
-        VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(TEXTURE));
+        VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         PoseStack.Pose last = pose.last();
         vertex(out, last, -half, -half, 0.0F, 1.0F);
         vertex(out, last, -half, half, 1.0F, 1.0F);
