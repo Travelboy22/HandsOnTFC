@@ -32,8 +32,18 @@ final class CrucibleBehavior implements StationBehavior {
     private static final float UP_Y = (float) Math.cos(Math.toRadians(55));
     private static final float UP_Z = (float) Math.sin(Math.toRadians(55));
 
+    /**
+     * Under a blast furnace the view's camera sits up in the furnace, whose underside hides the top of the screen: there the box
+     * comes forward and down to just behind the top's back row, where it is all in sight.
+     */
+    private static final float UNDER_DOWN = -0.2F;
+    private static final float UNDER_FORWARD = -2.5F;
+
     private final CrucibleContentsPainter contents = new CrucibleContentsPainter(0.1F);
     private boolean dragging;
+    /** How far the box is moved from where crucible.json stands it. */
+    private float movedY;
+    private float movedZ;
 
     CrucibleBehavior(StationView view) {
     }
@@ -41,6 +51,11 @@ final class CrucibleBehavior implements StationBehavior {
     @Override
     public void onSceneReady(StationView view) {
         view.node(CONTENTS).ifPresent(node -> node.setPainter(contents));
+        if (!view.level().getBlockState(view.pos().above()).isAir()) {
+            movedY = UNDER_DOWN;
+            movedZ = UNDER_FORWARD;
+            view.node(CONTENTS).ifPresent(node -> node.moveTo(0.0F, movedY, movedZ, 0.0F));
+        }
         for (int i = 0; i < PLACES; i++) {
             view.node("input_" + i + "_hint").ifPresent(node -> node.setPainter(new SquareHintPainter(3.4F)));
         }
@@ -82,7 +97,7 @@ final class CrucibleBehavior implements StationBehavior {
         }
         // The point in the box's own frame: its x runs toward scene -x (turned 180), its y along the box's up.
         float x = contents.screenX(BOX_X - point.x());
-        float y = contents.screenY((point.y() - BOX_Y) * UP_Y + (point.z() - BOX_Z) * UP_Z);
+        float y = contents.screenY((point.y() - BOX_Y - movedY) * UP_Y + (point.z() - BOX_Z - movedZ) * UP_Z);
         switch (stroke.phase()) {
             case START -> {
                 dragging = contents.onTrack(x, y);

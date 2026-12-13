@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.60 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- A crucible under a blast furnace shows the whole of its box of what is melted: there the view's camera sits up in the furnace, whose underside hid the top of the box, so the box comes forward to just behind the crucible's top. A crucible in the open keeps the box where it was.
+
 # Hands-On TerraFirmaCraft 1.0.59 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
