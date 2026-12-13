@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import com.pockyl.diegesis.api.state.SlotStorage;
 
 /**
- * Some slots of a TFC menu that exists only while a player works at the station (TFC's sewing, scribing and salad containers are
+ * Some slots of a TFC menu that exists only while a player works at the station (TFC's salad container is
  * made for a player). The library wants a group's storage from the station's start, before any player is known: until the menu is
  * made (and always on a client, where TFC's container is never made), this shows empty slots and lets the click through: the
  * server, which holds the menu, makes the real check. Once the menu is made, every read and write goes to its own slots, checked by

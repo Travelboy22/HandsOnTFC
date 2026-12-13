@@ -13,9 +13,7 @@ public final class Stations {
         FireStations.register();
         MetalStations.register();
         StorageStations.register();
-        SewingStation.register();
         SaladStation.register();
-        ScribingStation.register();
         WaterStations.register();
         FurnaceStations.register();
         TfcScreen.register();

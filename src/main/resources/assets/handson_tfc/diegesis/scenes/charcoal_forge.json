@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED). Its slots lie flat on the forge as TFC's own forge screen lays them out: fuel_0..4 (charcoal) in the lower chevron, input_0..4 in the chevron above it, extra_0..3 in a row along the near edge (the chevrons at scene x 8 - (screen x - 80) / 18 * 2.6, z 10.4 + (43 - screen y) / 18 * 2.6; the camera looks a little nearer so a full inventory drawer never covers them). While the view is open TFC's own drawing of the contents is left out (ForgeItemsMixin). bellows_handle is a flat bellows button lying on top of the real TFC bellows beside the forge (placed for one east of it; HeatBehavior moves it onto wherever the bellows stands): a click is one push of the TFC bellows next to the forge. tfc_screen, the paper for TFC's own screen, lies level with the forge's top on its right, where a forge sunk in the ground does not hide it.",
+  "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED). Its slots lie flat on the forge as TFC's own forge screen lays them out: fuel_0..4 (charcoal) in the lower chevron, input_0..4 in the chevron above it, extra_0..3 in a row along the near edge (the chevrons at scene x 8 - (screen x - 80) / 18 * 2.6, z 10.4 + (43 - screen y) / 18 * 2.6; the camera looks a little nearer so a full inventory drawer never covers them). While the view is open TFC's own drawing of the contents is left out (ForgeItemsMixin). bellows_handle is a flat bellows button lying on top of the real TFC bellows beside the forge (placed for one east of it; HeatBehavior moves it onto wherever the bellows stands): a click is one push of the TFC bellows next to the forge. tfc_screen, the paper for TFC's own screen, lies level with the forge's top on its right, where a forge sunk in the ground does not hide it. heat_bar, TFC's thermometer (HeatBarPainter), lies flat between the forge and the bellows button (moved to the bellows' side with it) and alone tells the heat on hover; heat is only where the bellows' sparks fly.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -26,20 +26,7 @@
         8,
         15,
         8
-      ],
-      "collider": {
-        "from": [
-          -3,
-          0,
-          -3
-        ],
-        "to": [
-          3,
-          2,
-          3
-        ]
-      },
-      "tooltip": "handson_tfc.heat"
+      ]
     },
     {
       "id": "fuel_0",
@@ -267,6 +254,33 @@
         ]
       },
       "tooltip": "handson_tfc.forge.bellows"
+    },
+    {
+      "id": "heat_bar",
+      "pos": [
+        16.9,
+        16.3,
+        8
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": 0.85,
+      "collider": {
+        "from": [
+          -1.1,
+          -4.5,
+          -0.1
+        ],
+        "to": [
+          1.1,
+          4.5,
+          0.3
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
     },
     {
       "id": "tfc_screen",

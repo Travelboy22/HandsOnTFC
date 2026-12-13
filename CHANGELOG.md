@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.52 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The sewing table and the scribing table no longer have stations: both keep TFC's own screens.
+- At the charcoal forge, TFC's thermometer lies flat between the forge and the bellows button, and it alone tells the heat on hover.
+- The crucible's view: its nine places lie on its top in a three by three grid, each empty one outlined in white; the place for the mold or vessel sits on the crucible's front lip, tilted to the player; and TFC's box of what is melted in it (the melt, and each metal with its amount and share, scrolled with the wheel) stands above the crucible. The view looks a little further up so the whole box shows.
+
 # Hands-On TerraFirmaCraft 1.0.51 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

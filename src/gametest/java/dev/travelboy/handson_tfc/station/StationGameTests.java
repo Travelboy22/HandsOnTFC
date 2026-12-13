@@ -42,9 +42,7 @@ import net.dries007.tfc.common.component.forge.ForgeStep;
 import net.dries007.tfc.common.component.forge.Forging;
 import net.dries007.tfc.common.component.forge.ForgingCapability;
 import net.dries007.tfc.common.component.heat.HeatCapability;
-import net.dries007.tfc.common.container.SewingTableContainer;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
-import net.dries007.tfc.common.recipes.SewingRecipe;
 
 import dev.travelboy.handson_tfc.HandsOnConfig;
 import dev.travelboy.handson_tfc.HandsOnTFC;
@@ -156,8 +154,6 @@ public class StationGameTests {
                 Map.entry("tfc:ceramic/large_vessel/red", StorageStations.LARGE_VESSEL),
                 Map.entry("tfc:powderkeg", StorageStations.POWDERKEG),
                 Map.entry("tfc:nest_box", StorageStations.NEST_BOX),
-                Map.entry("tfc:wood/sewing_table/oak", SewingStation.TYPE),
-                Map.entry("tfc:wood/scribing_table/spruce", ScribingStation.TYPE),
                 Map.entry("tfc:wood/sluice/oak", WaterStations.SLUICE),
                 Map.entry("tfc:blast_furnace", FurnaceStations.BLAST_FURNACE),
                 Map.entry("tfc:firebox", FurnaceStations.FIREBOX),
@@ -515,60 +511,6 @@ public class StationGameTests {
     // ---------- crafts ----------
 
     @GameTest(template = T)
-    public static void sewingTableSewsACreeperPattern(GameTestHelper h) {
-        BlockPos pos = put(h, 4, 4, block("tfc:wood/sewing_table/oak").defaultBlockState());
-        ServerPlayer player = player(h, pos);
-        FakeStation station = FakeStation.block(SewingStation.TYPE, h.getLevel(), pos, player);
-        RecipeHolder<?> holder = h.getLevel().getRecipeManager().byKey(ResourceLocation.parse("tfc:sewing/creeper_banner_pattern")).orElseThrow();
-        SewingRecipe recipe = (SewingRecipe) holder.value();
-        check(h, station.place(SewingStation.CLOTH, 0, stack("tfc:burlap_cloth", 4)), "burlap refused");
-        check(h, station.place(SewingStation.CLOTH, 1, stack("tfc:wool_cloth", 2)), "wool refused");
-        check(h, station.place(SewingStation.TOOL, 0, stack("tfc:bone_needle", 1)), "needle refused");
-        check(h, station.place(SewingStation.YARN, 0, stack("minecraft:string", 4)), "string refused");
-        check(h, !station.place(SewingStation.TOOL, 0, stack("minecraft:string", 1)), "string went into the needle slot");
-        for (int i = 0; i < SewingTableContainer.MAX_SQUARES; i++) {
-            int material = recipe.getSquare(i);
-            if (material >= 0) {
-                station.action(SewingStation.ACTION_BUTTON, data(SewingStation.BUTTON, material));
-                station.action(SewingStation.ACTION_BUTTON, data(SewingStation.BUTTON, SewingTableContainer.PLACED_SLOTS_OFFSET + i));
-            }
-        }
-        for (int i = 0; i < SewingTableContainer.MAX_STITCHES; i++) {
-            if (recipe.getStitch(i)) {
-                CompoundTag stitch = new CompoundTag();
-                stitch.putInt(SewingStation.BUTTON, SewingTableContainer.PLACE_STITCH_ID);
-                stitch.putInt(SewingStation.STITCH, i);
-                stitch.putInt(SewingStation.STITCH_TYPE, 1);
-                station.action(SewingStation.ACTION_BUTTON, stitch);
-            }
-        }
-        ItemStack result = station.take(SewingStation.RESULT);
-        check(h, result.is(Items.CREEPER_BANNER_PATTERN), "expected the creeper pattern, got " + result);
-        check(h, station.item(SewingStation.CLOTH, 0).getCount() < 4, "burlap was not used");
-        station.close();
-        h.succeed();
-    }
-
-    @GameTest(template = T)
-    public static void scribingTableNamesAnItemWithInk(GameTestHelper h) {
-        BlockPos pos = put(h, 4, 4, block("tfc:wood/scribing_table/oak").defaultBlockState());
-        ServerPlayer player = player(h, pos);
-        FakeStation station = FakeStation.block(ScribingStation.TYPE, h.getLevel(), pos, player);
-        check(h, station.place(ScribingStation.ITEM, 0, stack("tfc:burlap_cloth", 1)), "item refused");
-        check(h, station.place(ScribingStation.INK, 0, stack("minecraft:black_dye", 2)), "ink refused");
-        station.action(ScribingStation.ACTION_NAME, data(ScribingStation.TEXT, "Sail"));
-        ItemStack named = station.take(ScribingStation.RESULT);
-        check(h, named.getHoverName().getString().equals("Sail"), "expected an item named Sail, got " + named.getHoverName().getString());
-        check(h, station.item(ScribingStation.INK, 0).getCount() == 1, "ink not used once");
-        check(h, station.item(ScribingStation.ITEM, 0).isEmpty(), "the original item stayed");
-        String longName = "x".repeat(80);
-        station.action(ScribingStation.ACTION_NAME, data(ScribingStation.TEXT, longName));
-        station.close();
-        check(h, player.getInventory().countItem(Items.BLACK_DYE) == 1, "the ink did not come back on leaving");
-        h.succeed();
-    }
-
-    @GameTest(template = T)
     public static void saladIsTossedInTheBowlInHand(GameTestHelper h) {
         BlockPos pos = h.absolutePos(new BlockPos(4, 2, 4));
         ServerPlayer player = player(h, pos);
@@ -615,13 +557,13 @@ public class StationGameTests {
         BlockPos anvil = put(h, 4, 4, block("tfc:metal/anvil/copper").defaultBlockState());
         BlockPos barrel = put(h, 6, 4, block("tfc:wood/barrel/oak").defaultBlockState());
         BlockPos firepit = put(h, 8, 4, TFCBlocks.FIREPIT.get().defaultBlockState());
-        BlockPos sewing = put(h, 10, 4, block("tfc:wood/sewing_table/oak").defaultBlockState());
+        BlockPos grill = put(h, 10, 4, block("tfc:grill").defaultBlockState());
         BlockPos nest = put(h, 12, 4, block("tfc:nest_box").defaultBlockState());
         ServerPlayer player = player(h, anvil);
         Map<String, Map.Entry<StationType, BlockPos>> blocks = Map.of(
                 "quern", Map.entry(QuernStation.TYPE, quern), "anvil", Map.entry(AnvilStation.TYPE, anvil),
                 "barrel", Map.entry(BarrelStation.TYPE, barrel), "firepit", Map.entry(FireStations.FIREPIT, firepit),
-                "sewing_table", Map.entry(SewingStation.TYPE, sewing), "nest_box", Map.entry(StorageStations.NEST_BOX, nest));
+                "grill", Map.entry(FireStations.GRILL, grill), "nest_box", Map.entry(StorageStations.NEST_BOX, nest));
         List<String> wrong = new ArrayList<>();
         blocks.forEach((name, entry) -> {
             ModConfigSpec.BooleanValue value = switchOf(name);
@@ -648,14 +590,13 @@ public class StationGameTests {
     /** Leaving a station gives every untaken item back, as TFC's screens do. */
     @GameTest(template = T)
     public static void leavingGivesItemsBack(GameTestHelper h) {
-        BlockPos pos = put(h, 4, 4, block("tfc:wood/sewing_table/oak").defaultBlockState());
+        BlockPos pos = put(h, 4, 4, block("tfc:grill").defaultBlockState());
         ServerPlayer player = player(h, pos);
-        FakeStation sewing = FakeStation.block(SewingStation.TYPE, h.getLevel(), pos, player);
-        sewing.place(SewingStation.CLOTH, 0, stack("tfc:burlap_cloth", 3));
-        sewing.place(SewingStation.TOOL, 0, stack("tfc:bone_needle", 1));
-        sewing.close();
-        check(h, player.getInventory().countItem(item("tfc:burlap_cloth")) == 3, "burlap lost on leaving");
-        check(h, player.getInventory().countItem(item("tfc:bone_needle")) == 1, "needle lost on leaving");
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack("minecraft:bowl", 1));
+        FakeStation salad = FakeStation.held(SaladStation.TYPE, h.getLevel(), player, InteractionHand.MAIN_HAND);
+        salad.place(SaladStation.INPUT, 0, stack("tfc:food/cabbage", 2));
+        salad.close();
+        check(h, player.getInventory().countItem(item("tfc:food/cabbage")) == 2, "cabbage lost on leaving");
         player.setItemInHand(InteractionHand.MAIN_HAND, stack("tfc:rock/loose/granite", 2));
         FakeStation knapping = FakeStation.held(KnappingStation.TYPE, h.getLevel(), player, InteractionHand.MAIN_HAND);
         for (int i = 0; i < 25; i++) {

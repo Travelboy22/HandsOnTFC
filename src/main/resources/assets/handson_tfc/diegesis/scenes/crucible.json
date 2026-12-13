@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's crucible seen from above. input_0..8 are TFC's nine input slots, dropped into its mouth; output is the pouring spot in front where a mold or vessel is filled with the melt.",
+  "$comment": "TFC's crucible seen from above. input_0..8 are TFC's nine input slots, laid flat on its top in a three by three grid, each with a white outline while empty (input_N_hint); output, where a mold or vessel is filled with the melt, sits on the near lip tilted to the player; contents, TFC's box of what is melted in it (CrucibleContentsPainter), stands above the crucible and scrolls with the wheel; tfc_screen lies level with the top.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -10,8 +10,8 @@
     ],
     "target": [
       8,
-      10,
-      8
+      11,
+      11.5
     ],
     "fov": 50
   },
@@ -45,132 +45,218 @@
       "id": "input_0",
       "pos": [
         4,
-        15,
+        16.3,
         4
       ],
       "slot": {
         "slot": "input[0]",
-        "size": 3.2
+        "size": 3.2,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_0_hint",
+      "pos": [
+        4,
+        16.2,
+        4
+      ]
     },
     {
       "id": "input_1",
       "pos": [
         8,
-        15,
+        16.3,
         4
       ],
       "slot": {
         "slot": "input[1]",
-        "size": 3.2
+        "size": 3.2,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_1_hint",
+      "pos": [
+        8,
+        16.2,
+        4
+      ]
     },
     {
       "id": "input_2",
       "pos": [
         12,
-        15,
+        16.3,
         4
       ],
       "slot": {
         "slot": "input[2]",
-        "size": 3.2
+        "size": 3.2,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_2_hint",
+      "pos": [
+        12,
+        16.2,
+        4
+      ]
     },
     {
       "id": "input_3",
       "pos": [
         4,
-        15,
+        16.3,
         8
       ],
       "slot": {
         "slot": "input[3]",
-        "size": 3.2
+        "size": 3.2,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_3_hint",
+      "pos": [
+        4,
+        16.2,
+        8
+      ]
     },
     {
       "id": "input_4",
       "pos": [
         8,
-        15,
+        16.3,
         8
       ],
       "slot": {
         "slot": "input[4]",
-        "size": 3.2
+        "size": 3.2,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_4_hint",
+      "pos": [
+        8,
+        16.2,
+        8
+      ]
     },
     {
       "id": "input_5",
       "pos": [
         12,
-        15,
+        16.3,
         8
       ],
       "slot": {
         "slot": "input[5]",
-        "size": 3.2
+        "size": 3.2,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_5_hint",
+      "pos": [
+        12,
+        16.2,
+        8
+      ]
     },
     {
       "id": "input_6",
       "pos": [
         4,
-        15,
+        16.3,
         12
       ],
       "slot": {
         "slot": "input[6]",
-        "size": 3.2
+        "size": 3.2,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_6_hint",
+      "pos": [
+        4,
+        16.2,
+        12
+      ]
     },
     {
       "id": "input_7",
       "pos": [
         8,
-        15,
+        16.3,
         12
       ],
       "slot": {
         "slot": "input[7]",
-        "size": 3.2
+        "size": 3.2,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_7_hint",
+      "pos": [
+        8,
+        16.2,
+        12
+      ]
     },
     {
       "id": "input_8",
       "pos": [
         12,
-        15,
+        16.3,
         12
       ],
       "slot": {
         "slot": "input[8]",
-        "size": 3.2
+        "size": 3.2,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_8_hint",
+      "pos": [
+        12,
+        16.2,
+        12
+      ]
     },
     {
       "id": "output",
       "pos": [
         8,
-        6,
-        -2
+        16.6,
+        -1.4
       ],
       "slot": {
         "slot": "output",
-        "size": 4.5,
+        "size": 3.6,
         "display": "upright",
         "ghost": [
           "#tfc:fired_molds"
         ]
-      }
+      },
+      "rotation": [
+        30,
+        0,
+        0
+      ]
     },
     {
       "id": "tfc_screen",
       "pos": [
-        -3,
-        0.2,
-        3
+        -3.6,
+        16.3,
+        8
       ],
       "rotation": [
         -90,
@@ -199,6 +285,31 @@
         ]
       },
       "tooltip": "handson_tfc.tfc_screen"
+    },
+    {
+      "id": "contents",
+      "pos": [
+        8,
+        17.2,
+        19.5
+      ],
+      "rotation": [
+        -70,
+        180,
+        0
+      ],
+      "collider": {
+        "from": [
+          -6.2,
+          -2.7,
+          -0.2
+        ],
+        "to": [
+          6.2,
+          2.7,
+          0.4
+        ]
+      }
     }
   ],
   "inventory_drawer": {

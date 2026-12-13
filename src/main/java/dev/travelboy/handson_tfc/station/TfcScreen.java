@@ -30,8 +30,7 @@ public final class TfcScreen {
     public static List<StationType> stations() {
         return List.of(AnvilStation.TYPE, AnvilStation.ROCK_TYPE, BarrelStation.TYPE, FireStations.FIREPIT, FireStations.GRILL, FireStations.POT,
                 MetalStations.CHARCOAL_FORGE, MetalStations.CRUCIBLE, StorageStations.LARGE_VESSEL, StorageStations.POWDERKEG,
-                StorageStations.NEST_BOX, FurnaceStations.BLAST_FURNACE, FurnaceStations.FIREBOX,
-                SewingStation.TYPE, ScribingStation.TYPE);
+                StorageStations.NEST_BOX, FurnaceStations.BLAST_FURNACE, FurnaceStations.FIREBOX);
     }
 
     public static void register() {

@@ -30,7 +30,7 @@ final class HeatBehavior implements StationBehavior {
     /** TFC's thermometer, where a scene has one (the firepit's lies on the stones beside the fire). */
     private static final String HEAT_BAR = "heat_bar";
     /** How far from the middle of the bellows' top, toward the forge, its button lies, in pixels. */
-    private static final float TOWARD_FORGE = 4.5F;
+    private static final float TOWARD_FORGE = 3.0F;
 
     private final HeatBarPainter heatBar = new HeatBarPainter(0.12F);
 
@@ -65,6 +65,13 @@ final class HeatBehavior implements StationBehavior {
                 baseY = (bellows.getY() - view.pos().getY()) * 16 + 16.2F - at.y();
                 baseZ = dz * 16 + 8 - dz * TOWARD_FORGE - at.z();
                 node.moveTo(baseX, baseY, baseZ, 0.0F);
+                // The thermometer lies between the forge and the button: the scene puts it on the forge's east edge.
+                view.node(HEAT_BAR).ifPresent(bar -> {
+                    var put = bar.definition().transform().pos();
+                    float barX = dx == 0 ? put.x() : 8 + dx * 8.9F;
+                    float barZ = dz == 0 ? put.z() : 8 + dz * 8.9F;
+                    bar.moveTo(barX - put.x(), 0.0F, barZ - put.z(), 0.0F);
+                });
             });
         }
     }
