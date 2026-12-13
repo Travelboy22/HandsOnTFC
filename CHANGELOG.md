@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.45 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The loom and hide scraping no longer have stations: both are worked in the world in TFC itself, with no screen to replace.
+- The powderkeg's lid rests further off the keg's top, clear of the powder places it used to hide.
+- The large vessel's lid works like the barrel's and the powderkeg's: it rests propped tilted just off the top, a click swings it down onto the vessel and seals it, and a click on the sealed vessel lifts it back off. It is the vessel's own lid, in its own glaze.
+
 # Hands-On TerraFirmaCraft 1.0.44 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

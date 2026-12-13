@@ -34,9 +34,7 @@ import com.pockyl.diegesis.api.station.StationType;
 import net.dries007.tfc.common.blockentities.BellowsBlockEntity;
 import net.dries007.tfc.common.blockentities.CharcoalForgeBlockEntity;
 import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
-import net.dries007.tfc.common.blockentities.LoomBlockEntity;
 import net.dries007.tfc.common.blockentities.QuernBlockEntity;
-import net.dries007.tfc.common.blockentities.ScrapingBlockEntity;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.devices.BellowsBlock;
 import net.dries007.tfc.common.component.forge.ForgeRule;
@@ -154,9 +152,6 @@ public class StationGameTests {
                 Map.entry("tfc:stove_pot", FireStations.POT),
                 Map.entry("tfc:charcoal_forge", MetalStations.CHARCOAL_FORGE),
                 Map.entry("tfc:crucible", MetalStations.CRUCIBLE),
-                Map.entry("tfc:wood/loom/oak", CraftStations.LOOM),
-                Map.entry("tfc:wood/loom/acacia", CraftStations.LOOM),
-                Map.entry("tfc:scraping", CraftStations.SCRAPING),
                 Map.entry("tfc:ceramic/large_vessel", StorageStations.LARGE_VESSEL),
                 Map.entry("tfc:ceramic/large_vessel/red", StorageStations.LARGE_VESSEL),
                 Map.entry("tfc:powderkeg", StorageStations.POWDERKEG),
@@ -518,50 +513,6 @@ public class StationGameTests {
     }
 
     // ---------- crafts ----------
-
-    @GameTest(template = T, timeoutTicks = 700)
-    public static void loomWeavesWoolClothPassByPass(GameTestHelper h) {
-        BlockPos pos = put(h, 4, 4, block("tfc:wood/loom/oak").defaultBlockState().setValue(net.dries007.tfc.common.blocks.wood.TFCLoomBlock.FACING, Direction.NORTH));
-        ServerPlayer player = player(h, pos);
-        player.setItemInHand(InteractionHand.MAIN_HAND, stack("minecraft:stick", 1));
-        FakeStation station = FakeStation.block(CraftStations.LOOM, h.getLevel(), pos, player);
-        LoomBlockEntity loom = (LoomBlockEntity) h.getLevel().getBlockEntity(pos);
-        check(h, station.place(CraftStations.RECIPE, 0, stack("tfc:wool_yarn", 1)), "yarn refused on the beam");
-        var sequence = h.startSequence().thenIdle(2)
-                .thenExecute(() -> check(h, station.place(CraftStations.RECIPE, 0, stack("tfc:wool_yarn", 16)), "16 yarn refused on the beam"))
-                .thenIdle(2);
-        for (int i = 0; i < 16; i++) {
-            sequence = sequence.thenExecute(() -> station.action(CraftStations.ACTION_WEAVE, new CompoundTag())).thenIdle(25);
-        }
-        sequence.thenExecute(() -> {
-            ItemStack cloth = loom.getInventory().getStackInSlot(1);
-            check(h, cloth.is(item("tfc:wool_cloth")), "expected wool cloth after 16 passes, got " + cloth + " (progress " + loom.getProgress() + ")");
-            check(h, player.getMainHandItem().is(Items.STICK), "the hand was not given back after a pass");
-        }).thenSucceed();
-    }
-
-    @GameTest(template = T)
-    public static void knifeStrokesScrapeTheWholeHide(GameTestHelper h) {
-        BlockPos pos = put(h, 4, 4, TFCBlocks.SCRAPING.get().defaultBlockState());
-        ScrapingBlockEntity scraping = (ScrapingBlockEntity) h.getLevel().getBlockEntity(pos);
-        scraping.getInventory().setStackInSlot(0, stack("tfc:medium_soaked_hide", 1));
-        ServerPlayer player = player(h, pos);
-        check(h, !opens(CraftStations.SCRAPING, player, pos), "opened without a knife");
-        player.setItemInHand(InteractionHand.MAIN_HAND, stack("tfc:metal/knife/copper", 1));
-        check(h, opens(CraftStations.SCRAPING, player, pos), "did not open with a knife");
-        FakeStation station = FakeStation.block(CraftStations.SCRAPING, h.getLevel(), pos, player);
-        for (int z = 0; z < 4; z++) {
-            for (int x = 0; x < 4; x++) {
-                CompoundTag at = new CompoundTag();
-                at.putFloat(CraftStations.X, (x + 0.5F) / 4);
-                at.putFloat(CraftStations.Z, (z + 0.5F) / 4);
-                station.action(CraftStations.ACTION_SCRAPE, at);
-            }
-        }
-        check(h, scraping.getInventory().getStackInSlot(0).is(item("tfc:medium_scraped_hide")), "hide not scraped: " + scraping.getInventory().getStackInSlot(0));
-        check(h, player.getMainHandItem().getDamageValue() == 16, "knife wear " + player.getMainHandItem().getDamageValue() + ", expected 16");
-        h.succeed();
-    }
 
     @GameTest(template = T)
     public static void sewingTableSewsACreeperPattern(GameTestHelper h) {

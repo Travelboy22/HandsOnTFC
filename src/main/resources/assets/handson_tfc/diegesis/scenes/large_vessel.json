@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's large vessel, open at the top: its nine slots laid in its mouth, lid lies beside it, drawn from TFC's own model of the sealed block (SealedLidPainter), so it is that block's lid: a click seals it (and hides), a click on the sealed vessel opens it.",
+  "$comment": "TFC's large vessel, open at the top: its nine slots laid in its mouth. Its lid, drawn from TFC's own model of the sealed vessel (SealedLidPainter), rests propped tilted just off the top as the barrel's does: a click swings it down onto the vessel and seals it, a click on the sealed vessel lifts it back (HopLidBehavior). The lid node sits at the block's foot; HopLidBehavior moves it to its place.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -137,20 +137,20 @@
     {
       "id": "lid",
       "pos": [
-        24,
+        8,
         0,
-        13
+        8
       ],
       "collider": {
         "from": [
-          -6.5,
-          0,
-          -6.5
+          -6,
+          -0.5,
+          -6
         ],
         "to": [
-          6.5,
+          6,
           3,
-          6.5
+          6
         ]
       },
       "scale": 1

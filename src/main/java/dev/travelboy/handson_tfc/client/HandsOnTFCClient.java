@@ -11,7 +11,6 @@ import com.pockyl.diegesis.api.client.DiegesisClient;
 
 import dev.travelboy.handson_tfc.station.AnvilStation;
 import dev.travelboy.handson_tfc.station.BarrelStation;
-import dev.travelboy.handson_tfc.station.CraftStations;
 import dev.travelboy.handson_tfc.station.FireStations;
 import dev.travelboy.handson_tfc.station.FurnaceStations;
 import dev.travelboy.handson_tfc.station.MetalStations;
@@ -57,10 +56,8 @@ public final class HandsOnTFCClient {
             DiegesisClient.registerBehavior(type.id(), HeatBehavior::new);
         }
         DiegesisClient.addBehavior(FireStations.POT.id(), PotBars.Behavior::new);
-        DiegesisClient.registerBehavior(CraftStations.LOOM.id(), CraftBehaviors.Loom::new);
-        DiegesisClient.registerBehavior(CraftStations.SCRAPING.id(), CraftBehaviors.Scraping::new);
-        DiegesisClient.registerBehavior(StorageStations.LARGE_VESSEL.id(), LidBehavior::new);
-        DiegesisClient.registerBehavior(StorageStations.POWDERKEG.id(), PowderkegBehavior::new);
+        DiegesisClient.registerBehavior(StorageStations.LARGE_VESSEL.id(), HopLidBehavior::new);
+        DiegesisClient.registerBehavior(StorageStations.POWDERKEG.id(), HopLidBehavior::new);
         DiegesisClient.registerBehavior(SewingStation.ID, SewingBehavior::new);
         DiegesisClient.addBook(SewingStation.ID, view -> new SewingBehavior.Book());
         DiegesisClient.registerBehavior(ScribingStation.ID, ScribingBehavior::new);

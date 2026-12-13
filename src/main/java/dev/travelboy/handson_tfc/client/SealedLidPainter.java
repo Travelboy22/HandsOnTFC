@@ -56,6 +56,11 @@ final class SealedLidPainter implements NodePainter {
         bottom = from;
     }
 
+    /** How high the lid's underside lies on the sealed block, in pixels. */
+    float bottom() {
+        return bottom;
+    }
+
     @Override
     public void paint(PoseStack pose, MultiBufferSource buffers, int sceneLight) {
         VertexConsumer out = buffers.getBuffer(RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS));

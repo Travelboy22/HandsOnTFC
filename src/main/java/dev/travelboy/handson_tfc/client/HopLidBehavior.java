@@ -9,19 +9,24 @@ import com.pockyl.diegesis.api.event.SceneEvent;
 import dev.travelboy.handson_tfc.station.BarrelStation;
 
 /**
- * The powderkeg's lid, as the barrel's: propped tilted just off the keg's top, a click swings it down onto the keg and seals it; a
- * click on the sealed keg lifts it back off. It is the keg's own sheet lid, 12 by 12 by 1, as TFC closes the keg.
+ * The lid of a powderkeg or a large vessel, as the barrel's: propped tilted just off the top, a click swings it down onto the block
+ * and seals it; a click on the sealed block lifts it back off. The keg's is its own sheet lid, 12 by 12 by 1; the vessel's is the
+ * lid of TFC's model of that very vessel sealed ({@link SealedLidPainter}), so each glaze shows its own. The scene puts the lid at
+ * the middle of the block's foot; where it lies on the block and where it rests are worked out here, per block.
  */
-final class PowderkegBehavior implements StationBehavior {
+final class HopLidBehavior implements StationBehavior {
     private static final String LID = "lid";
     /** The closed vessel itself: clicked, it opens. Shown only while sealed. */
     private static final String OPENER = "opener";
     /** The lid at rest is tipped up on one side by this much, set ajar; on the barrel it lies flat. */
     private static final float TILT = 22.0F;
-    /** From the lid's resting place (powderkeg.json) to where it lies in the keg's top, in scene pixels. */
-    private static final float ON_X = -6.0F;
-    private static final float ON_Y = -5.48F;
-    private static final float ON_Z = -3.0F;
+    /**
+     * Where the lid rests, from where it lies on the block: aside and up, clear of what lies in the mouth, in scene pixels. The keg's
+     * wide lid goes further aside than a vessel's small one.
+     */
+    private float restX = 7.0F;
+    private float restUp = 4.0F;
+    private float restZ = 3.0F;
     /** How long the lid takes to go on or come off, in seconds, and the same in ticks. */
     private static final float SWING = 0.35F;
     private static final int SWING_TICKS = 7;
@@ -31,26 +36,41 @@ final class PowderkegBehavior implements StationBehavior {
     /** The barrel's sealed state last tick, to see it open. */
     private Boolean wasSealed;
 
-    PowderkegBehavior(StationView view) {
+    /** How high the lid lies on this block (the scene's lid is at the block's foot), in pixels. */
+    private float onY;
+
+    HopLidBehavior(StationView view) {
     }
 
     @Override
     public void onSceneReady(StationView view) {
         boolean sealed = BarrelStation.sealed(view.level().getBlockState(view.pos()));
+        var block = view.level().getBlockState(view.pos());
         view.node(LID).ifPresent(node -> {
-            node.setVisual(com.pockyl.diegesis.api.scene.Visual.ofModel(dev.travelboy.handson_tfc.HandsOnTFC.id("block/powderkeg_lid")));
+            if (block.getBlock() instanceof net.dries007.tfc.common.blocks.devices.PowderkegBlock) {
+                node.setVisual(com.pockyl.diegesis.api.scene.Visual.ofModel(dev.travelboy.handson_tfc.HandsOnTFC.id("block/powderkeg_lid")));
+                // In the keg's top, where TFC's sealed keg has its sheet (a hair above, not to flicker with it).
+                onY = 14.02F;
+                restX = 10.0F;
+                restUp = 8.0F;
+                restZ = 5.0F;
+            } else {
+                SealedLidPainter painter = new SealedLidPainter(block, false);
+                node.setPainter(painter);
+                onY = painter.bottom() + 0.02F;
+            }
             place(node, sealed);
         });
         wasSealed = sealed;
     }
 
-    /** The lid at once on the barrel, flat, or at rest beside its top, leaning back. */
-    private static void place(com.pockyl.diegesis.api.client.NodeView node, boolean on) {
+    /** The lid at once on the block, flat, or at rest beside its top, leaning back. */
+    private void place(com.pockyl.diegesis.api.client.NodeView node, boolean on) {
         if (on) {
-            node.moveTo(ON_X, ON_Y, ON_Z, 0.0F);
+            node.moveTo(0.0F, onY, 0.0F, 0.0F);
             node.rotateTo(0.0F, 0.0F, 0.0F, 0.0F);
         } else {
-            node.moveTo(0.0F, 0.0F, 0.0F, 0.0F);
+            node.moveTo(restX, onY + restUp, restZ, 0.0F);
             node.rotateTo(0.0F, 0.0F, TILT, 0.0F);
         }
     }
@@ -64,7 +84,7 @@ final class PowderkegBehavior implements StationBehavior {
         if (LID.equals(click.node()) && !sealed) {
             // Swung down onto the barrel first; the seal goes when it lands.
             view.node(LID).ifPresent(node -> {
-                node.hopTo(ON_X, ON_Y, ON_Z, 1.5F, SWING);
+                node.hopTo(0.0F, onY, 0.0F, 1.5F, SWING);
                 node.rotateTo(0.0F, 0.0F, 0.0F, SWING);
             });
             closing = SWING_TICKS;
@@ -88,7 +108,7 @@ final class PowderkegBehavior implements StationBehavior {
             // Opened: the lid starts on the barrel, flat, and lifts back to where it rests.
             view.node(LID).ifPresent(node -> {
                 place(node, true);
-                node.hopTo(0.0F, 0.0F, 0.0F, 1.5F, SWING);
+                node.hopTo(restX, onY + restUp, restZ, 1.5F, SWING);
                 node.rotateTo(0.0F, 0.0F, TILT, SWING);
             });
         } else if (wasSealed != null && !wasSealed && sealed && closing < 0) {
@@ -102,7 +122,7 @@ final class PowderkegBehavior implements StationBehavior {
             node.setTooltip(tooltip);
         });
         // What lies inside is not seen through a closed lid.
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < 36; i++) {
             view.node("items_" + i).ifPresent(node -> node.setVisible(!sealed));
         }
         view.node(OPENER).ifPresent(node -> {

@@ -1,6 +1,6 @@
 # Hands-On TerraFirmaCraft
 
-Work TerraFirmaCraft's blocks with your own hands, right in the world. Using a TFC workstation brings the camera to it, and you work with the block itself instead of a screen. You turn the quern by its handle, strike the anvil with each technique, knock flakes off a stone, pump the bellows and draw the shuttle across the loom.
+Work TerraFirmaCraft's blocks with your own hands, right in the world. Using a TFC workstation brings the camera to it, and you work with the block itself instead of a screen. You turn the quern by its handle, strike the anvil with each technique, knock flakes off a stone and pump the bellows.
 
 Every result still comes from TerraFirmaCraft. Its recipes, timers, heat, wear and rules decide everything, so the mod changes how you give TFC its input, not what TFC makes. Every station with a TFC screen has a sheet of paper beside the block: click it to open TFC's usual screen.
 
@@ -22,8 +22,6 @@ A fork of [Hands-On Fishing](https://github.com/Pocky-l/handson-fishing) by Pock
 | Blast furnace | Set the tuyere, pump the bellows. Its tooltip tells the heat and how much ore, fuel and flux is inside. |
 | Firebox | Fuel on its grate, bellows beside it. |
 | Mold table | Set the mold on it, take what was cast. |
-| Loom | Put the yarn or string on the beam, then draw the shuttle across. Each pass is one push of TFC's loom. |
-| Scraping | With a knife in hand, draw it over the soaked hide on its log. Every patch the knife passes is scraped. |
 | Sewing table | Lay cloth, needle and string on the table. Pick burlap or wool and click the squares; pick the needle and click the corners to stitch. A pattern picked in the book shows faintly on the table. |
 | Scribing table | Lay the item and the ink, type the new name, take the named item. |
 | Salad | Right click with a bowl, drop up to five foods into it, take the salad. The bowls come from your hand. |
@@ -32,7 +30,7 @@ A fork of [Hands-On Fishing](https://github.com/Pocky-l/handson-fishing) by Pock
 | Large vessel, powderkeg | Lay things in; the lid lies beside it. Put it on to seal, click the vessel to open. |
 | Nest box | Lay eggs in and take them out. |
 
-Glassworking, the bloomery, the pit kiln and TFC's mechanical blocks have no screen in TFC and stay as TFC has them.
+Glassworking, the bloomery, the pit kiln, the loom, hide scraping, crates, log piles and TFC's mechanical blocks have no screen in TFC and stay as TFC has them.
 
 ## Controls
 
@@ -45,7 +43,7 @@ Glassworking, the bloomery, the pit kiln and TFC's mechanical blocks have no scr
 
 ## Configuration
 
-`config/handson_tfc-server.toml` in the game folder; a copy in a world's `serverconfig/` folder overrides it for that world. Changes apply without a restart. It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `loom`, `scraping`, `large_vessel`, `powderkeg`, `nest_box`, `sewing_table`, `salad`, `scribing_table`, `sluice`, `pan`, `blast_furnace`, `firebox`, `mold_table`.
+`config/handson_tfc-server.toml` in the game folder; a copy in a world's `serverconfig/` folder overrides it for that world. Changes apply without a restart. It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `large_vessel`, `powderkeg`, `nest_box`, `sewing_table`, `salad`, `scribing_table`, `sluice`, `pan`, `blast_furnace`, `firebox`, `mold_table`.
 
 A station switched off keeps TFC's screen. The server's file decides for every player, because NeoForge sends it to each client that joins.
 
