@@ -154,6 +154,7 @@ public final class Device {
 
         @Override
         public void tick(StationContext station) {
+            Heats.share(station);
             extra.tick(station);
         }
     }

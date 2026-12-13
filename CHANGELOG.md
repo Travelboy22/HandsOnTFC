@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.57 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Every thermometer (firepit, grill, pot, forge, crucible, firebox, blast furnace) now reads the very heat TFC's own screen shows, at the same mark: it comes from the server each moment, as TFC's screen has it, instead of the block's copy on the player's side, which lagged behind. The blast furnace's ore, fuel and flux counts come the same way.
+
 # Hands-On TerraFirmaCraft 1.0.56 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

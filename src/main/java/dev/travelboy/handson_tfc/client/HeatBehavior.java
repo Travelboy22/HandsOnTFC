@@ -132,7 +132,11 @@ final class HeatBehavior implements StationBehavior {
         if (dip > 0 && --dip == 0) {
             rest(view, 0.15F);
         }
-        float temperature = temperatureOf(view.level().getBlockEntity(view.pos()));
+        // The server's number, as TFC's screen has it; the block's copy on this side only until the first one comes.
+        CompoundTag shared = view.state().data();
+        float temperature = shared.contains(dev.travelboy.handson_tfc.station.Heats.HEAT)
+                ? shared.getFloat(dev.travelboy.handson_tfc.station.Heats.HEAT)
+                : temperatureOf(view.level().getBlockEntity(view.pos()));
         if (temperature < 0) {
             return;
         }
@@ -146,8 +150,12 @@ final class HeatBehavior implements StationBehavior {
         }
         if (view.level().getBlockEntity(view.pos()) instanceof net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity furnace) {
             // What TFC's blast furnace screen shows: how much ore, fuel and flux is in it, out of its capacity.
-            text.append("\n").append(Component.translatable("handson_tfc.blast_furnace.contents", furnace.getInputCount(),
-                    furnace.getFuelCount(), furnace.getCatalystCount(), furnace.getCapacity()));
+            boolean known = shared.contains(dev.travelboy.handson_tfc.station.Heats.CAPACITY);
+            text.append("\n").append(Component.translatable("handson_tfc.blast_furnace.contents",
+                    known ? shared.getInt(dev.travelboy.handson_tfc.station.Heats.ORE) : furnace.getInputCount(),
+                    known ? shared.getInt(dev.travelboy.handson_tfc.station.Heats.FUEL) : furnace.getFuelCount(),
+                    known ? shared.getInt(dev.travelboy.handson_tfc.station.Heats.FLUX) : furnace.getCatalystCount(),
+                    known ? shared.getInt(dev.travelboy.handson_tfc.station.Heats.CAPACITY) : furnace.getCapacity()));
         }
         view.node(HEAT).ifPresent(node -> node.setTooltip(text));
         view.node(HEAT_BAR).ifPresent(node -> node.setTooltip(text));
@@ -211,21 +219,6 @@ final class HeatBehavior implements StationBehavior {
     }
 
     static float temperatureOf(BlockEntity be) {
-        if (be instanceof AbstractFirepitBlockEntity<?> fire) {
-            return fire.getTemperature();
-        }
-        if (be instanceof CharcoalForgeBlockEntity forge) {
-            return forge.getTemperature();
-        }
-        if (be instanceof net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity furnace) {
-            return furnace.getTemperature();
-        }
-        if (be instanceof net.dries007.tfc.common.blockentities.FireboxBlockEntity firebox) {
-            return firebox.getTemperature();
-        }
-        if (be instanceof CrucibleBlockEntity crucible) {
-            return crucible.getTemperature();
-        }
-        return -1.0F;
+        return dev.travelboy.handson_tfc.station.Heats.temperatureOf(be);
     }
 }
