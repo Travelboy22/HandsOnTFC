@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.50 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- After the salad view closed, the hotbar and chat stayed shifted half off the screen. The view closes at the usual pace again, still without the bowl sinking away first.
+
 # Hands-On TerraFirmaCraft 1.0.49 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

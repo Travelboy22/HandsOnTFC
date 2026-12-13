@@ -12,8 +12,7 @@
       1,
       8
     ],
-    "held_from": "hand",
-    "transition": 0.15
+    "held_from": "hand"
   },
   "interface": {
     "hover_outline": true,
