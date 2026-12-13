@@ -38,7 +38,6 @@ public final class HandsOnConfig {
             {"pan", "The gold pan: right click with a filled pan standing in water, then swirl it in circles."},
             {"blast_furnace", "The blast furnace: set the tuyere, pump the bellows beside it, see its heat and what is in it."},
             {"firebox", "The firebox: lay fuel on its grate, pump the bellows beside it."},
-            {"log_pile", "Log piles: lay logs on the pile and take them off."},
             {"mold_table", "The mold table: set a mold on it and take what was cast."},
     };
 

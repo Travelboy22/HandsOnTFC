@@ -22,7 +22,7 @@ final class PanBehavior implements StationBehavior {
     private static final String WATER = "water";
     private static final String PAN = "pan";
     private static final float MIDDLE = 8.0F;
-    private static final float HEIGHT = 6.0F;
+    private static final float HEIGHT = 34.0F;
 
     private boolean swirling;
     private float last = Float.NaN;

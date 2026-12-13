@@ -19,6 +19,7 @@
     "GrillItemsMixin",
     "PotItemsMixin",
     "SlotHighlightMixin",
-    "ForgeItemsMixin"
+    "ForgeItemsMixin",
+    "NestItemsMixin"
   ]
 }

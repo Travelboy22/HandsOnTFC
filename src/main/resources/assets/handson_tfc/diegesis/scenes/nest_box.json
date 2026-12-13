@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's nest box, in the world's own frame: hidden pads over the four places where TFC's renderer draws the eggs.",
+  "$comment": "TFC's nest box, in the world's own frame: its four places, drawn by the view a little in from the corners where TFC draws the eggs (TFC's own drawing is left out while the view is open, NestItemsMixin).",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -29,53 +29,49 @@
     {
       "id": "items_0",
       "pos": [
-        2.7,
+        5.2,
         4.2,
-        2.7
+        5.2
       ],
       "slot": {
         "slot": "items[0]",
-        "size": 4,
-        "display": "hidden"
+        "size": 3.5
       }
     },
     {
       "id": "items_1",
       "pos": [
-        13.3,
+        10.8,
         4.2,
-        2.7
+        5.2
       ],
       "slot": {
         "slot": "items[1]",
-        "size": 4,
-        "display": "hidden"
+        "size": 3.5
       }
     },
     {
       "id": "items_2",
       "pos": [
-        2.7,
+        5.2,
         4.2,
-        13.3
+        10.8
       ],
       "slot": {
         "slot": "items[2]",
-        "size": 4,
-        "display": "hidden"
+        "size": 3.5
       }
     },
     {
       "id": "items_3",
       "pos": [
-        13.3,
+        10.8,
         4.2,
-        13.3
+        10.8
       ],
       "slot": {
         "slot": "items[3]",
-        "size": 4,
-        "display": "hidden"
+        "size": 3.5
       }
     },
     {

@@ -1,15 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's filled pan held in front of the face, over the water. pan is the held stack, turned by the code as it is swirled; water is the stroke zone over it.",
+  "$comment": "TFC's filled pan held in front of the player, over the water they stand in: pan is the held stack, turned by the code as it is swirled; water is the stroke zone over it. Both sit above the water's surface (the player stands in the water), where the surface does not hide them.",
   "camera": {
     "position": [
       8,
-      18,
+      44,
       -4
     ],
     "target": [
       8,
-      5,
+      32,
       9
     ],
     "held_from": "hand"
@@ -23,7 +23,7 @@
       "id": "pan",
       "pos": [
         8,
-        4,
+        32,
         8
       ],
       "children": [
@@ -46,7 +46,7 @@
       "id": "water",
       "pos": [
         8,
-        6,
+        34,
         8
       ],
       "strokes": true,

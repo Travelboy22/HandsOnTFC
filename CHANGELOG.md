@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.42 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The log pile no longer has a station: it opens TFC's own screen as before.
+- The crate's view no longer has the paper for TFC's screen. TFC's crate has no screen of its own (things go in with a click), so it only closed the view.
+- The nest box's view lays its four places a little in from the corners, nearer the middle.
+- The large vessel's and the powderkeg's lids, lying beside them in their views, are now the real lid: drawn from TFC's own model of that very block sealed, so a glazed vessel shows its own colour and the powderkeg its own lid.
+- At the charcoal forge, the paper for TFC's screen lies level with the forge's top, so a forge sunk in the ground no longer hides it, and the bellows button sits on the end of the bellows next to the forge.
+
 # Hands-On TerraFirmaCraft 1.0.41 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

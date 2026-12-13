@@ -167,7 +167,6 @@ public class StationGameTests {
                 Map.entry("tfc:wood/sluice/oak", WaterStations.SLUICE),
                 Map.entry("tfc:blast_furnace", FurnaceStations.BLAST_FURNACE),
                 Map.entry("tfc:firebox", FurnaceStations.FIREBOX),
-                Map.entry("tfc:log_pile", FurnaceStations.LOG_PILE),
                 Map.entry("tfc:mold_table", FurnaceStations.MOLD_TABLE));
         List<String> wrong = new ArrayList<>();
         expected.forEach((id, type) -> {
@@ -417,7 +416,6 @@ public class StationGameTests {
         List<Case> cases = List.of(
                 new Case(StorageStations.CRATE, "tfc:wood/crate/oak", StorageStations.ITEMS, "minecraft:stick", null),
                 new Case(StorageStations.NEST_BOX, "tfc:nest_box", StorageStations.ITEMS, "minecraft:egg", null),
-                new Case(FurnaceStations.LOG_PILE, "tfc:log_pile", FurnaceStations.LOGS, "tfc:wood/log/oak", "minecraft:dirt"),
                 new Case(FurnaceStations.MOLD_TABLE, "tfc:mold_table", FurnaceStations.MOLD, "tfc:ceramic/ingot_mold", "minecraft:dirt"),
                 new Case(FurnaceStations.FIREBOX, "tfc:firebox", FurnaceStations.FUEL, "tfc:wood/log/oak", "minecraft:dirt"),
                 new Case(FurnaceStations.BLAST_FURNACE, "tfc:blast_furnace", FurnaceStations.TUYERE, "tfc:metal/tuyere/copper", "minecraft:dirt"),

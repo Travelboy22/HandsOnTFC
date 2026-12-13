@@ -45,7 +45,7 @@ Glassworking, the bloomery, the pit kiln and TFC's mechanical blocks have no scr
 
 ## Configuration
 
-`config/handson_tfc-server.toml` in the game folder; a copy in a world's `serverconfig/` folder overrides it for that world. Changes apply without a restart. It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `loom`, `scraping`, `large_vessel`, `powderkeg`, `nest_box`, `crate`, `sewing_table`, `salad`, `scribing_table`, `sluice`, `pan`, `blast_furnace`, `firebox`, `log_pile`, `mold_table`.
+`config/handson_tfc-server.toml` in the game folder; a copy in a world's `serverconfig/` folder overrides it for that world. Changes apply without a restart. It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `loom`, `scraping`, `large_vessel`, `powderkeg`, `nest_box`, `crate`, `sewing_table`, `salad`, `scribing_table`, `sluice`, `pan`, `blast_furnace`, `firebox`, `mold_table`.
 
 A station switched off keeps TFC's screen. The server's file decides for every player, because NeoForge sends it to each client that joins.
 
