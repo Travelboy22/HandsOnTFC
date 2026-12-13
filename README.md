@@ -17,10 +17,10 @@ A fork of [Hands-On Fishing](https://github.com/Pocky-l/handson-fishing) by Pock
 | Firepit, stove | Put logs on the pile leaning beside the firepit (its grey log shows where) or drop them into the fire; only the burning log lies in the fire, the rest wait on the pile. Put what cooks on it; take what is done from the stones of the ring. |
 | Grill | Logs under it, up to five things on the grate. |
 | Pot, stove pot | Logs under it, up to five ingredients in. Water and soup stay TFC's bucket and bowl uses. |
-| Charcoal forge | Charcoal into the bed, pieces into the coals. Pull the bellows handle down to push TFC's bellows next to the forge. |
-| Crucible | Drop what melts into its mouth, set a mold on the pouring spot. |
-| Blast furnace | Set the tuyere, pump the bellows. Its tooltip tells the heat and how much ore, fuel and flux is inside. |
-| Firebox | Fuel on its grate, bellows beside it. |
+| Charcoal forge | Charcoal into the bed, pieces into the coals. Pull the bellows handle down to push TFC's bellows next to the forge. A thermometer beside it reads as TFC's screen does. |
+| Crucible | Drop what melts into its mouth, set a mold on the pouring spot. TFC's contents list scrolls with the wheel or by dragging its handle, and comes forward when a blast furnace sits on top. |
+| Blast furnace | Set the tuyere in front, press the button on the bellows to pump it, and read the thermometer beside it. Its tooltip tells how much ore, fuel and flux is inside. |
+| Firebox | Fuel on its front face, the bellows button and thermometer beside it. |
 | Mold table | Set the mold on it, take what was cast. |
 | Salad | Right click with a bowl, drop up to five foods into it, take the salad. The bowls come from your hand. |
 | Sluice | Shovel soil onto its head, a handful per click. TFC washes it when water runs through. |
@@ -32,9 +32,10 @@ Glassworking, the bloomery, the pit kiln, the loom, hide scraping, crates, log p
 
 ## Controls
 
-- **Open a station:** use the block (right click) without sneaking. With a prospector's pick, a firestarter, a bucket, a bowl or any item the block does not take, TFC's own use of the block runs instead.
-- **TFC's screen:** click the sheet of paper beside the block in the station view. Sneak and use keeps TFC's own sneak action (sealing a barrel, taking an item off), as in TFC.
-- **Tools and containers:** a firestarter, torch, bucket, jug, mold or any tool in hand gets TFC's own use of the block. Open the station with an empty hand and put molds or containers in from the item strip.
+- **Open a station:** use the block (right click) without sneaking. The blast furnace, charcoal forge, crucible and firebox open with anything in hand. The firepit, grill and pot open with an empty hand, an item a slot takes, or a tool such as the firestarter. Other stations open with an empty hand or an item a slot takes.
+- **TFC's own use:** a bucket, jug or other fluid container, a mold, or an item no slot takes gets TFC's own use of the block (filling the pot, pouring metal). Sneak and use keeps TFC's own sneak action (sealing a barrel, taking an item off), as in TFC.
+- **Lighting fires:** hold Shift and use the firestarter, as in TFC.
+- **TFC's screen:** click the sheet of paper beside the block in the station view.
 - **Leave:** Escape or E, or walk away.
 - **Items:** click, shift-click, drag and the wheel work as in any inventory.
 - **Next station:** with stations side by side, move the cursor to the screen's edge to fly over to the next one.
