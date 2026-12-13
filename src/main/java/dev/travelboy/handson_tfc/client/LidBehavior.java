@@ -10,7 +10,7 @@ import com.pockyl.diegesis.api.event.SceneEvent;
 import dev.travelboy.handson_tfc.station.BarrelStation;
 import dev.travelboy.handson_tfc.station.StorageStations;
 
-/** The lid of a large vessel or powderkeg: a click seals or opens it; its tooltip says which. */
+/** The lid of a large vessel: a click seals or opens it; its tooltip says which. (The powderkeg's is {@link PowderkegBehavior}.) */
 final class LidBehavior implements StationBehavior {
     private static final String LID = "lid";
     /** The closed vessel itself: clicked, it opens. Shown only while sealed. */
@@ -23,8 +23,7 @@ final class LidBehavior implements StationBehavior {
     public void onSceneReady(StationView view) {
         // The lid as TFC draws it on this very block, sealed: the vessel's glaze, the keg's sheet.
         var block = view.level().getBlockState(view.pos());
-        boolean keg = block.getBlock() instanceof net.dries007.tfc.common.blocks.devices.PowderkegBlock;
-        view.node(LID).ifPresent(node -> node.setPainter(new SealedLidPainter(block, keg)));
+        view.node(LID).ifPresent(node -> node.setPainter(new SealedLidPainter(block, false)));
     }
 
     @Override

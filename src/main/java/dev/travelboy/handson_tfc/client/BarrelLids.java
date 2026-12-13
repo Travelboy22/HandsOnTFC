@@ -28,6 +28,7 @@ final class BarrelLids {
         WOODS.forEach(wood -> event.register(ModelResourceLocation.standalone(model(wood))));
         // The forge's flat bellows button, also a model only a scene names.
         event.register(ModelResourceLocation.standalone(HandsOnTFC.id("block/bellows_button")));
+        event.register(ModelResourceLocation.standalone(HandsOnTFC.id("block/powderkeg_lid")));
     }
 
     /** The lid for this barrel's wood (a TFC barrel is {@code tfc:wood/barrel/<wood>}); oak for any other barrel. */

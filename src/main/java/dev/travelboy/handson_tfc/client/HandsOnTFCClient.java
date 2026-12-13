@@ -60,7 +60,7 @@ public final class HandsOnTFCClient {
         DiegesisClient.registerBehavior(CraftStations.LOOM.id(), CraftBehaviors.Loom::new);
         DiegesisClient.registerBehavior(CraftStations.SCRAPING.id(), CraftBehaviors.Scraping::new);
         DiegesisClient.registerBehavior(StorageStations.LARGE_VESSEL.id(), LidBehavior::new);
-        DiegesisClient.registerBehavior(StorageStations.POWDERKEG.id(), LidBehavior::new);
+        DiegesisClient.registerBehavior(StorageStations.POWDERKEG.id(), PowderkegBehavior::new);
         DiegesisClient.registerBehavior(SewingStation.ID, SewingBehavior::new);
         DiegesisClient.addBook(SewingStation.ID, view -> new SewingBehavior.Book());
         DiegesisClient.registerBehavior(ScribingStation.ID, ScribingBehavior::new);

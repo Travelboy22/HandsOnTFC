@@ -26,7 +26,7 @@ public final class TfcScreen {
     private TfcScreen() {
     }
 
-    /** The stations whose block has a TFC screen (not the crate or the log pile: TFC gives them none in 1.21). */
+    /** The stations whose block has a TFC screen. */
     public static List<StationType> stations() {
         return List.of(AnvilStation.TYPE, AnvilStation.ROCK_TYPE, BarrelStation.TYPE, FireStations.FIREPIT, FireStations.GRILL, FireStations.POT,
                 MetalStations.CHARCOAL_FORGE, MetalStations.CRUCIBLE, StorageStations.LARGE_VESSEL, StorageStations.POWDERKEG,

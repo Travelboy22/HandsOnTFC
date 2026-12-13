@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's powderkeg: twelve slots of powder in its mouth (TFC's 0..11), lid lies beside it, drawn from TFC's own model of the sealed block (SealedLidPainter), so it is that block's lid: a click seals it (and hides), a click on the sealed keg opens it.",
+  "$comment": "TFC's powderkeg: twelve slots of powder in its mouth (TFC's 0..11). Its lid, the keg's own sheet lid (handson_tfc:block/powderkeg_lid), rests propped tilted just off its top as the barrel's does: a click swings it down into the keg's top and seals it, a click on the sealed keg lifts it back (PowderkegBehavior).",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -173,20 +173,20 @@
     {
       "id": "lid",
       "pos": [
-        24,
-        0,
-        13
+        14,
+        19.5,
+        11
       ],
       "collider": {
         "from": [
-          -6.5,
-          0,
-          -6.5
+          -6,
+          -0.5,
+          -6
         ],
         "to": [
-          6.5,
-          3,
-          6.5
+          6,
+          1.5,
+          6
         ]
       },
       "scale": 1

@@ -1,0 +1,20 @@
+{
+  "textures": {
+    "sheet": "tfc:block/devices/powderkeg/powderkeg_sheet",
+    "particle": "tfc:block/devices/powderkeg/powderkeg_sheet"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 2],
+      "to": [14, 1, 14],
+      "faces": {
+        "up": {"uv": [2, 2, 14, 14], "texture": "#sheet"},
+        "down": {"uv": [2, 2, 14, 14], "texture": "#sheet"},
+        "north": {"uv": [2, 2, 14, 3], "texture": "#sheet"},
+        "south": {"uv": [2, 13, 14, 14], "texture": "#sheet"},
+        "east": {"uv": [13, 2, 14, 14], "rotation": 90, "texture": "#sheet"},
+        "west": {"uv": [2, 2, 3, 14], "rotation": 90, "texture": "#sheet"}
+      }
+    }
+  ]
+}

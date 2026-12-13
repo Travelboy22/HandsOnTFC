@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.44 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The crate no longer has a station: it keeps TFC's own click-to-store, which needs none.
+- The powderkeg's lid works like the barrel's: it rests propped and tilted just above the keg's top, a click swings it down into the keg and seals it, and a click on the sealed keg lifts it back off. It is a solid lid now, the keg's own red sheet, not a paper-thin plate beside the keg.
+
 # Hands-On TerraFirmaCraft 1.0.43 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

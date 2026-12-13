@@ -30,7 +30,7 @@ A fork of [Hands-On Fishing](https://github.com/Pocky-l/handson-fishing) by Pock
 | Sluice | Shovel soil onto its head, a handful per click. TFC washes it when water runs through. |
 | Gold pan | Standing in water, right click with a filled pan and swirl it in circles. |
 | Large vessel, powderkeg | Lay things in; the lid lies beside it. Put it on to seal, click the vessel to open. |
-| Nest box, crate, log pile | Lay things in and take them out. |
+| Nest box | Lay eggs in and take them out. |
 
 Glassworking, the bloomery, the pit kiln and TFC's mechanical blocks have no screen in TFC and stay as TFC has them.
 
@@ -45,7 +45,7 @@ Glassworking, the bloomery, the pit kiln and TFC's mechanical blocks have no scr
 
 ## Configuration
 
-`config/handson_tfc-server.toml` in the game folder; a copy in a world's `serverconfig/` folder overrides it for that world. Changes apply without a restart. It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `loom`, `scraping`, `large_vessel`, `powderkeg`, `nest_box`, `crate`, `sewing_table`, `salad`, `scribing_table`, `sluice`, `pan`, `blast_furnace`, `firebox`, `mold_table`.
+`config/handson_tfc-server.toml` in the game folder; a copy in a world's `serverconfig/` folder overrides it for that world. Changes apply without a restart. It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `loom`, `scraping`, `large_vessel`, `powderkeg`, `nest_box`, `sewing_table`, `salad`, `scribing_table`, `sluice`, `pan`, `blast_furnace`, `firebox`, `mold_table`.
 
 A station switched off keeps TFC's screen. The server's file decides for every player, because NeoForge sends it to each client that joins.
 

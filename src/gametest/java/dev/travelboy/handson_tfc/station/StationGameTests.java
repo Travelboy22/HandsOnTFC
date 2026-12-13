@@ -161,7 +161,6 @@ public class StationGameTests {
                 Map.entry("tfc:ceramic/large_vessel/red", StorageStations.LARGE_VESSEL),
                 Map.entry("tfc:powderkeg", StorageStations.POWDERKEG),
                 Map.entry("tfc:nest_box", StorageStations.NEST_BOX),
-                Map.entry("tfc:wood/crate/oak", StorageStations.CRATE),
                 Map.entry("tfc:wood/sewing_table/oak", SewingStation.TYPE),
                 Map.entry("tfc:wood/scribing_table/spruce", ScribingStation.TYPE),
                 Map.entry("tfc:wood/sluice/oak", WaterStations.SLUICE),
@@ -414,7 +413,6 @@ public class StationGameTests {
         record Case(StationType type, String block, String group, String good, String bad) {
         }
         List<Case> cases = List.of(
-                new Case(StorageStations.CRATE, "tfc:wood/crate/oak", StorageStations.ITEMS, "minecraft:stick", null),
                 new Case(StorageStations.NEST_BOX, "tfc:nest_box", StorageStations.ITEMS, "minecraft:egg", null),
                 new Case(FurnaceStations.MOLD_TABLE, "tfc:mold_table", FurnaceStations.MOLD, "tfc:ceramic/ingot_mold", "minecraft:dirt"),
                 new Case(FurnaceStations.FIREBOX, "tfc:firebox", FurnaceStations.FUEL, "tfc:wood/log/oak", "minecraft:dirt"),
@@ -667,12 +665,12 @@ public class StationGameTests {
         BlockPos barrel = put(h, 6, 4, block("tfc:wood/barrel/oak").defaultBlockState());
         BlockPos firepit = put(h, 8, 4, TFCBlocks.FIREPIT.get().defaultBlockState());
         BlockPos sewing = put(h, 10, 4, block("tfc:wood/sewing_table/oak").defaultBlockState());
-        BlockPos crate = put(h, 12, 4, block("tfc:wood/crate/oak").defaultBlockState());
+        BlockPos nest = put(h, 12, 4, block("tfc:nest_box").defaultBlockState());
         ServerPlayer player = player(h, anvil);
         Map<String, Map.Entry<StationType, BlockPos>> blocks = Map.of(
                 "quern", Map.entry(QuernStation.TYPE, quern), "anvil", Map.entry(AnvilStation.TYPE, anvil),
                 "barrel", Map.entry(BarrelStation.TYPE, barrel), "firepit", Map.entry(FireStations.FIREPIT, firepit),
-                "sewing_table", Map.entry(SewingStation.TYPE, sewing), "crate", Map.entry(StorageStations.CRATE, crate));
+                "sewing_table", Map.entry(SewingStation.TYPE, sewing), "nest_box", Map.entry(StorageStations.NEST_BOX, nest));
         List<String> wrong = new ArrayList<>();
         blocks.forEach((name, entry) -> {
             ModConfigSpec.BooleanValue value = switchOf(name);
