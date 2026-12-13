@@ -54,7 +54,8 @@ final class HeatBehavior implements StationBehavior {
     public void onSceneReady(StationView view) {
         view.node(FUEL_HINT).ifPresent(node -> node.setPainter(new LogHintPainter()));
         view.node(HEAT_BAR).ifPresent(node -> node.setPainter(heatBar));
-        if (view.level().getBlockState(view.pos()).is(net.dries007.tfc.common.blocks.TFCBlocks.FIREBOX.get())) {
+        var block = view.level().getBlockState(view.pos());
+        if (block.is(net.dries007.tfc.common.blocks.TFCBlocks.FIREBOX.get()) || block.is(net.dries007.tfc.common.blocks.TFCBlocks.BLAST_FURNACE.get())) {
             placeAtFirebox(view);
         }
         if (view.level().getBlockState(view.pos()).is(net.dries007.tfc.common.blocks.TFCBlocks.CHARCOAL_FORGE.get())) {
@@ -84,7 +85,7 @@ final class HeatBehavior implements StationBehavior {
     }
 
     /**
-     * The firebox, seen from the front with a kiln over it: the button stands on the front of the bellows beside it, the thermometer
+     * The firebox and the blast furnace, seen from the front with a kiln or chimney over them: the button stands on the front of the bellows beside it, the thermometer
      * on the seam between them. The scene puts them for a bellows east of the firebox; this mirrors them for one on the west.
      */
     private void placeAtFirebox(StationView view) {

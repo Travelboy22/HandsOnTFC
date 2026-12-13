@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.56 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The blast furnace is set out as the firebox is: the flat bellows button on the front of the TFC bellows beside it, where the chimney over the bellows leaves it in sight, and TFC's thermometer on the furnace's front edge next to it. The thermometer alone tells the heat and what is inside on hover.
+- The standing thermometers at the firebox and the blast furnace are the right way up: hot at the top, as on TFC's screens.
+
 # Hands-On TerraFirmaCraft 1.0.55 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

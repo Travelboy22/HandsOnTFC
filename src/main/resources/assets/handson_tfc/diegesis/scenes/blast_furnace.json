@@ -1,16 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's blast furnace from the front. tuyere is TFC's one slot (the tuyere goes in at its front); heat tells the heat and what is inside; bellows_handle pumps the TFC bellows next to it. Ore, flux and fuel still go in at the chimney top as TFC has it.",
+  "$comment": "TFC's blast furnace from the front. tuyere is TFC's one slot (the tuyere goes in at its front). bellows_handle is the flat bellows button, on the front of the TFC bellows beside it (placed for one east of it, on the left as seen; HeatBehavior moves it to a bellows on the west), where the chimney over the bellows leaves it in sight: a click is one push. heat_bar, TFC's thermometer, stands on the furnace's front edge next to the button and alone tells the heat and what is inside on hover; heat is only where the sparks fly. Ore, flux and fuel still go in at the chimney top as TFC has it.",
   "idle_visible": false,
   "camera": {
     "position": [
-      8,
-      18,
-      -18
+      12,
+      14,
+      -26
     ],
     "target": [
-      8,
-      8,
+      12,
+      7,
       8
     ],
     "fov": 50
@@ -25,21 +25,8 @@
       "pos": [
         8,
         8,
-        8
-      ],
-      "collider": {
-        "from": [
-          -3,
-          0,
-          -3
-        ],
-        "to": [
-          3,
-          4,
-          3
-        ]
-      },
-      "tooltip": "handson_tfc.heat"
+        -0.5
+      ]
     },
     {
       "id": "tuyere",
@@ -60,14 +47,18 @@
     {
       "id": "bellows_handle",
       "pos": [
-        20,
-        10,
-        8
+        21,
+        8,
+        -0.2
       ],
-      "strokes": true,
-      "scale": 0.35,
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": 0.3,
       "visual": {
-        "block": "tfc:bellows",
+        "model": "handson_tfc:block/bellows_button",
         "anchor": [
           8,
           0,
@@ -82,18 +73,45 @@
         ],
         "to": [
           8,
-          16,
+          4,
           8
         ]
       },
       "tooltip": "handson_tfc.forge.bellows"
     },
     {
+      "id": "heat_bar",
+      "pos": [
+        16,
+        8,
+        -0.3
+      ],
+      "rotation": [
+        180,
+        0,
+        0
+      ],
+      "scale": 0.85,
+      "collider": {
+        "from": [
+          -1.1,
+          -4.5,
+          -0.1
+        ],
+        "to": [
+          1.1,
+          4.5,
+          0.3
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
+    },
+    {
       "id": "tfc_screen",
       "pos": [
-        -3,
+        -3.6,
         0.2,
-        3
+        -3
       ],
       "rotation": [
         -90,
