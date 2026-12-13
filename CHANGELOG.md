@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.46 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The salad bowl's view: the bowl is turned round with its open side away from the player, the five places for food lie in the bowl itself, each empty place shows a faint square, and the finished salad appears on the right.
+
 # Hands-On TerraFirmaCraft 1.0.45 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

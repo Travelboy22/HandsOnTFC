@@ -45,6 +45,7 @@ public final class HandsOnTFCClient {
             DiegesisClient.addBehavior(type.id(), TfcScreenBehavior::new);
         }
         DiegesisClient.registerBehavior(QuernStation.ID, QuernBehavior::new);
+        DiegesisClient.registerBehavior(dev.travelboy.handson_tfc.station.SaladStation.ID, SaladBehavior::new);
         for (var id : new net.minecraft.resources.ResourceLocation[] {AnvilStation.ID, AnvilStation.ROCK_ID}) {
             DiegesisClient.registerBehavior(id, AnvilBehavior::new);
             DiegesisClient.addBook(id, view -> new AnvilBook());

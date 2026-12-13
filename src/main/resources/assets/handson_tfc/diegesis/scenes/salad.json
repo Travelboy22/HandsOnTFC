@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "A salad bowl held in front of the face. The bowl itself is the held stack (drawn large); input_0..4 are TFC's five salad slots in it; result floats beside it once TFC's container makes a salad.",
+  "$comment": "A salad bowl held in front of the face, its open side away from the player. The bowl is the held stack (drawn large); input_0..4 are TFC's five salad places lying in it, each with a faint square (input_N_hint, SaladBehavior) while empty; result, TFC's salad once its container makes one, floats on the right.",
   "camera": {
     "position": [
       8,
@@ -38,76 +38,121 @@
       },
       "rotation": [
         -90,
-        0,
+        180,
         0
       ]
     },
     {
       "id": "input_0",
       "pos": [
-        6,
-        6.5,
-        6
+        5,
+        4.6,
+        11.6
       ],
       "slot": {
         "slot": "input[0]",
-        "size": 2.6
+        "size": 2.6,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_0_hint",
+      "pos": [
+        5,
+        4.4,
+        11.6
+      ]
     },
     {
       "id": "input_1",
       "pos": [
-        10,
-        6.5,
-        6
+        8,
+        4.6,
+        12.1
       ],
       "slot": {
         "slot": "input[1]",
-        "size": 2.6
+        "size": 2.6,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_1_hint",
+      "pos": [
+        8,
+        4.4,
+        12.1
+      ]
     },
     {
       "id": "input_2",
       "pos": [
-        8,
-        6.5,
-        8
+        11,
+        4.6,
+        11.6
       ],
       "slot": {
         "slot": "input[2]",
-        "size": 2.6
+        "size": 2.6,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_2_hint",
+      "pos": [
+        11,
+        4.4,
+        11.6
+      ]
     },
     {
       "id": "input_3",
       "pos": [
-        6,
         6.5,
-        10
+        4.6,
+        9.4
       ],
       "slot": {
         "slot": "input[3]",
-        "size": 2.6
+        "size": 2.6,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_3_hint",
+      "pos": [
+        6.5,
+        4.4,
+        9.4
+      ]
     },
     {
       "id": "input_4",
       "pos": [
-        10,
-        6.5,
-        10
+        9.5,
+        4.6,
+        9.4
       ],
       "slot": {
         "slot": "input[4]",
-        "size": 2.6
+        "size": 2.6,
+        "display": "flat"
       }
+    },
+    {
+      "id": "input_4_hint",
+      "pos": [
+        9.5,
+        4.4,
+        9.4
+      ]
     },
     {
       "id": "result",
       "pos": [
-        2,
-        8,
-        8
+        0.5,
+        5,
+        11
       ],
       "output": {
         "output": "result",
