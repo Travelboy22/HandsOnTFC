@@ -3,7 +3,7 @@
 ## Changed
 
 - In the charcoal forge's view, the two V rows of places move up and the four extra places (for molds and vessels) now run in a row along the bottom of the forge. The view looks a little nearer, so even with a full inventory the inventory drawer covers none of the forge's places.
-- The bellows button moves beside the forge on the right, clear of the inventory drawer.
+- The bellows button now lies on top of the real bellows beside the forge, whichever side it stands on.
 
 # Hands-On TerraFirmaCraft 1.0.40 (Minecraft 1.21.1, NeoForge)
 

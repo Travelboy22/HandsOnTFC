@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED). Its slots lie flat on the forge as TFC's own forge screen lays them out: fuel_0..4 (charcoal) in the lower chevron, input_0..4 in the chevron above it, extra_0..3 in a row along the near edge (the chevrons at scene x 8 - (screen x - 80) / 18 * 2.6, z 10.4 + (43 - screen y) / 18 * 2.6; the camera looks a little nearer so a full inventory drawer never covers them). While the view is open TFC's own drawing of the contents is left out (ForgeItemsMixin). bellows_handle is a flat bellows button beside the forge on the right (clear of the inventory drawer): a click is one push of the TFC bellows next to the forge.",
+  "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED). Its slots lie flat on the forge as TFC's own forge screen lays them out: fuel_0..4 (charcoal) in the lower chevron, input_0..4 in the chevron above it, extra_0..3 in a row along the near edge (the chevrons at scene x 8 - (screen x - 80) / 18 * 2.6, z 10.4 + (43 - screen y) / 18 * 2.6; the camera looks a little nearer so a full inventory drawer never covers them). While the view is open TFC's own drawing of the contents is left out (ForgeItemsMixin). bellows_handle is a flat bellows button lying on top of the real TFC bellows beside the forge (placed for one east of it; HeatBehavior moves it onto wherever the bellows stands): a click is one push of the TFC bellows next to the forge.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -241,11 +241,11 @@
     {
       "id": "bellows_handle",
       "pos": [
-        -2.8,
-        15.2,
-        8.5
+        24,
+        16.2,
+        8
       ],
-      "scale": 0.22,
+      "scale": 0.3,
       "visual": {
         "model": "handson_tfc:block/bellows_button",
         "anchor": [

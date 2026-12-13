@@ -36,6 +36,10 @@ final class HeatBehavior implements StationBehavior {
     private boolean pushed;
     /** Ticks left of a click's dip of the handle; 0 when it rests. */
     private int dip;
+    /** Where the handle rests, from where the scene puts it: at the forge, on top of the real bellows beside it. */
+    private float baseX;
+    private float baseY;
+    private float baseZ;
 
     HeatBehavior(StationView view) {
     }
@@ -44,6 +48,37 @@ final class HeatBehavior implements StationBehavior {
     public void onSceneReady(StationView view) {
         view.node(FUEL_HINT).ifPresent(node -> node.setPainter(new LogHintPainter()));
         view.node(HEAT_BAR).ifPresent(node -> node.setPainter(heatBar));
+        if (view.level().getBlockState(view.pos()).is(net.dries007.tfc.common.blocks.TFCBlocks.CHARCOAL_FORGE.get())) {
+            view.node(HANDLE).ifPresent(node -> {
+                net.minecraft.core.BlockPos bellows = bellowsBeside(view);
+                if (bellows == null) {
+                    return;
+                }
+                // The scene puts the button on a bellows east of the forge; this moves it onto wherever the bellows stands.
+                var at = node.definition().transform().pos();
+                baseX = (bellows.getX() - view.pos().getX()) * 16 + 8 - at.x();
+                baseY = (bellows.getY() - view.pos().getY()) * 16 + 16.2F - at.y();
+                baseZ = (bellows.getZ() - view.pos().getZ()) * 16 + 8 - at.z();
+                node.moveTo(baseX, baseY, baseZ, 0.0F);
+            });
+        }
+    }
+
+    /** The TFC bellows blowing into the forge: beside it, on top of it, or beside it one up (a forge sunk in the floor). */
+    private static net.minecraft.core.BlockPos bellowsBeside(StationView view) {
+        for (net.minecraft.core.Direction side : net.minecraft.core.Direction.values()) {
+            if (side == net.minecraft.core.Direction.DOWN) {
+                continue;
+            }
+            net.minecraft.core.BlockPos next = view.pos().relative(side);
+            if (view.level().getBlockEntity(next) instanceof net.dries007.tfc.common.blockentities.BellowsBlockEntity) {
+                return next;
+            }
+            if (view.level().getBlockEntity(next.above()) instanceof net.dries007.tfc.common.blockentities.BellowsBlockEntity) {
+                return next.above();
+            }
+        }
+        return null;
     }
 
     @Override
@@ -80,7 +115,7 @@ final class HeatBehavior implements StationBehavior {
         if (event instanceof SceneEvent.Click click && click.button() == 0 && HANDLE.equals(click.node())) {
             pump(view);
             // Pressed down a moment, then back up.
-            view.node(HANDLE).ifPresent(node -> node.moveTo(0.0F, -0.6F, 0.0F, 0.08F));
+            view.node(HANDLE).ifPresent(node -> node.moveTo(baseX, baseY - 0.6F, baseZ, 0.08F));
             dip = 4;
             return;
         }
@@ -102,7 +137,7 @@ final class HeatBehavior implements StationBehavior {
                     return;
                 }
                 // moveTo is an offset from where the scene puts the handle.
-                view.node(HANDLE).ifPresent(node -> node.moveTo(0.0F, -Math.max(0, Math.min(down, 3.0F)), 0.0F, 0.0F));
+                view.node(HANDLE).ifPresent(node -> node.moveTo(baseX, baseY - Math.max(0, Math.min(down, 3.0F)), baseZ, 0.0F));
                 if (!pushed && down >= PUSH) {
                     pushed = true;
                     pump(view);
@@ -127,8 +162,8 @@ final class HeatBehavior implements StationBehavior {
     }
 
     /** The handle back where the scene puts it. */
-    private static void rest(StationView view, float seconds) {
-        view.node(HANDLE).ifPresent(node -> node.moveTo(0.0F, 0.0F, 0.0F, seconds));
+    private void rest(StationView view, float seconds) {
+        view.node(HANDLE).ifPresent(node -> node.moveTo(baseX, baseY, baseZ, seconds));
     }
 
     static float temperatureOf(BlockEntity be) {
