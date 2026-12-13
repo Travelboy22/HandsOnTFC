@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED). Its slots lie flat on the forge as TFC's own forge screen lays them out: fuel_0..4 (charcoal) in the lower chevron, input_0..4 in the chevron above it, extra_0..3 in a column on the right (scene x 8 - (screen x - 80) / 18 * 2.6, z 8 + (43 - screen y) / 18 * 2.6). While the view is open TFC's own drawing of the contents is left out (ForgeItemsMixin). bellows_handle is a flat bellows button on the near corner: a click is one push of the TFC bellows next to the forge.",
+  "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED). Its slots lie flat on the forge as TFC's own forge screen lays them out: fuel_0..4 (charcoal) in the lower chevron, input_0..4 in the chevron above it, extra_0..3 in a row along the near edge (the chevrons at scene x 8 - (screen x - 80) / 18 * 2.6, z 10.4 + (43 - screen y) / 18 * 2.6; the camera looks a little nearer so a full inventory drawer never covers them). While the view is open TFC's own drawing of the contents is left out (ForgeItemsMixin). bellows_handle is a flat bellows button beside the forge on the right (clear of the inventory drawer): a click is one push of the TFC bellows next to the forge.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -11,7 +11,7 @@
     "target": [
       8,
       15,
-      8
+      3.5
     ],
     "fov": 50
   },
@@ -46,7 +46,7 @@
       "pos": [
         8.0,
         15.2,
-        4.1
+        6.5
       ],
       "slot": {
         "slot": "fuel[0]",
@@ -62,7 +62,7 @@
       "pos": [
         5.4,
         15.2,
-        6.7
+        9.1
       ],
       "slot": {
         "slot": "fuel[1]",
@@ -78,7 +78,7 @@
       "pos": [
         10.6,
         15.2,
-        6.7
+        9.1
       ],
       "slot": {
         "slot": "fuel[2]",
@@ -94,7 +94,7 @@
       "pos": [
         2.8,
         15.2,
-        9.3
+        11.7
       ],
       "slot": {
         "slot": "fuel[3]",
@@ -110,7 +110,7 @@
       "pos": [
         13.2,
         15.2,
-        9.3
+        11.7
       ],
       "slot": {
         "slot": "fuel[4]",
@@ -126,7 +126,7 @@
       "pos": [
         8.0,
         15.2,
-        6.7
+        9.1
       ],
       "slot": {
         "slot": "input[0]",
@@ -139,7 +139,7 @@
       "pos": [
         5.4,
         15.2,
-        9.3
+        11.7
       ],
       "slot": {
         "slot": "input[1]",
@@ -152,7 +152,7 @@
       "pos": [
         10.6,
         15.2,
-        9.3
+        11.7
       ],
       "slot": {
         "slot": "input[2]",
@@ -165,7 +165,7 @@
       "pos": [
         2.8,
         15.2,
-        11.9
+        14.3
       ],
       "slot": {
         "slot": "input[3]",
@@ -178,7 +178,7 @@
       "pos": [
         13.2,
         15.2,
-        11.9
+        14.3
       ],
       "slot": {
         "slot": "input[4]",
@@ -189,9 +189,9 @@
     {
       "id": "extra_0",
       "pos": [
-        -2.4,
+        11.9,
         15.2,
-        11.9
+        3.6
       ],
       "slot": {
         "slot": "extra[0]",
@@ -202,9 +202,9 @@
     {
       "id": "extra_1",
       "pos": [
-        -2.4,
+        9.3,
         15.2,
-        9.3
+        3.6
       ],
       "slot": {
         "slot": "extra[1]",
@@ -215,9 +215,9 @@
     {
       "id": "extra_2",
       "pos": [
-        -2.4,
+        6.7,
         15.2,
-        6.7
+        3.6
       ],
       "slot": {
         "slot": "extra[2]",
@@ -228,9 +228,9 @@
     {
       "id": "extra_3",
       "pos": [
-        -2.4,
+        4.1,
         15.2,
-        4.1
+        3.6
       ],
       "slot": {
         "slot": "extra[3]",
@@ -241,9 +241,9 @@
     {
       "id": "bellows_handle",
       "pos": [
-        14,
+        -2.8,
         15.2,
-        1.6
+        8.5
       ],
       "scale": 0.22,
       "visual": {
