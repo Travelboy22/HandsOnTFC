@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.35 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The firepit's flames are lower, so what is cooking can be seen.
+- The food cooking on a firepit now stands at the front of the fire, where it is seen in the world as well as in the firepit's view. When it is done it hops from there onto its stone.
+
 # Hands-On TerraFirmaCraft 1.0.34 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

@@ -320,9 +320,14 @@ public final class FirepitLogs {
     private static final float[][] DONE = {{11.0F, 2.05F, 2.5F}, {5.0F, 2.05F, 1.5F}};
     private static final float DONE_SIZE = 3.5F / 16.0F;
 
-    /** Ticks finished food takes to hop from the fire onto its stone, and where it starts: over the fire, as the view has it. */
+    /** Ticks finished food takes to hop from the fire onto its stone. */
     private static final float HOP_TICKS = 10.0F;
-    private static final float[] OVER_FIRE = {8.0F, 6.0F, 8.0F};
+    /**
+     * Where the food cooks, standing at the front of the fire where it is seen (the view's input slot is here too), in pixels, and
+     * its size: finished food hops from here onto its stone.
+     */
+    public static final float[] COOKING = {8.0F, 4.5F, 4.5F};
+    private static final float COOKING_SIZE = 5.0F / 16.0F;
     private static final Map<AbstractFirepitBlockEntity<?>, Done> DONES = new java.util.WeakHashMap<>();
 
     /** What lies on each of the two stones, and since when (for the hop from the fire). */
@@ -335,7 +340,7 @@ public final class FirepitLogs {
 
     /**
      * Draws what is done lying on the ring's stones where the firepit's view has it, in the world and in the view alike (the view
-     * only clicks them). Food that has just finished hops there from over the fire.
+     * only clicks them). The food cooking stands at the front of the fire; when it is done it hops from there onto its stone.
      */
     public static void drawDone(AbstractFirepitBlockEntity<?> fire, PoseStack pose, MultiBufferSource buffers, int light, int overlay,
             float partialTick) {
@@ -356,6 +361,16 @@ public final class FirepitLogs {
         }
         done.last = gameNow;
         float now = done.clock;
+        // The food cooking, standing at the front of the fire.
+        ItemStack cooking = fire.getInventory().getStackInSlot(net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_ITEM_INPUT);
+        if (!cooking.isEmpty()) {
+            pose.pushPose();
+            pose.translate(COOKING[0] / 16.0F, COOKING[1] / 16.0F, COOKING[2] / 16.0F);
+            pose.scale(COOKING_SIZE, COOKING_SIZE, COOKING_SIZE);
+            Minecraft.getInstance().getItemRenderer().renderStatic(cooking, net.minecraft.world.item.ItemDisplayContext.FIXED, light, overlay,
+                    pose, buffers, level, (int) fire.getBlockPos().asLong() + 2);
+            pose.popPose();
+        }
         for (int i = 0; i < 2; i++) {
             ItemStack stack = fire.getInventory().getStackInSlot(DONE_SLOTS[i]);
             Item item = stack.isEmpty() ? null : stack.getItem();
@@ -371,14 +386,15 @@ public final class FirepitLogs {
             }
             float k = Math.min(1.0F, Math.max(0.0F, (now - done.since[i]) / HOP_TICKS));
             float e = k * k * (3.0F - 2.0F * k);
-            float x = lerp(e, OVER_FIRE[0], DONE[i][0]);
-            float y = lerp(e, OVER_FIRE[1], DONE[i][1]) + (float) Math.sin(Math.PI * k) * 2.5F;
-            float z = lerp(e, OVER_FIRE[2], DONE[i][2]);
+            float x = lerp(e, COOKING[0], DONE[i][0]);
+            float y = lerp(e, COOKING[1], DONE[i][1]) + (float) Math.sin(Math.PI * k) * 2.5F;
+            float z = lerp(e, COOKING[2], DONE[i][2]);
             pose.pushPose();
             pose.translate(x / 16.0F, y / 16.0F, z / 16.0F);
-            // From standing over the fire to lying flat on the stone.
+            // From standing at the front of the fire, where it cooked, to lying flat on the stone.
             pose.mulPose(Axis.XP.rotationDegrees(90.0F * e));
-            pose.scale(DONE_SIZE, DONE_SIZE, DONE_SIZE);
+            float size = lerp(e, COOKING_SIZE, DONE_SIZE);
+            pose.scale(size, size, size);
             Minecraft.getInstance().getItemRenderer().renderStatic(stack, net.minecraft.world.item.ItemDisplayContext.FIXED, light, overlay,
                     pose, buffers, level, (int) fire.getBlockPos().asLong() + i);
             pose.popPose();
