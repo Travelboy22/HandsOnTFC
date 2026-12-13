@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's grill, in the world's own frame (orientation FIXED: the grill has no facing and TFC draws the food at fixed places). input_0..4 are hidden pads over the places on the grate where TFC's renderer draws its slots 4..8; fuel is dropped under it.",
+  "$comment": "TFC's grill, in the world's own frame (orientation FIXED: the grill has no facing and TFC draws the food at fixed places). input_0..4 are hidden pads over the places on the grate where TFC's renderer draws its slots 4..8; fuel is dropped under it. As at the firepit, the next three logs (fuel slots 0 to 2) lean on the stones east of the pit (FirepitLogs), roll down and fall into the fire, and one burns in the middle while lit; fuel_slot, where logs are put, floats in front of the pile with fuel_hint while empty. heat covers the visible flames; heat_bar, TFC's thermometer (HeatBarPainter), stands propped on the front stones at the east corner, leaning back to the player (laid flat beside the fire it would be hidden under the grate or the pot).",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -40,18 +40,28 @@
     {
       "id": "fuel_slot",
       "pos": [
-        8,
-        1,
-        -1
+        19.5,
+        2.0,
+        0.5
       ],
       "slot": {
         "slot": "fuel",
         "size": 4,
-        "display": "upright",
-        "ghost": [
-          "#tfc:firepit_fuel"
-        ]
+        "display": "upright"
       }
+    },
+    {
+      "id": "fuel_hint",
+      "pos": [
+        19.5,
+        3.0,
+        0.5
+      ],
+      "rotation": [
+        -35,
+        0,
+        0
+      ]
     },
     {
       "id": "input_0",
@@ -127,19 +137,45 @@
       "id": "heat",
       "pos": [
         8,
-        0.5,
+        5,
         8
       ],
       "collider": {
         "from": [
-          -2,
-          0,
+          -3.5,
+          -3,
           -2
         ],
         "to": [
-          2,
-          1,
+          3.5,
+          3,
           2
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
+    },
+    {
+      "id": "heat_bar",
+      "pos": [
+        15.0,
+        4.2,
+        0.5
+      ],
+      "rotation": [
+        -130,
+        0,
+        0
+      ],
+      "collider": {
+        "from": [
+          -1.1,
+          -4.5,
+          -0.1
+        ],
+        "to": [
+          1.1,
+          4.5,
+          0.3
         ]
       },
       "tooltip": "handson_tfc.heat"

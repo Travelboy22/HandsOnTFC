@@ -1,3 +1,15 @@
+# Hands-On TerraFirmaCraft 1.0.37 (Minecraft 1.21.1, NeoForge)
+
+## Added
+
+- The grill and the pot get the firepit's logs: the next three lean on the stones beside the fire as their own wood, roll down the pile and tumble into the fire as it takes them, and one burns in the middle while it is lit. In their views, logs are put in front of the pile, with the grey log showing while that place is empty.
+- The grill's and the pot's views have TFC's thermometer, propped on the front stones beside the logs (laid flat by the fire it would be hidden under the grate or the pot). Hovering it or the flames tells the heat.
+
+## Fixed
+
+- What lies on the grill faced away from the player; it is turned round.
+- Things on the grill flickered through each other where they touched; each now lies a hair above the one before.
+
 # Hands-On TerraFirmaCraft 1.0.36 (Minecraft 1.21.1, NeoForge)
 
 ## Added

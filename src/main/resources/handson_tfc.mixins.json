@@ -15,6 +15,7 @@
     "HandCountShadowMixin",
     "AnvilHammerMixin",
     "FirepitLogsMixin",
-    "FirepitBurnAccessor"
+    "FirepitBurnAccessor",
+    "GrillItemsMixin"
   ]
 }

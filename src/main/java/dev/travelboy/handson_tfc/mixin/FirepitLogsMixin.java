@@ -32,8 +32,8 @@ import dev.travelboy.handson_tfc.client.FirepitLogs;
 
 /**
  * TFC draws one log in the firepit for each of its four fuel slots. But the log that burns is no longer in them: TFC takes it
- * out of slot 0 as it catches, so slot 0 is the next to burn. With the firepit station on (plain firepits only: a grill, a pot
- * and a stove keep TFC's look), one log lies in the middle of the fire while it burns, and the next three lean on the stones on
+ * out of slot 0 as it catches, so slot 0 is the next to burn. With the station on (a firepit, a grill or a pot; the stove and the
+ * stove pot keep TFC's look), one log lies in the middle of the fire while it burns, and the next three lean on the stones on
  * the pit's east side as plain logs of their own wood (FirepitLogs, which also rolls them down and drops them into the fire).
  */
 @Mixin(value = FirepitBlockEntityRenderer.class, remap = false)
@@ -72,9 +72,17 @@ public abstract class FirepitLogsMixin {
         original.call(renderer, level, model, state, pos, pose, buffer, checkSides, random, seed, overlay, data, type);
     }
 
+    /** A firepit, a grill or a pot whose station is on (the stove and stove pot keep TFC's look). */
     @Unique
     private static boolean handson_tfc$ours(AbstractFirepitBlockEntity<?> fire) {
-        return HandsOnConfig.enabled("firepit") && fire.getBlockState().is(TFCBlocks.FIREPIT.get());
+        BlockState state = fire.getBlockState();
+        if (state.is(TFCBlocks.FIREPIT.get())) {
+            return HandsOnConfig.enabled("firepit");
+        }
+        if (state.is(TFCBlocks.GRILL.get())) {
+            return HandsOnConfig.enabled("grill");
+        }
+        return state.is(TFCBlocks.POT.get()) && HandsOnConfig.enabled("pot");
     }
 
     /** The pile of waiting logs, the one going into the fire, and the log burning in the middle of the pit while it is lit. */
@@ -86,7 +94,10 @@ public abstract class FirepitLogsMixin {
             return;
         }
         FirepitLogs.drawPile(fire, pose, buffers, light, partialTick);
-        FirepitLogs.drawDone(fire, pose, buffers, light, overlay, partialTick);
+        if (fire.getBlockState().is(TFCBlocks.FIREPIT.get())) {
+            // The grill's and the pot's food stays TFC's own, on the grate and in the water.
+            FirepitLogs.drawDone(fire, pose, buffers, light, overlay, partialTick);
+        }
         if (!fire.getBlockState().getValue(FirepitBlock.LIT)) {
             return;
         }
