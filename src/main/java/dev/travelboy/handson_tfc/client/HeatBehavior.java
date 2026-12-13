@@ -42,6 +42,10 @@ final class HeatBehavior implements StationBehavior {
     private float baseX;
     private float baseY;
     private float baseZ;
+    /** Which way a push moves the button: down into the bellows' top, or into its front where it stands on its face. */
+    private float pressX;
+    private float pressY = -1.0F;
+    private float pressZ;
 
     HeatBehavior(StationView view) {
     }
@@ -50,6 +54,9 @@ final class HeatBehavior implements StationBehavior {
     public void onSceneReady(StationView view) {
         view.node(FUEL_HINT).ifPresent(node -> node.setPainter(new LogHintPainter()));
         view.node(HEAT_BAR).ifPresent(node -> node.setPainter(heatBar));
+        if (view.level().getBlockState(view.pos()).is(net.dries007.tfc.common.blocks.TFCBlocks.FIREBOX.get())) {
+            placeAtFirebox(view);
+        }
         if (view.level().getBlockState(view.pos()).is(net.dries007.tfc.common.blocks.TFCBlocks.CHARCOAL_FORGE.get())) {
             view.node(HANDLE).ifPresent(node -> {
                 net.minecraft.core.BlockPos bellows = bellowsBeside(view);
@@ -74,6 +81,29 @@ final class HeatBehavior implements StationBehavior {
                 });
             });
         }
+    }
+
+    /**
+     * The firebox, seen from the front with a kiln over it: the button stands on the front of the bellows beside it, the thermometer
+     * on the seam between them. The scene puts them for a bellows east of the firebox; this mirrors them for one on the west.
+     */
+    private void placeAtFirebox(StationView view) {
+        pressX = 0.0F;
+        pressY = 0.0F;
+        pressZ = 1.0F;
+        net.minecraft.core.BlockPos bellows = bellowsBeside(view);
+        if (bellows == null || bellows.getX() >= view.pos().getX()) {
+            return;
+        }
+        view.node(HANDLE).ifPresent(node -> {
+            float x = node.definition().transform().pos().x();
+            baseX = (16 - x) - x;
+            node.moveTo(baseX, baseY, baseZ, 0.0F);
+        });
+        view.node(HEAT_BAR).ifPresent(bar -> {
+            float x = bar.definition().transform().pos().x();
+            bar.moveTo((16 - x) - x, 0.0F, 0.0F, 0.0F);
+        });
     }
 
     /** The TFC bellows blowing into the forge: beside it, on top of it, or beside it one up (a forge sunk in the floor). */
@@ -127,7 +157,7 @@ final class HeatBehavior implements StationBehavior {
         if (event instanceof SceneEvent.Click click && click.button() == 0 && HANDLE.equals(click.node())) {
             pump(view);
             // Pressed down a moment, then back up.
-            view.node(HANDLE).ifPresent(node -> node.moveTo(baseX, baseY - 0.6F, baseZ, 0.08F));
+            view.node(HANDLE).ifPresent(node -> node.moveTo(baseX + pressX * 0.6F, baseY + pressY * 0.6F, baseZ + pressZ * 0.6F, 0.08F));
             dip = 4;
             return;
         }
@@ -149,7 +179,8 @@ final class HeatBehavior implements StationBehavior {
                     return;
                 }
                 // moveTo is an offset from where the scene puts the handle.
-                view.node(HANDLE).ifPresent(node -> node.moveTo(baseX, baseY - Math.max(0, Math.min(down, 3.0F)), baseZ, 0.0F));
+                float by = Math.max(0, Math.min(down, 3.0F));
+                view.node(HANDLE).ifPresent(node -> node.moveTo(baseX + pressX * by, baseY + pressY * by, baseZ + pressZ * by, 0.0F));
                 if (!pushed && down >= PUSH) {
                     pushed = true;
                     pump(view);

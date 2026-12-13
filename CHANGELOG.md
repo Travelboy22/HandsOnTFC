@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.55 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The firebox is seen from the front, as it stands under a kiln: its sixteen fuel places stand four by four on its front face.
+- The firebox's bellows button is the flat one the forge has, on the front of the TFC bellows beside it (a kiln built over the bellows hides its top). TFC's thermometer stands between the firebox and the button, and alone tells the heat on hover.
+- Showcase world: a working kiln (lit firebox with bellows, grate, fire brick chamber with unfired pottery inside, tinted glass to look in) and a full blast furnace (crucible under it, tuyere, bellows, five layer chimney, charged with ore, flux and charcoal, lit).
+
 # Hands-On TerraFirmaCraft 1.0.54 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
