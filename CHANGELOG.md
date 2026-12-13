@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.39 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- While the pot's view is open, the crossbar the pot hangs from and the pot's handle are left out, so they no longer hide what is in the pot. They come back when the view is closed.
+
 # Hands-On TerraFirmaCraft 1.0.38 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
