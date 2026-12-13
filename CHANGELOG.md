@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.49 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The salad bowl's place outlines are half see-through white.
+
 # Hands-On TerraFirmaCraft 1.0.48 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

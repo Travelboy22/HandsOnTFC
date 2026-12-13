@@ -23,7 +23,7 @@ final class SquareHintPainter implements NodePainter {
 
     @Override
     public void paint(PoseStack pose, MultiBufferSource buffers, int sceneLight) {
-        VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(TEXTURE));
         PoseStack.Pose last = pose.last();
         vertex(out, last, -half, -half, 0.0F, 1.0F);
         vertex(out, last, -half, half, 1.0F, 1.0F);
