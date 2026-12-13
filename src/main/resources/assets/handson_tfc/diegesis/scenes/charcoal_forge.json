@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED: the forge has no facing and TFC draws its contents at fixed places). input_0..4 and extra_0..3 are hidden pads over the places TFC's renderer draws TFC's slots 5..13 (glowing with their heat); fuel_0..4 are TFC's fuel slots in a row along the near edge. bellows_handle is pulled down to push the TFC bellows next to the forge.",
+  "$comment": "TFC's charcoal forge from above, in the world's own frame (orientation FIXED). Its slots lie flat on the forge as TFC's own forge screen lays them out: fuel_0..4 (charcoal) in the lower chevron, input_0..4 in the chevron above it, extra_0..3 in a column on the right (scene x 8 - (screen x - 80) / 18 * 2.6, z 8 + (43 - screen y) / 18 * 2.6). While the view is open TFC's own drawing of the contents is left out (ForgeItemsMixin). bellows_handle is a flat bellows button on the near corner: a click is one push of the TFC bellows next to the forge.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -44,215 +44,210 @@
     {
       "id": "fuel_0",
       "pos": [
-        2,
+        8.0,
         15.2,
-        1.2
+        4.1
       ],
       "slot": {
         "slot": "fuel[0]",
         "size": 2.4,
         "ghost": [
           "minecraft:charcoal"
-        ]
+        ],
+        "display": "flat"
       }
     },
     {
       "id": "fuel_1",
       "pos": [
-        5,
+        5.4,
         15.2,
-        1.2
+        6.7
       ],
       "slot": {
         "slot": "fuel[1]",
         "size": 2.4,
         "ghost": [
           "minecraft:charcoal"
-        ]
+        ],
+        "display": "flat"
       }
     },
     {
       "id": "fuel_2",
       "pos": [
-        8,
+        10.6,
         15.2,
-        1.2
+        6.7
       ],
       "slot": {
         "slot": "fuel[2]",
         "size": 2.4,
         "ghost": [
           "minecraft:charcoal"
-        ]
+        ],
+        "display": "flat"
       }
     },
     {
       "id": "fuel_3",
       "pos": [
-        11,
+        2.8,
         15.2,
-        1.2
+        9.3
       ],
       "slot": {
         "slot": "fuel[3]",
         "size": 2.4,
         "ghost": [
           "minecraft:charcoal"
-        ]
+        ],
+        "display": "flat"
       }
     },
     {
       "id": "fuel_4",
       "pos": [
-        14,
+        13.2,
         15.2,
-        1.2
+        9.3
       ],
       "slot": {
         "slot": "fuel[4]",
         "size": 2.4,
         "ghost": [
           "minecraft:charcoal"
-        ]
+        ],
+        "display": "flat"
       }
     },
     {
       "id": "input_0",
       "pos": [
-        4,
+        8.0,
         15.2,
-        4
+        6.7
       ],
       "slot": {
         "slot": "input[0]",
-        "size": 3,
-        "display": "hidden",
-        "counts": "never"
+        "size": 2.4,
+        "display": "flat"
       }
     },
     {
       "id": "input_1",
       "pos": [
-        4,
+        5.4,
         15.2,
-        12
+        9.3
       ],
       "slot": {
         "slot": "input[1]",
-        "size": 3,
-        "display": "hidden",
-        "counts": "never"
+        "size": 2.4,
+        "display": "flat"
       }
     },
     {
       "id": "input_2",
       "pos": [
-        12,
+        10.6,
         15.2,
-        4
+        9.3
       ],
       "slot": {
         "slot": "input[2]",
-        "size": 3,
-        "display": "hidden",
-        "counts": "never"
+        "size": 2.4,
+        "display": "flat"
       }
     },
     {
       "id": "input_3",
       "pos": [
-        12,
+        2.8,
         15.2,
-        12
+        11.9
       ],
       "slot": {
         "slot": "input[3]",
-        "size": 3,
-        "display": "hidden",
-        "counts": "never"
+        "size": 2.4,
+        "display": "flat"
       }
     },
     {
       "id": "input_4",
       "pos": [
-        8,
+        13.2,
         15.2,
-        8
+        11.9
       ],
       "slot": {
         "slot": "input[4]",
-        "size": 3,
-        "display": "hidden",
-        "counts": "never"
+        "size": 2.4,
+        "display": "flat"
       }
     },
     {
       "id": "extra_0",
       "pos": [
-        12.8,
+        -2.4,
         15.2,
-        14.4
+        11.9
       ],
       "slot": {
         "slot": "extra[0]",
-        "size": 3,
-        "display": "hidden",
-        "counts": "never"
+        "size": 2.4,
+        "display": "flat"
       }
     },
     {
       "id": "extra_1",
       "pos": [
-        9.6,
+        -2.4,
         15.2,
-        14.4
+        9.3
       ],
       "slot": {
         "slot": "extra[1]",
-        "size": 3,
-        "display": "hidden",
-        "counts": "never"
+        "size": 2.4,
+        "display": "flat"
       }
     },
     {
       "id": "extra_2",
       "pos": [
-        6.4,
+        -2.4,
         15.2,
-        14.4
+        6.7
       ],
       "slot": {
         "slot": "extra[2]",
-        "size": 3,
-        "display": "hidden",
-        "counts": "never"
+        "size": 2.4,
+        "display": "flat"
       }
     },
     {
       "id": "extra_3",
       "pos": [
-        3.2,
+        -2.4,
         15.2,
-        14.4
+        4.1
       ],
       "slot": {
         "slot": "extra[3]",
-        "size": 3,
-        "display": "hidden",
-        "counts": "never"
+        "size": 2.4,
+        "display": "flat"
       }
     },
     {
       "id": "bellows_handle",
       "pos": [
-        18,
-        18,
-        8
+        14,
+        15.2,
+        1.6
       ],
-      "strokes": true,
-      "scale": 0.35,
+      "scale": 0.22,
       "visual": {
-        "block": "tfc:bellows",
+        "model": "handson_tfc:block/bellows_button",
         "anchor": [
           8,
           0,
@@ -267,7 +262,7 @@
         ],
         "to": [
           8,
-          16,
+          4,
           8
         ]
       },

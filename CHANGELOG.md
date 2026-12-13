@@ -1,3 +1,14 @@
+# Hands-On TerraFirmaCraft 1.0.40 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The charcoal forge's view lays out its places as TFC's forge screen does: the charcoal in the lower V, what is heated in the V above it, and the four extra places in a column on the right. Everything lies flat on the forge. Outside the view the forge looks as TFC draws it.
+- The bellows at the forge is now a flat bellows button on the forge's near corner: click it to pump. Pressing and pulling it down still works too.
+
+## Fixed
+
+- The bellows handle at the forge, the blast furnace and the firebox jumped out of sight when used and could not be clicked again.
+
 # Hands-On TerraFirmaCraft 1.0.39 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

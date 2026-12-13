@@ -18,8 +18,9 @@ import net.dries007.tfc.util.Helpers;
 import dev.travelboy.handson_tfc.station.MetalStations;
 
 /**
- * Fire devices: the {@code heat} node tells TFC's heat by its colour name (as TFC's tooltips do), and at the forge the bellows
- * handle is pumped: pressed down on it and pulled down two pixels is one push of TFC's bellows; lift it to push again.
+ * Fire devices: the {@code heat} node tells TFC's heat by its colour name (as TFC's tooltips do), and the bellows handle pumps TFC's
+ * bellows beside the device: a click on it is one push (it dips and comes back up), and so is pressing it and pulling it down two
+ * pixels; lift it to push again.
  */
 final class HeatBehavior implements StationBehavior {
     private static final String HEAT = "heat";
@@ -33,6 +34,8 @@ final class HeatBehavior implements StationBehavior {
 
     private float startY = Float.NaN;
     private boolean pushed;
+    /** Ticks left of a click's dip of the handle; 0 when it rests. */
+    private int dip;
 
     HeatBehavior(StationView view) {
     }
@@ -48,6 +51,9 @@ final class HeatBehavior implements StationBehavior {
         // The grey log shows on the fuel place while it is empty.
         boolean noFuel = view.state().getItem(com.pockyl.diegesis.api.state.SlotRef.of("fuel", 0)).isEmpty();
         view.node(FUEL_HINT).ifPresent(node -> node.setVisible(noFuel));
+        if (dip > 0 && --dip == 0) {
+            rest(view, 0.15F);
+        }
         float temperature = temperatureOf(view.level().getBlockEntity(view.pos()));
         if (temperature < 0) {
             return;
@@ -71,12 +77,19 @@ final class HeatBehavior implements StationBehavior {
 
     @Override
     public void onEvent(StationView view, SceneEvent event) {
+        if (event instanceof SceneEvent.Click click && click.button() == 0 && HANDLE.equals(click.node())) {
+            pump(view);
+            // Pressed down a moment, then back up.
+            view.node(HANDLE).ifPresent(node -> node.moveTo(0.0F, -0.6F, 0.0F, 0.08F));
+            dip = 4;
+            return;
+        }
         if (!(event instanceof SceneEvent.Stroke stroke) || !HANDLE.equals(stroke.node())) {
             return;
         }
         switch (stroke.phase()) {
             case START -> {
-                startY = stroke.point().y();
+                startY = Float.isFinite(stroke.point().y()) ? stroke.point().y() : Float.NaN;
                 pushed = false;
             }
             case MOVE -> {
@@ -84,26 +97,38 @@ final class HeatBehavior implements StationBehavior {
                     return;
                 }
                 float down = startY - stroke.point().y();
-                view.node(HANDLE).ifPresent(node -> node.moveTo(node.definition().transform().pos().x(),
-                        node.definition().transform().pos().y() - Math.max(0, Math.min(down, 3.0F)),
-                        node.definition().transform().pos().z(), 0.0F));
+                if (!Float.isFinite(down)) {
+                    // A pull off the handle's plane has no height: the handle stays where it is rather than vanishing.
+                    return;
+                }
+                // moveTo is an offset from where the scene puts the handle.
+                view.node(HANDLE).ifPresent(node -> node.moveTo(0.0F, -Math.max(0, Math.min(down, 3.0F)), 0.0F, 0.0F));
                 if (!pushed && down >= PUSH) {
                     pushed = true;
-                    view.sendAction(MetalStations.ACTION_PUMP, new CompoundTag());
-                    view.spawnParticles(DiegesisParticles.SPARK, HEAT, 6, 0xFFFFA040);
-                    view.playGesture("press");
+                    pump(view);
                 } else if (pushed && down < 0.5F) {
                     pushed = false;
                 }
             }
             case END -> {
                 startY = Float.NaN;
-                view.node(HANDLE).ifPresent(node -> node.moveTo(node.definition().transform().pos().x(),
-                        node.definition().transform().pos().y(), node.definition().transform().pos().z(), 0.2F));
+                rest(view, 0.2F);
             }
             default -> {
             }
         }
+    }
+
+    /** One push of TFC's bellows. */
+    private static void pump(StationView view) {
+        view.sendAction(MetalStations.ACTION_PUMP, new CompoundTag());
+        view.spawnParticles(DiegesisParticles.SPARK, HEAT, 6, 0xFFFFA040);
+        view.playGesture("press");
+    }
+
+    /** The handle back where the scene puts it. */
+    private static void rest(StationView view, float seconds) {
+        view.node(HANDLE).ifPresent(node -> node.moveTo(0.0F, 0.0F, 0.0F, seconds));
     }
 
     static float temperatureOf(BlockEntity be) {
