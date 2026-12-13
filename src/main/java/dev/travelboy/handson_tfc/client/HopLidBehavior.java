@@ -24,9 +24,9 @@ final class HopLidBehavior implements StationBehavior {
      * Where the lid rests, from where it lies on the block: aside and up, clear of what lies in the mouth, in scene pixels. The keg's
      * wide lid goes further aside than a vessel's small one.
      */
-    private float restX = 7.0F;
-    private float restUp = 4.0F;
-    private float restZ = 3.0F;
+    private float restX = 10.0F;
+    private float restUp = 5.0F;
+    private float restZ = 1.5F;
     /** How long the lid takes to go on or come off, in seconds, and the same in ticks. */
     private static final float SWING = 0.35F;
     private static final int SWING_TICKS = 7;

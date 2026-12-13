@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.51 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The large vessel's lid rests further to the side, clear of the places in the vessel's mouth.
+
 # Hands-On TerraFirmaCraft 1.0.50 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
