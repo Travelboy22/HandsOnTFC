@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's firepit, always seen from the north (FIXED). While lit, one log burns in the fire (FirepitLogsMixin; TFC takes the burning log out of its slots). The next three logs (fuel slots 0 to 2) lean on the stones east of the pit (scene +x, the player's left) as their own wood. fuel_slot (TFC's fuel input, slot 3), where logs are put, floats in front of that pile, with fuel_hint, TFC's oak log in grey, while it is empty. fuel is also a drop zone over the pit. input, the food cooking, stands at the front of the fire, drawn by FirepitLogs in the world and here alike (here it is a hidden slot); output_0/1 are the ring's front stones, where FirepitLogs draws what is done, in the world and here alike, hopping there from the input as it finishes (here they only click); tfc_screen, the paper for TFC's own screen, lies on the right.",
+  "$comment": "TFC's firepit, always seen from the north (FIXED). While lit, one log burns in the fire (FirepitLogsMixin; TFC takes the burning log out of its slots). The next three logs (fuel slots 0 to 2) lean on the stones east of the pit (scene +x, the player's left) as their own wood. fuel_slot (TFC's fuel input, slot 3), where logs are put, floats in front of that pile, with fuel_hint, TFC's oak log in grey, while it is empty. fuel is also a drop zone over the pit. input, the food cooking, stands at the front of the fire, drawn by FirepitLogs in the world and here alike (here it is a hidden slot); output_0/1 are the ring's front stones, where FirepitLogs draws what is done, in the world and here alike, hopping there from the input as it finishes (here they only click); tfc_screen, the paper for TFC's own screen, lies on the right. heat, the fire's heat on hover, covers the flames above the food; heat_bar, TFC's thermometer from its firepit screen (HeatBarPainter), lies on the east stones between the pile and the fire, hot end away from the player.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -106,19 +106,45 @@
       "id": "heat",
       "pos": [
         8,
-        0.5,
-        8
+        8,
+        9
       ],
       "collider": {
         "from": [
+          -3.5,
           -2,
-          0,
           -2
         ],
         "to": [
-          2,
-          1,
+          3.5,
+          2.5,
           2
+        ]
+      },
+      "tooltip": "handson_tfc.heat"
+    },
+    {
+      "id": "heat_bar",
+      "pos": [
+        13.5,
+        2.1,
+        8
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "collider": {
+        "from": [
+          -1.1,
+          -4.5,
+          -0.1
+        ],
+        "to": [
+          1.1,
+          4.5,
+          0.3
         ]
       },
       "tooltip": "handson_tfc.heat"

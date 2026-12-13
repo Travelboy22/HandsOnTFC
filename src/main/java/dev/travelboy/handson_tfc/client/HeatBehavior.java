@@ -26,6 +26,10 @@ final class HeatBehavior implements StationBehavior {
     private static final String HANDLE = "bellows_handle";
     private static final float PUSH = 2.0F;
     private static final String FUEL_HINT = "fuel_hint";
+    /** TFC's thermometer, where a scene has one (the firepit's lies on the stones beside the fire). */
+    private static final String HEAT_BAR = "heat_bar";
+
+    private final HeatBarPainter heatBar = new HeatBarPainter(0.12F);
 
     private float startY = Float.NaN;
     private boolean pushed;
@@ -36,6 +40,7 @@ final class HeatBehavior implements StationBehavior {
     @Override
     public void onSceneReady(StationView view) {
         view.node(FUEL_HINT).ifPresent(node -> node.setPainter(new LogHintPainter()));
+        view.node(HEAT_BAR).ifPresent(node -> node.setPainter(heatBar));
     }
 
     @Override
@@ -47,6 +52,7 @@ final class HeatBehavior implements StationBehavior {
         if (temperature < 0) {
             return;
         }
+        heatBar.show(temperature);
         MutableComponent text = Component.translatable("handson_tfc.heat");
         if (temperature < 1.0F) {
             text.append(Component.translatable("handson_tfc.heat.cold"));
@@ -60,6 +66,7 @@ final class HeatBehavior implements StationBehavior {
                     furnace.getFuelCount(), furnace.getCatalystCount(), furnace.getCapacity()));
         }
         view.node(HEAT).ifPresent(node -> node.setTooltip(text));
+        view.node(HEAT_BAR).ifPresent(node -> node.setTooltip(text));
     }
 
     @Override

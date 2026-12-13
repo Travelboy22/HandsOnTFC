@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.36 (Minecraft 1.21.1, NeoForge)
+
+## Added
+
+- The firepit's view has TFC's thermometer from its own firepit screen, lying on the stones between the logs and the fire, its marker showing how hot the fire is. Hovering it tells the heat.
+
+## Changed
+
+- In the firepit's view, the fire's heat now shows when hovering the flames above the food, not a thin strip low in the pit behind it.
+
 # Hands-On TerraFirmaCraft 1.0.35 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
