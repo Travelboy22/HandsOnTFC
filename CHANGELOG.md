@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.53 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The crucible's box of what is melted is a third bigger and leans further toward the player.
+- When a crucible holds more metals than the box shows at once, the mouse wheel over the box scrolls through them and the scroll handle follows.
+- Showcase world: its crucible starts full, with nine things waiting to melt and eight metals already molten.
+
 # Hands-On TerraFirmaCraft 1.0.52 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

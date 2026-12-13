@@ -24,7 +24,7 @@ final class CrucibleBehavior implements StationBehavior {
     private static final String CONTENTS = "contents";
     private static final int PLACES = 9;
 
-    private final CrucibleContentsPainter contents = new CrucibleContentsPainter(0.075F);
+    private final CrucibleContentsPainter contents = new CrucibleContentsPainter(0.1F);
 
     CrucibleBehavior(StationView view) {
     }
