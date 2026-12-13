@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.47 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The salad view shows TFC's own placed bowl (wooden, or ceramic for a ceramic bowl in hand), with the five places lying inside it. Each empty place is a white-bordered square you can see the bowl through, just a little greyed.
+
 # Hands-On TerraFirmaCraft 1.0.46 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

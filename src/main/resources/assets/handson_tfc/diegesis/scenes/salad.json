@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "A salad bowl held in front of the face, its open side away from the player. The bowl is the held stack (drawn large); input_0..4 are TFC's five salad places lying in it, each with a faint square (input_N_hint, SaladBehavior) while empty; result, TFC's salad once its container makes one, floats on the right.",
+  "$comment": "A salad bowl in front of the player: TFC's own placed bowl (the wooden bowl, or the ceramic one for a ceramic bowl in hand, SaladBehavior), drawn a little large. input_0..4 are TFC's five salad places lying in it, each with a faint square (input_N_hint, SaladBehavior) while empty; result, TFC's salad once its container makes one, floats on the right.",
   "camera": {
     "position": [
       8,
@@ -9,8 +9,8 @@
     ],
     "target": [
       8,
-      5,
-      9
+      1,
+      8
     ],
     "held_from": "hand"
   },
@@ -23,136 +23,131 @@
       "id": "bowl",
       "pos": [
         8,
-        3,
+        0,
         8
       ],
-      "scale": 1.0,
+      "scale": 1.4,
       "pickable": false,
       "visual": {
-        "held": true,
+        "block": "tfc:wooden_bowl",
         "anchor": [
           8,
-          4,
+          0,
           8
         ]
-      },
-      "rotation": [
-        -90,
-        180,
-        0
-      ]
+      }
     },
     {
       "id": "input_0",
       "pos": [
-        5,
-        4.6,
-        11.6
+        4.22,
+        1.9,
+        9.02
       ],
       "slot": {
         "slot": "input[0]",
-        "size": 2.6,
+        "size": 3,
         "display": "flat"
       }
     },
     {
       "id": "input_0_hint",
       "pos": [
-        5,
-        4.4,
-        11.6
+        4.22,
+        1.7,
+        9.02
       ]
     },
     {
       "id": "input_1",
       "pos": [
-        8,
-        4.6,
-        12.1
+        8.0,
+        1.9,
+        10.1
       ],
       "slot": {
         "slot": "input[1]",
-        "size": 2.6,
+        "size": 3,
         "display": "flat"
       }
     },
     {
       "id": "input_1_hint",
       "pos": [
-        8,
-        4.4,
-        12.1
+        8.0,
+        1.7,
+        10.1
       ]
     },
     {
       "id": "input_2",
       "pos": [
-        11,
-        4.6,
-        11.6
+        11.78,
+        1.9,
+        9.02
       ],
       "slot": {
         "slot": "input[2]",
-        "size": 2.6,
+        "size": 3,
         "display": "flat"
       }
     },
     {
       "id": "input_2_hint",
       "pos": [
-        11,
-        4.4,
-        11.6
+        11.78,
+        1.7,
+        9.02
       ]
     },
     {
       "id": "input_3",
       "pos": [
-        6.5,
-        4.6,
-        9.4
+        5.84,
+        1.9,
+        4.7
       ],
       "slot": {
         "slot": "input[3]",
-        "size": 2.6,
+        "size": 3,
         "display": "flat"
       }
     },
     {
       "id": "input_3_hint",
       "pos": [
-        6.5,
-        4.4,
-        9.4
+        5.84,
+        1.7,
+        4.7
       ]
     },
     {
       "id": "input_4",
       "pos": [
-        9.5,
-        4.6,
-        9.4
+        10.16,
+        1.9,
+        4.7
       ],
       "slot": {
         "slot": "input[4]",
-        "size": 2.6,
+        "size": 3,
         "display": "flat"
       }
     },
     {
       "id": "input_4_hint",
       "pos": [
-        9.5,
-        4.4,
-        9.4
+        10.16,
+        1.7,
+        4.7
       ]
     },
     {
       "id": "result",
       "pos": [
-        0.5,
-        5,
-        11
+        -1.5,
+        4,
+        8
       ],
       "output": {
         "output": "result",
