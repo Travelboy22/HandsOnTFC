@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.54 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The scroll handle on the crucible's box of what is melted can be clicked and dragged, as on TFC's own screen; the mouse wheel still scrolls it too.
+
 # Hands-On TerraFirmaCraft 1.0.53 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

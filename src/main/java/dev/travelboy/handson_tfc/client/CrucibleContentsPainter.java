@@ -61,6 +61,32 @@ final class CrucibleContentsPainter implements NodePainter {
         return moved || most > 0;
     }
 
+    /**
+     * A point on the box, in the box's own frame in scene pixels (x right, y up, from the box's middle), as TFC's screen pixels.
+     */
+    float screenX(float boxX) {
+        return BOX_X + BOX_W / 2.0F + boxX / pixel;
+    }
+
+    float screenY(float boxY) {
+        return BOX_Y + BOX_H / 2.0F - boxY / pixel;
+    }
+
+    /** Whether a screen point is on the scroll track, where a press takes hold of the handle. */
+    boolean onTrack(float x, float y) {
+        return lines.size() > ROWS && x >= HANDLE_X - 2 && x <= HANDLE_X + 14 && y >= HANDLE_TOP - 2 && y <= HANDLE_TOP + HANDLE_TRAVEL + 17;
+    }
+
+    /** Puts the handle's middle at screen height y, as dragging it on TFC's screen does. */
+    void dragTo(float y) {
+        int most = Math.max(0, lines.size() - ROWS);
+        if (most == 0) {
+            return;
+        }
+        float along = (y - HANDLE_TOP - 7.5F) / HANDLE_TRAVEL;
+        scroll = Math.max(0, Math.min(most, Math.round(along * most)));
+    }
+
     @Override
     public void paint(PoseStack pose, MultiBufferSource buffers, int sceneLight) {
         int light = LightTexture.FULL_BRIGHT;

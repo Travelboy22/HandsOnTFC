@@ -8,6 +8,7 @@ import net.minecraft.world.level.material.Fluid;
 
 import com.pockyl.diegesis.api.client.StationBehavior;
 import com.pockyl.diegesis.api.client.StationView;
+import com.pockyl.diegesis.api.event.SceneEvent;
 import com.pockyl.diegesis.api.state.SlotRef;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
@@ -18,13 +19,21 @@ import dev.travelboy.handson_tfc.station.MetalStations;
 
 /**
  * The crucible: TFC's box of what is melted in it (the melt's name and each metal's share, scrolled with the wheel) standing above
- * it, and a white outline on each empty one of the nine places on its top.
+ * it, and a white outline on each empty one of the nine places on its top. The box's scroll handle can be dragged too.
  */
 final class CrucibleBehavior implements StationBehavior {
     private static final String CONTENTS = "contents";
     private static final int PLACES = 9;
 
+    /** Where crucible.json stands the box: its middle, and its up direction (turned -55 about x, then 180 about y). */
+    private static final float BOX_X = 8.0F;
+    private static final float BOX_Y = 19.0F;
+    private static final float BOX_Z = 20.0F;
+    private static final float UP_Y = (float) Math.cos(Math.toRadians(55));
+    private static final float UP_Z = (float) Math.sin(Math.toRadians(55));
+
     private final CrucibleContentsPainter contents = new CrucibleContentsPainter(0.1F);
+    private boolean dragging;
 
     CrucibleBehavior(StationView view) {
     }
@@ -60,6 +69,34 @@ final class CrucibleBehavior implements StationBehavior {
                             String.format("%2.1f", share))));
         }
         contents.show(title, lines);
+    }
+
+    @Override
+    public void onEvent(StationView view, SceneEvent event) {
+        if (!(event instanceof SceneEvent.Stroke stroke) || !CONTENTS.equals(stroke.node())) {
+            return;
+        }
+        var point = stroke.point();
+        if (!Float.isFinite(point.x()) || !Float.isFinite(point.y()) || !Float.isFinite(point.z())) {
+            return;
+        }
+        // The point in the box's own frame: its x runs toward scene -x (turned 180), its y along the box's up.
+        float x = contents.screenX(BOX_X - point.x());
+        float y = contents.screenY((point.y() - BOX_Y) * UP_Y + (point.z() - BOX_Z) * UP_Z);
+        switch (stroke.phase()) {
+            case START -> {
+                dragging = contents.onTrack(x, y);
+                if (dragging) {
+                    contents.dragTo(y);
+                }
+            }
+            case MOVE -> {
+                if (dragging) {
+                    contents.dragTo(y);
+                }
+            }
+            default -> dragging = false;
+        }
     }
 
     @Override
