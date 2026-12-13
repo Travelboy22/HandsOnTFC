@@ -1,3 +1,14 @@
+# Hands-On TerraFirmaCraft 1.0.38 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- In the pot's view, each thing in the pot lies on its own one of the five places (the four corners and the middle), so it is plain which are full and where more can go. Drop something on a place to put it there. Outside the view the pot looks as TFC draws it.
+
+## Fixed
+
+- Only one thing could be put into the pot: the drop area over the water caught every click and filled the first free place, so dropping on a full place did nothing. Drops now go to the place under the cursor.
+- Looking at a grill or a quern showed TFC's red box around the place aimed at, for a click that with the station on opens the station instead. They show the plain outline now.
+
 # Hands-On TerraFirmaCraft 1.0.37 (Minecraft 1.21.1, NeoForge)
 
 ## Added

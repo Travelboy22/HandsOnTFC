@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's pot over a firepit, in the world's own frame. TFC draws what is in it in the water, stacked in the middle; mouth is a drop zone over the water (food goes into TFC's first free slot 4..8), input_0..4 hidden pads to take things back out. Logs go under it. Water, soup and lighting stay TFC's own uses with a bucket, a bowl or a firestarter in hand. As at the firepit, the next three logs (fuel slots 0 to 2) lean on the stones east of the pit (FirepitLogs), roll down and fall into the fire, and one burns in the middle while lit; fuel_slot, where logs are put, floats in front of the pile with fuel_hint while empty. heat covers the visible flames; heat_bar, TFC's thermometer (HeatBarPainter), stands propped on the front stones at the east corner, leaning back to the player (laid flat beside the fire it would be hidden under the grate or the pot).",
+  "$comment": "TFC's pot over a firepit, in the world's own frame. What is in it lies on its five places in the water (input_0..4, flat, drawn by the view; TFC's own stack in the middle is left out while the view is open, PotItemsMixin), so the player sees which places are full; mouth is a drop zone under the five places (food dropped between them goes into TFC's first free slot 4..8; a drop on a place goes there). Logs go under it. Water, soup and lighting stay TFC's own uses with a bucket, a bowl or a firestarter in hand. As at the firepit, the next three logs (fuel slots 0 to 2) lean on the stones east of the pit (FirepitLogs), roll down and fall into the fire, and one burns in the middle while lit; fuel_slot, where logs are put, floats in front of the pile with fuel_hint while empty. heat covers the visible flames; heat_bar, TFC's thermometer (HeatBarPainter), stands propped on the front stones at the east corner, leaning back to the player (laid flat beside the fire it would be hidden under the grate or the pot).",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -66,28 +66,28 @@
     {
       "id": "input_0",
       "pos": [
-        5,
-        11,
-        5
+        5.5,
+        10.2,
+        5.5
       ],
       "slot": {
         "slot": "input[0]",
-        "size": 3.5,
-        "display": "hidden",
+        "size": 3,
+        "display": "flat",
         "counts": "never"
       }
     },
     {
       "id": "input_1",
       "pos": [
-        11,
-        11,
-        5
+        10.5,
+        10.2,
+        5.5
       ],
       "slot": {
         "slot": "input[1]",
-        "size": 3.5,
-        "display": "hidden",
+        "size": 3,
+        "display": "flat",
         "counts": "never"
       }
     },
@@ -95,41 +95,41 @@
       "id": "input_2",
       "pos": [
         8,
-        11,
+        10.2,
         8
       ],
       "slot": {
         "slot": "input[2]",
-        "size": 3.5,
-        "display": "hidden",
+        "size": 3,
+        "display": "flat",
         "counts": "never"
       }
     },
     {
       "id": "input_3",
       "pos": [
-        5,
-        11,
-        11
+        5.5,
+        10.2,
+        10.5
       ],
       "slot": {
         "slot": "input[3]",
-        "size": 3.5,
-        "display": "hidden",
+        "size": 3,
+        "display": "flat",
         "counts": "never"
       }
     },
     {
       "id": "input_4",
       "pos": [
-        11,
-        11,
-        11
+        10.5,
+        10.2,
+        10.5
       ],
       "slot": {
         "slot": "input[4]",
-        "size": 3.5,
-        "display": "hidden",
+        "size": 3,
+        "display": "flat",
         "counts": "never"
       }
     },
@@ -221,12 +221,12 @@
       "collider": {
         "from": [
           3,
-          9,
+          7,
           3
         ],
         "to": [
           13,
-          12,
+          9.9,
           13
         ]
       },

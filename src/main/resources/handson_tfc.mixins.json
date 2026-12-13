@@ -16,6 +16,8 @@
     "AnvilHammerMixin",
     "FirepitLogsMixin",
     "FirepitBurnAccessor",
-    "GrillItemsMixin"
+    "GrillItemsMixin",
+    "PotItemsMixin",
+    "SlotHighlightMixin"
   ]
 }
