@@ -35,7 +35,7 @@ Glassworking, the bloomery, the pit kiln, the loom, hide scraping, crates, log p
 - **Open a station:** use the block (right click) without sneaking. The blast furnace, charcoal forge, crucible and firebox open with anything in hand. The firepit, grill and pot open with an empty hand, an item a slot takes, or a tool such as the firestarter. Other stations open with an empty hand or an item a slot takes.
 - **TFC's own use:** a bucket, jug or other fluid container, a mold, or an item no slot takes gets TFC's own use of the block (filling the pot, pouring metal). Sneak and use keeps TFC's own sneak action (sealing a barrel, taking an item off), as in TFC.
 - **Lighting fires:** hold Shift and use the firestarter, as in TFC.
-- **TFC's screen:** click the sheet of paper beside the block in the station view.
+- **TFC's screen:** click the sheet of paper beside the block in the station view. With Carry On installed, Shift and use with an empty hand picks the block up instead, as Carry On does.
 - **Leave:** Escape or E, or walk away.
 - **Items:** click, shift-click, drag and the wheel work as in any inventory.
 - **Next station:** with stations side by side, move the cursor to the screen's edge to fly over to the next one.

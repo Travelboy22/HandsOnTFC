@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.63 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The mod list's description said Shift and use opens TFC's screen. It never did: TFC's screen opens from the sheet of paper beside the block in the station view, and the description now says so.
+
+## Documentation
+
+- README: with Carry On installed, Shift and use with an empty hand is Carry On's pick-up, not TFC's sneak action.
+
 # Hands-On TerraFirmaCraft 1.0.62 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

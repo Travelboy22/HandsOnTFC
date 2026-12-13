@@ -9,7 +9,7 @@ version="${mod_version}"
 displayName="Hands-On TerraFirmaCraft"
 authors="Travelboy22, Pocky (Hands-On Fishing and Diegesis)"
 credits="A fork of Hands-On Fishing by Pocky (MIT), built on Pocky's Diegesis library."
-description='''Work TerraFirmaCraft's blocks with your own hands, right in the world: turn the quern by its handle and more, with TFC's own recipes, timers and rules. Sneak and use a block to open TFC's usual screen.'''
+description='''Work TerraFirmaCraft's blocks with your own hands, right in the world: turn the quern by its handle and more, with TFC's own recipes, timers and rules. In the station view, click the sheet of paper beside the block for TFC's usual screen.'''
 
 [[mixins]]
 config="handson_tfc.mixins.json"
