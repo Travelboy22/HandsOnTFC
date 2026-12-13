@@ -15,7 +15,7 @@ import org.joml.Vector3f;
 import dev.travelboy.handson_tfc.station.WaterStations;
 
 /**
- * Swirling the pan: hold the button on the water in the pan and go round; the pan turns with the hand, water splashes, and the
+ * Swirling the pan: hold the button on the water in the pan and go round, either way; the pan turns with the hand, water splashes, and the
  * degrees go to the server, which pans out the deposit after {@link WaterStations#SWIRLS} full rounds.
  */
 final class PanBehavior implements StationBehavior {
@@ -59,8 +59,10 @@ final class PanBehavior implements StationBehavior {
         }
         float now = (float) Math.toDegrees(Mth.atan2(at.get().z() - MIDDLE, at.get().x() - MIDDLE));
         if (!Float.isNaN(last)) {
-            float step = Math.min(Math.abs(Mth.wrapDegrees(now - last)), 40.0F);
-            angle += step;
+            // The pan turns the way the hand goes round, either way; every degree counts toward the washing.
+            float turn = Mth.clamp(Mth.wrapDegrees(now - last), -40.0F, 40.0F);
+            float step = Math.abs(turn);
+            angle += turn;
             unsent += step;
             sinceSound += step;
             view.node(PAN).ifPresent(node -> node.rotateTo(0.0F, -angle, 0.0F, 0.0F));

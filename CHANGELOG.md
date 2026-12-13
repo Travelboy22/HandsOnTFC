@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.43 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The gold pan always spun the same way, whichever way it was swirled. It now turns the way the hand goes round, either way, and both ways wash it the same.
+
 # Hands-On TerraFirmaCraft 1.0.42 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
