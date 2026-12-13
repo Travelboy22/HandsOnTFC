@@ -1,3 +1,15 @@
+# Hands-On TerraFirmaCraft 1.0.61 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Knapping: after a finished piece is taken, the fresh slab takes knocks at once. The piece now goes straight into the inventory instead of onto the cursor (a carried stack kept knocks from landing), and the new slab's squares all stand again (the last piece's knocks no longer carry over).
+- The knapping pattern, the quern's turn and the gold pan's swirl now reach other players and the view reliably: they were changed in place, which the station never sent on.
+- The firepit, grill and pot open their hands-on view with a firestarter or another tool in hand, where TFC would only open its screen. A firestarter lights them as in TFC: hold Shift and use it. A bucket or jug still gets TFC's own use.
+
+## Showcase
+
+- Guide book and the firepit and grill signs say how to light fires: hold Shift and use the firestarter.
+
 # Hands-On TerraFirmaCraft 1.0.60 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

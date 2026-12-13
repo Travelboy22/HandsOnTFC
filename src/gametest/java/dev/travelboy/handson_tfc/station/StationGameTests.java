@@ -346,7 +346,9 @@ public class StationGameTests {
         ItemStack result = station.state.getOutput(KnappingStation.RESULT);
         check(h, result.is(item("tfc:stone/knife_head/igneous_intrusive")), "expected a knife head, got " + result);
         ItemStack taken = station.take(KnappingStation.RESULT);
-        check(h, taken.is(item("tfc:stone/knife_head/igneous_intrusive")), "took " + taken);
+        // The head goes straight into the inventory, not onto the cursor, so the next piece can be knocked at once.
+        check(h, taken.isEmpty() && player.getInventory().countItem(item("tfc:stone/knife_head/igneous_intrusive")) > 0,
+                "knife head not in the inventory, took " + taken);
         check(h, player.getMainHandItem().getCount() == 1, "TFC uses one rock per piece, hand has " + player.getMainHandItem());
         check(h, station.effects.contains(KnappingStation.EFFECT_KNOCK), "no knock effect");
         station.close();
@@ -446,7 +448,10 @@ public class StationGameTests {
             player.setItemInHand(InteractionHand.MAIN_HAND, stack("tfc:wood/log/oak", 1));
             check(h, opens(type, player, pos), type.id() + " did not open with a log in hand");
             player.setItemInHand(InteractionHand.MAIN_HAND, stack("tfc:firestarter", 1));
-            check(h, !opens(type, player, pos), type.id() + " opened for a firestarter (TFC lights the fire)");
+            check(h, opens(type, player, pos), type.id() + " did not open with a firestarter (TFC only opens its screen)");
+            player.setShiftKeyDown(true);
+            check(h, !opens(type, player, pos), type.id() + " opened for Shift and a firestarter (TFC lights the fire)");
+            player.setShiftKeyDown(false);
             player.setItemInHand(InteractionHand.MAIN_HAND, stack("minecraft:water_bucket", 1));
             check(h, !opens(type, player, pos), type.id() + " opened for a bucket (TFC fills the pot)");
             player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);

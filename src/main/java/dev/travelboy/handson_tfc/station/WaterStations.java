@@ -80,7 +80,7 @@ public final class WaterStations {
                 return;
             }
             swirled += Mth.clamp(data.getFloat(DEGREES), 0.0F, 60.0F);
-            CompoundTag shared = station.state().data();
+            CompoundTag shared = station.state().data().copy();
             shared.putFloat(PROGRESS, Math.min(1.0F, swirled / (360.0F * SWIRLS)));
             station.state().setData(shared);
             if (swirled >= 360.0F * SWIRLS) {

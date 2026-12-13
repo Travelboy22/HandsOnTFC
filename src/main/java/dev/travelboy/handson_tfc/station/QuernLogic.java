@@ -45,7 +45,7 @@ final class QuernLogic implements StationLogic {
             return;
         }
         angle = (angle + degrees) % FULL_TURN;
-        CompoundTag shared = station.state().data();
+        CompoundTag shared = station.state().data().copy();
         shared.putFloat(QuernStation.ANGLE, angle);
         station.state().setData(shared);
 

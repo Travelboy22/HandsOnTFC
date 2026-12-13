@@ -38,6 +38,8 @@ final class KnappingBehavior implements StationBehavior {
 
     /** Squares knocked off, not yet confirmed gone by the server; and whether a drag across the grid is under way. */
     private int knocked;
+    /** The piece the knocks belong to; a fresh one from the server starts with every square standing. */
+    private int piece = -1;
     private boolean dragging;
     /** The left button, as the game's screen saw it pressed and released (real clicks and scripted ones alike). */
     private static boolean buttonDown;
@@ -76,6 +78,11 @@ final class KnappingBehavior implements StationBehavior {
     private void refresh(StationView view) {
         CompoundTag data = view.state().data();
         int bits = data.contains(KnappingStation.PATTERN) ? data.getInt(KnappingStation.PATTERN) : (1 << SQUARES) - 1;
+        int now = data.getInt(KnappingStation.PIECE);
+        if (now != piece) {
+            piece = now;
+            knocked = 0;
+        }
         knocked &= bits;
         for (int i = 0; i < SQUARES; i++) {
             boolean standing = ((bits >> i) & 1) == 1 && ((knocked >> i) & 1) == 0;

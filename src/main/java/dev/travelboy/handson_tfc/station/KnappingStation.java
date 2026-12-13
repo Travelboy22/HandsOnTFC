@@ -29,6 +29,8 @@ public final class KnappingStation {
     /** Data: the squares still standing, one bit each; and the knapping type's id, for the look. */
     public static final String PATTERN = "pattern";
     public static final String TYPE_ID = "type";
+    /** Counts the pieces knapped at this opening: a new number means a fresh piece, whose squares all stand again. */
+    public static final String PIECE = "piece";
     public static final ResourceLocation EFFECT_KNOCK = HandsOnTFC.id("knock");
 
     public static final StationType TYPE = Diegesis.station(ID)

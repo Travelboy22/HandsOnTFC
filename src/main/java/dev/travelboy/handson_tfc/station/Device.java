@@ -65,6 +65,13 @@ public final class Device {
      */
     private static final java.util.Set<String> ANY_ITEM = java.util.Set.of("blast_furnace", "charcoal_forge", "crucible", "firebox");
 
+    /**
+     * The firepit, grill and pot: TFC, without Shift, does nothing with a firestarter or another tool there but open its own screen
+     * (a bucket or jug does fill the pot, so those stay TFC's), so the station opens for one. A firestarter lights them with Shift
+     * held, as in TFC.
+     */
+    private static final java.util.Set<String> TOOLS_OPEN = java.util.Set.of("firepit", "grill", "pot");
+
     private Device() {
     }
 
@@ -103,6 +110,10 @@ public final class Device {
                     if (ANY_ITEM.contains(name)) {
                         // TFC has no use here for an item in hand but opening its screen (a firestarter lights it with Shift
                         // held, which never opens the station): the station opens instead, whatever is in hand.
+                        return true;
+                    }
+                    if (TOOLS_OPEN.contains(name) && Hands.isTool(hand) && !Hands.isFluidContainer(hand)) {
+                        // TFC only opens its screen for a firestarter or knife here: the station opens instead.
                         return true;
                     }
                     return hand.isEmpty() || (!Hands.isTool(hand) && takes((InventoryBlockEntity<?>) be, groups, hand));

@@ -21,6 +21,7 @@ final class KnappingLogic implements StationLogic {
 
     private KnappingContainer container;
     private KnappingType type;
+    private int pieces;
 
     KnappingLogic(StationContext station) {
     }
@@ -35,6 +36,7 @@ final class KnappingLogic implements StationLogic {
             InteractionHand hand = station.heldHand().orElse(InteractionHand.MAIN_HAND);
             int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory().selected : -1;
             container = KnappingContainer.create(stack, type, hand, slot, player.getInventory(), -1);
+            pieces++;
             share(station);
         }
         return container;
@@ -90,11 +92,14 @@ final class KnappingLogic implements StationLogic {
         if (!held.isEmpty() && type.matches(held)) {
             container(station, player);
         } else {
-            CompoundTag data = station.state().data();
+            // A copy: the state only sends data that differs from what it holds.
+            CompoundTag data = station.state().data().copy();
             data.putInt(KnappingStation.PATTERN, 0);
             station.state().setData(data);
         }
-        return taken;
+        // Straight into the inventory, not onto the cursor: a carried stack would keep the next knocks from landing on the slab.
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, taken);
+        return ItemStack.EMPTY;
     }
 
     @Override
@@ -116,8 +121,10 @@ final class KnappingLogic implements StationLogic {
                 bits |= 1 << i;
             }
         }
-        CompoundTag data = station.state().data();
+        // A copy: the state only sends data that differs from what it holds, so a tag changed in place never reaches the client.
+        CompoundTag data = station.state().data().copy();
         data.putInt(KnappingStation.PATTERN, bits);
+        data.putInt(KnappingStation.PIECE, pieces);
         data.putString(KnappingStation.TYPE_ID, String.valueOf(KnappingType.MANAGER.getId(type)));
         station.state().setData(data);
     }

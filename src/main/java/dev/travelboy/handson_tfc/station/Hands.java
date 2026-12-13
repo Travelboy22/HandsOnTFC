@@ -26,6 +26,11 @@ public final class Hands {
      * a torch, a fire charge, or a fluid container (a bucket or a jug fills and empties devices by TFC's own use). A device station
      * never opens for one, even where a slot would take it: a pot takes any ingredient.
      */
+    /** A bucket, jug or other fluid container: TFC fills and empties devices with one. */
+    public static boolean isFluidContainer(ItemStack stack) {
+        return stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM) != null;
+    }
+
     public static boolean isTool(ItemStack stack) {
         return stack.isDamageableItem() || stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM) != null || stack.is(Tags.Items.TOOLS) || stack.is(Items.FIRE_CHARGE)
                 || BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equals("torch");
