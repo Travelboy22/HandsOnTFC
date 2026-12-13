@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.58 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Each thermometer is now drawn as the device's own TFC screen draws it. TFC's blast furnace, firebox and crucible screens set their bar two pixels lower than the firepit's, under the same marker, so at full heat the marker sits right on the bar's top edge there; the hands-on thermometer used the firepit's layout everywhere and showed the marker two pixels lower. The firepit, grill, pot and forge thermometers also draw from their own TFC textures.
+
 # Hands-On TerraFirmaCraft 1.0.57 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

@@ -53,6 +53,7 @@ final class HeatBehavior implements StationBehavior {
     @Override
     public void onSceneReady(StationView view) {
         view.node(FUEL_HINT).ifPresent(node -> node.setPainter(new LogHintPainter()));
+        heatBar.use(layoutFor(view.level().getBlockEntity(view.pos())));
         view.node(HEAT_BAR).ifPresent(node -> node.setPainter(heatBar));
         var block = view.level().getBlockState(view.pos());
         if (block.is(net.dries007.tfc.common.blocks.TFCBlocks.FIREBOX.get()) || block.is(net.dries007.tfc.common.blocks.TFCBlocks.BLAST_FURNACE.get())) {
@@ -216,6 +217,24 @@ final class HeatBehavior implements StationBehavior {
     /** The handle back where the scene puts it. */
     private void rest(StationView view, float seconds) {
         view.node(HANDLE).ifPresent(node -> node.moveTo(baseX, baseY, baseZ, seconds));
+    }
+
+    /** The thermometer as the device's own TFC screen lays it out. */
+    private static HeatBarPainter.Layout layoutFor(BlockEntity be) {
+        if (be instanceof net.dries007.tfc.common.blockentities.GrillBlockEntity) {
+            return HeatBarPainter.Layout.GRILL;
+        }
+        if (be instanceof net.dries007.tfc.common.blockentities.PotBlockEntity) {
+            return HeatBarPainter.Layout.POT;
+        }
+        if (be instanceof CharcoalForgeBlockEntity) {
+            return HeatBarPainter.Layout.FORGE;
+        }
+        if (be instanceof net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity
+                || be instanceof net.dries007.tfc.common.blockentities.FireboxBlockEntity || be instanceof CrucibleBlockEntity) {
+            return HeatBarPainter.Layout.BLAST_FURNACE;
+        }
+        return HeatBarPainter.Layout.FIREPIT;
     }
 
     static float temperatureOf(BlockEntity be) {
