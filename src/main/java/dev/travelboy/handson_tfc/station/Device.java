@@ -58,6 +58,13 @@ public final class Device {
         boolean test(Player player, BlockPos pos, BlockState state, BlockEntity blockEntity);
     }
 
+    /**
+     * Devices where TFC, without Shift, does nothing with an item in hand but put it in or open its own screen: the blast furnace,
+     * the charcoal forge, the crucible and the firebox. A firestarter lights them with Shift held, as in TFC. So the station opens
+     * with any item in hand, a tool too, not only with one its slots take.
+     */
+    private static final java.util.Set<String> ANY_ITEM = java.util.Set.of("blast_furnace", "charcoal_forge", "crucible", "firebox");
+
     private Device() {
     }
 
@@ -93,6 +100,11 @@ public final class Device {
                         return false;
                     }
                     ItemStack hand = player.getMainHandItem();
+                    if (ANY_ITEM.contains(name)) {
+                        // TFC has no use here for an item in hand but opening its screen (a firestarter lights it with Shift
+                        // held, which never opens the station): the station opens instead, whatever is in hand.
+                        return true;
+                    }
                     return hand.isEmpty() || (!Hands.isTool(hand) && takes((InventoryBlockEntity<?>) be, groups, hand));
                 });
         return builder.build();

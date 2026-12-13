@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.59 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- The blast furnace, charcoal forge, crucible and firebox open their hands-on view whatever is in hand, a firestarter too. Before, an item none of their places takes (a firestarter, ore at the blast furnace) fell through to TFC's own screen, which is all TFC does with it there. A firestarter still lights them as in TFC: hold Shift and use it.
+
 # Hands-On TerraFirmaCraft 1.0.58 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
