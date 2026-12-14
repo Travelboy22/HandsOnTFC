@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.68 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Knapping: the piece and the finished result are drawn over the world (NodeView.setOnTop). The block the player looked at to open knapping is the station's own block, which clear view never fades, so it could cover the lower part of the piece.
+
 # Hands-On TerraFirmaCraft 1.0.67 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

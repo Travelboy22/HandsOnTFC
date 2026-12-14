@@ -83,9 +83,15 @@ final class KnappingBehavior implements StationBehavior {
     @Override
     public void onSceneReady(StationView view) {
         Visual look = Visual.ofBlock(materialOf(view.heldStack()).defaultBlockState());
+        // Drawn over the world: the piece is held in front of the face, and the block the player looked at to open the station (the
+        // station's own block, which clear view never fades) could otherwise cover part of it.
         for (int i = 0; i < SQUARES; i++) {
-            view.node(CELL + i).ifPresent(node -> node.setVisual(look));
+            view.node(CELL + i).ifPresent(node -> {
+                node.setVisual(look);
+                node.setOnTop(true);
+            });
         }
+        view.node("result").ifPresent(node -> node.setOnTop(true));
         refresh(view);
     }
 
