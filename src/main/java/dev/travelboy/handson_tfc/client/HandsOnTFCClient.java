@@ -31,6 +31,7 @@ public final class HandsOnTFCClient {
         NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, event -> WorkedQuerns.nextFrame());
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre.class, KnappingBehavior::onMouse);
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonReleased.Pre.class, KnappingBehavior::onMouse);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post.class, KnappingBehavior::drawFlight);
         modBus.addListener(RegisterClientReloadListenersEvent.class,
                 event -> event.registerReloadListener((ResourceManagerReloadListener) manager -> {
                     WorkBarPainter.forget();

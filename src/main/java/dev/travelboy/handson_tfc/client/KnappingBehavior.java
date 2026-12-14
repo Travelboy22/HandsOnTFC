@@ -49,6 +49,19 @@ final class KnappingBehavior implements StationBehavior {
     private float lastZ = Float.NaN;
     /** The left button, as the game's screen saw it pressed and released (real clicks and scripted ones alike). */
     private static boolean buttonDown;
+    /**
+     * The taken piece in flight, drawn over the screen after it renders. Not a Diegesis overlay: an open overlay took the next click
+     * for itself, so the first knock on the fresh slab after taking a piece did nothing.
+     */
+    private static TakenFlight flight;
+
+    static void drawFlight(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post event) {
+        TakenFlight current = flight;
+        if (current != null && !current.render(event.getGuiGraphics())) {
+            flight = null;
+        }
+    }
+
     /** A taken piece comes onto the cursor where it was clicked; it is put away into the inventory from there. */
     private ItemStack carriedSeen = ItemStack.EMPTY;
 
@@ -161,7 +174,7 @@ final class KnappingBehavior implements StationBehavior {
             carriedSeen = carried;
             net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
             double scale = (double) mc.getWindow().getGuiScaledWidth() / mc.getWindow().getScreenWidth();
-            view.showOverlay(new TakenFlight(carried.copy(), (float) (mc.mouseHandler.xpos() * scale), (float) (mc.mouseHandler.ypos() * scale)));
+            flight = new TakenFlight(carried.copy(), (float) (mc.mouseHandler.xpos() * scale), (float) (mc.mouseHandler.ypos() * scale));
             view.putAwayCarried();
         } else if (carried.isEmpty()) {
             carriedSeen = ItemStack.EMPTY;
@@ -175,9 +188,9 @@ final class KnappingBehavior implements StationBehavior {
 
     /**
      * The taken piece flying from where it was clicked down to the item strip at the bottom of the screen, shrinking a little as it
-     * goes, the way a picked-up item flies into the inventory. Draws nothing once it has landed and never takes a click.
+     * goes, the way a picked-up item flies into the inventory. Gone once it has landed; it never takes a click.
      */
-    private static final class TakenFlight implements com.pockyl.diegesis.api.client.ScreenOverlay {
+    private static final class TakenFlight {
         private static final float SECONDS = 0.45F;
         private final ItemStack stack;
         private final float fromX;
@@ -190,11 +203,11 @@ final class KnappingBehavior implements StationBehavior {
             this.fromY = fromY;
         }
 
-        @Override
-        public void render(net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        /** Draws the piece where it is now; false once it has landed. */
+        boolean render(net.minecraft.client.gui.GuiGraphics graphics) {
             float t = (System.nanoTime() - start) / 1.0E9F / SECONDS;
             if (t >= 1.0F) {
-                return;
+                return false;
             }
             float ease = 1.0F - (1.0F - t) * (1.0F - t);
             float toX = graphics.guiWidth() / 2.0F;
@@ -208,16 +221,7 @@ final class KnappingBehavior implements StationBehavior {
             graphics.pose().scale(size, size, 1.0F);
             graphics.renderItem(stack, -8, -8);
             graphics.pose().popPose();
-        }
-
-        @Override
-        public boolean mouseClicked(double x, double y, int button) {
-            return false;
-        }
-
-        @Override
-        public boolean contains(double x, double y) {
-            return false;
+            return true;
         }
     }
 

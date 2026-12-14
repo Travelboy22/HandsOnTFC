@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "Knapping, held in front of the face. cell_0..24 are TFC's 5x5 squares, row by row (x fastest), each 2.2 px wide and drawn as the material's block by the behaviour, tilted 55 degrees about the grid's centre (8, 6, 8) so the far edge rises and the face looks toward the camera, which looks forward rather than down. Each square's collider is a thin tile on its top, one step (2.2 px) wide, flush with its neighbours, so picks never overlap. board is an empty node on the squares' top, tilted the same way: KnappingBehavior works out drags from the cursor on its plane. result lies flat on the same tilt to the right once the pattern matches a TFC recipe, facing the camera. gains are off: KnappingBehavior flies the taken piece from where it was clicked to the item strip itself.",
+  "$comment": "Knapping, held in front of the face. cell_0..24 are TFC's 5x5 squares, row by row (x fastest), each 2.2 px wide and drawn as the material's block by the behaviour, tilted 55 degrees about the grid's centre (8, 6, 8) so the far edge rises and the face looks toward the camera, which looks forward rather than down. Each square's collider is a thin tile on its top, one step (2.2 px) wide, flush with its neighbours, so picks never overlap. board is an empty node on the squares' top, tilted the same way: KnappingBehavior works out drags from the cursor on its plane. result lies flat on the same tilt to the right once the pattern matches a TFC recipe, facing the camera. gains are off: KnappingBehavior flies the taken piece from where it was clicked to the item strip itself. clear_view fades blocks between the camera and the piece: with the camera looking forward, a block beside the player would otherwise draw over it.",
   "camera": {
     "position": [
       8.0,
@@ -1009,5 +1009,8 @@
   },
   "gains": {
     "enabled": false
+  },
+  "clear_view": {
+    "blocks": true
   }
 }

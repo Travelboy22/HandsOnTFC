@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.67 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Knapping: the first click after taking a piece knocks a square of the fresh slab. The taken piece's flight was drawn as a Diegesis screen overlay, which stayed open (dimming the view) and took the next click for itself; it is now drawn from NeoForge's ScreenEvent.Render.Post and never takes a click.
+- Knapping: blocks between the camera and the piece fade out (clear_view blocks in knapping.json). Since the camera looks forward, a block beside the player could draw over the piece.
+
 # Hands-On TerraFirmaCraft 1.0.66 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
