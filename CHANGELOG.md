@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.70 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Knapping: the piece is held closer to the eye, under half a block away, so no block around the player can cut into it. The whole knapping layout (camera distance, squares, result) is drawn at 0.45 of its earlier size, so it looks the same on screen. In a modpack (Sodium, Iris) the drawing over the world from 1.0.68 did not hold once the camera settled, and the block looked at to open knapping, which clear view never fades, covered part of the piece.
+
 # Hands-On TerraFirmaCraft 1.0.69 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

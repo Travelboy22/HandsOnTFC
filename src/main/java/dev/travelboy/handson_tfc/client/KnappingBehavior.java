@@ -33,10 +33,11 @@ final class KnappingBehavior implements StationBehavior {
     private static final int SIDE = 5;
     /**
      * The grid as knapping.json lays it, on the tilted "board" node in the squares' top: the first square's centre from the grid's
-     * centre, and the step, in scene pixels.
+     * centre, and the step, in scene pixels (the layout is drawn at SIZE of its first size, see knapping.json).
      */
-    private static final float FIRST = 4.4F;
-    private static final float STEP = 2.2F;
+    private static final float SIZE = 0.45F;
+    private static final float FIRST = 4.4F * SIZE;
+    private static final float STEP = 2.2F * SIZE;
     private static final String BOARD = "board";
 
     /** Squares knocked off, not yet confirmed gone by the server; and whether a drag across the grid is under way. */
