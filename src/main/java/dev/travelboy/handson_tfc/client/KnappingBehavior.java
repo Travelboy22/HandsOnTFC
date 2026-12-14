@@ -41,6 +41,9 @@ final class KnappingBehavior implements StationBehavior {
     /** The piece the knocks belong to; a fresh one from the server starts with every square standing. */
     private int piece = -1;
     private boolean dragging;
+    /** Where the drag was on the grid's top last frame, to knock every square between there and here; NaN before the first. */
+    private float lastX = Float.NaN;
+    private float lastZ = Float.NaN;
     /** The left button, as the game's screen saw it pressed and released (real clicks and scripted ones alike). */
     private static boolean buttonDown;
 
@@ -100,6 +103,8 @@ final class KnappingBehavior implements StationBehavior {
                 return;
             }
             dragging = true;
+            lastX = Float.NaN;
+            lastZ = Float.NaN;
             knock(view, index);
         }
     }
@@ -111,13 +116,31 @@ final class KnappingBehavior implements StationBehavior {
         }
         if (!buttonDown && !view.isPointerHeld()) {
             dragging = false;
+            lastX = Float.NaN;
+            lastZ = Float.NaN;
             return;
         }
         view.cursorOn(TOP).ifPresent(point -> {
-            int index = cellAt(point.x(), point.z());
-            if (index >= 0) {
-                knock(view, index);
+            // A quick drag crosses several squares between two frames: walk the way in steps under half a square, so each one
+            // crossed is knocked (with its own sound), not only the one under the cursor now.
+            float x = point.x();
+            float z = point.z();
+            int steps = 1;
+            if (!Float.isNaN(lastX)) {
+                float distance = (float) Math.sqrt((x - lastX) * (x - lastX) + (z - lastZ) * (z - lastZ));
+                steps = Math.max(1, Math.min(50, (int) Math.ceil(distance / (STEP * 0.4F))));
             }
+            for (int i = 1; i <= steps; i++) {
+                float f = (float) i / steps;
+                float px = Float.isNaN(lastX) ? x : lastX + (x - lastX) * f;
+                float pz = Float.isNaN(lastZ) ? z : lastZ + (z - lastZ) * f;
+                int index = cellAt(px, pz);
+                if (index >= 0) {
+                    knock(view, index);
+                }
+            }
+            lastX = x;
+            lastZ = z;
         });
     }
 
@@ -146,7 +169,7 @@ final class KnappingBehavior implements StationBehavior {
         view.sendAction(KnappingStation.ACTION_KNOCK, data);
         String node = CELL + index;
         view.node(node).ifPresent(cell -> cell.setVisible(false));
-        KnappingType type = KnappingType.get(view.heldStack());
+        KnappingType type = typeOf(view);
         if (type != null) {
             view.playSound(type.clickSound().value(), node, 0.8F, 1.0F);
             if (type.spawnsParticles()) {
@@ -154,6 +177,22 @@ final class KnappingBehavior implements StationBehavior {
             }
         }
         view.playGesture("press");
+    }
+
+    /**
+     * The kind of knapping, for its sound and dust: the one the server names, as the held stack can be used up by TFC part way
+     * through a piece (its last rocks or clay go on the first knocks), which left the rest of the knocks silent.
+     */
+    private static KnappingType typeOf(StationView view) {
+        CompoundTag data = view.state().data();
+        if (data.contains(KnappingStation.TYPE_ID)) {
+            ResourceLocation id = ResourceLocation.tryParse(data.getString(KnappingStation.TYPE_ID));
+            KnappingType named = id == null ? null : KnappingType.MANAGER.get(id);
+            if (named != null) {
+                return named;
+            }
+        }
+        return KnappingType.get(view.heldStack());
     }
 
     private static boolean standing(StationView view, int index) {

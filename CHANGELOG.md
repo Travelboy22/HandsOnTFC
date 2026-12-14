@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.64 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Knapping: a taken piece leaves the result spot at once. The fresh slab came up, but the taken head kept floating beside it, because the station's result was only refreshed on the next knock.
+- Knapping: a quick drag knocks off every square it crosses, each with its own sound. The drag used to knock only the square under the cursor each frame, skipping the ones passed between two frames.
+- Knapping: the knock sound and dust come from the kind of knapping the server names, not from the stack in hand, so they keep playing after TFC uses up the last of the held rocks or clay.
+
 # Hands-On TerraFirmaCraft 1.0.63 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

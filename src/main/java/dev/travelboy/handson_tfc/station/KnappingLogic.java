@@ -99,6 +99,8 @@ final class KnappingLogic implements StationLogic {
         }
         // Straight into the inventory, not onto the cursor: a carried stack would keep the next knocks from landing on the slab.
         net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, taken);
+        // The taken piece must leave the result spot at once; nothing else refreshes it until the next knock.
+        updateOutputs(station);
         return ItemStack.EMPTY;
     }
 
