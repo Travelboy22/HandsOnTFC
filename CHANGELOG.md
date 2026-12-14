@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.65 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Knapping: the piece sits higher on the screen and closer, facing the camera almost flat-on, clear of the item strip. Only the scene's camera moved (knapping.json), so clicks and drags still land on the square under the cursor.
+
 # Hands-On TerraFirmaCraft 1.0.64 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

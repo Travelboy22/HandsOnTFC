@@ -1,16 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "Knapping, held in front of the face. cell_0..24 are TFC's 5x5 squares, row by row (x fastest), each 2.2 px wide and drawn as the material's block by the behaviour. Each square's collider is a thin tile on its top, one step (2.2 px) wide, flush with its neighbours, so picks never overlap; drags are worked out from the cursor on that top plane by KnappingBehavior. The camera looks down steeply so the grid faces the player. result floats to the right once the pattern matches a TFC recipe.",
+  "$comment": "Knapping, held in front of the face. cell_0..24 are TFC's 5x5 squares, row by row (x fastest), each 2.2 px wide and drawn as the material's block by the behaviour. Each square's collider is a thin tile on its top, one step (2.2 px) wide, flush with its neighbours, so picks never overlap; drags are worked out from the cursor on that top plane by KnappingBehavior. The camera looks down nearly straight so the grid faces the screen. result floats to the right once the pattern matches a TFC recipe.",
   "camera": {
     "position": [
       8,
-      22,
-      1.5
+      20,
+      6
     ],
     "target": [
       8,
       5,
-      9
+      6.6
     ],
     "held_from": "hand"
   },
