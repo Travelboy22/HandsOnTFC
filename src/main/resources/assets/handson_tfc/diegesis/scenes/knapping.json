@@ -1,16 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "Knapping, held in front of the face. cell_0..24 are TFC's 5x5 squares, row by row (x fastest), each 2.2 px wide and drawn as the material's block by the behaviour. Each square's collider is a thin tile on its top, one step (2.2 px) wide, flush with its neighbours, so picks never overlap; drags are worked out from the cursor on that top plane by KnappingBehavior. The camera looks down nearly straight so the grid faces the screen. result floats to the right once the pattern matches a TFC recipe.",
+  "$comment": "Knapping, held in front of the face. cell_0..24 are TFC's 5x5 squares, row by row (x fastest), each 2.2 px wide and drawn as the material's block by the behaviour, tilted 55 degrees about the grid's centre (8, 6, 8) so the far edge rises and the face looks toward the camera, which looks forward rather than down. Each square's collider is a thin tile on its top, one step (2.2 px) wide, flush with its neighbours, so picks never overlap. board is an empty node on the squares' top, tilted the same way: KnappingBehavior works out drags from the cursor on its plane. result lies flat on the same tilt to the right once the pattern matches a TFC recipe, facing the camera. gains are off: KnappingBehavior flies the taken piece from where it was clicked to the item strip itself.",
   "camera": {
     "position": [
-      8,
-      20,
-      6
+      8.0,
+      14.191,
+      -3.697
     ],
     "target": [
-      8,
-      5,
-      6.6
+      8.0,
+      5.505,
+      6.091
     ],
     "held_from": "hand"
   },
@@ -20,24 +20,17 @@
   },
   "nodes": [
     {
-      "id": "cell",
+      "id": "cell_0",
       "pos": [
         12.4,
-        6,
-        12.4
+        9.6043,
+        10.5237
       ],
-      "repeat": {
-        "count": [
-          5,
-          1,
-          5
-        ],
-        "step": [
-          -2.2,
-          0,
-          -2.2
-        ]
-      },
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
       "scale": [
         0.13,
         0.08,
@@ -65,17 +58,947 @@
       }
     },
     {
+      "id": "cell_1",
+      "pos": [
+        10.2,
+        9.6043,
+        10.5237
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_2",
+      "pos": [
+        8.0,
+        9.6043,
+        10.5237
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_3",
+      "pos": [
+        5.8,
+        9.6043,
+        10.5237
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_4",
+      "pos": [
+        3.6,
+        9.6043,
+        10.5237
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_5",
+      "pos": [
+        12.4,
+        7.8021,
+        9.2619
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_6",
+      "pos": [
+        10.2,
+        7.8021,
+        9.2619
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_7",
+      "pos": [
+        8.0,
+        7.8021,
+        9.2619
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_8",
+      "pos": [
+        5.8,
+        7.8021,
+        9.2619
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_9",
+      "pos": [
+        3.6,
+        7.8021,
+        9.2619
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_10",
+      "pos": [
+        12.4,
+        6.0,
+        8.0
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_11",
+      "pos": [
+        10.2,
+        6.0,
+        8.0
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_12",
+      "pos": [
+        8.0,
+        6.0,
+        8.0
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_13",
+      "pos": [
+        5.8,
+        6.0,
+        8.0
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_14",
+      "pos": [
+        3.6,
+        6.0,
+        8.0
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_15",
+      "pos": [
+        12.4,
+        4.1979,
+        6.7381
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_16",
+      "pos": [
+        10.2,
+        4.1979,
+        6.7381
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_17",
+      "pos": [
+        8.0,
+        4.1979,
+        6.7381
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_18",
+      "pos": [
+        5.8,
+        4.1979,
+        6.7381
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_19",
+      "pos": [
+        3.6,
+        4.1979,
+        6.7381
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_20",
+      "pos": [
+        12.4,
+        2.3957,
+        5.4763
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_21",
+      "pos": [
+        10.2,
+        2.3957,
+        5.4763
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_22",
+      "pos": [
+        8.0,
+        2.3957,
+        5.4763
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_23",
+      "pos": [
+        5.8,
+        2.3957,
+        5.4763
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "cell_24",
+      "pos": [
+        3.6,
+        2.3957,
+        5.4763
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ],
+      "scale": [
+        0.13,
+        0.08,
+        0.13
+      ],
+      "visual": {
+        "block": "minecraft:stone",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8.4615,
+          15.5,
+          -8.4615
+        ],
+        "to": [
+          8.4615,
+          16,
+          8.4615
+        ]
+      }
+    },
+    {
+      "id": "board",
+      "pos": [
+        8.0,
+        6.7342,
+        6.9515
+      ],
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ]
+    },
+    {
       "id": "result",
       "pos": [
-        2,
-        8,
-        8
+        -0.2,
+        7.2699,
+        7.0581
       ],
       "output": {
         "output": "result",
         "size": 4,
-        "display": "floating"
-      }
+        "display": "flat"
+      },
+      "rotation": [
+        -55.0,
+        0,
+        0
+      ]
     }
   ],
   "inventory_drawer": {
@@ -83,5 +1006,8 @@
     "style": "minimal",
     "always_open": true,
     "compact": true
+  },
+  "gains": {
+    "enabled": false
   }
 }

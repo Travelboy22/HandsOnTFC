@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.66 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Knapping: the camera looks forward instead of down, and the piece stands tilted 55 degrees toward it, in the same place on the screen. The scene's 25 squares are now laid out one by one on the tilt (knapping.json), with an empty "board" node on their top that drags are worked out on (StationView.pointerOn), so clicks and drags still land on the square under the cursor.
+- Knapping: the finished piece lies flat and still to the right of the slab, facing the camera, instead of floating like a dropped item.
+- Knapping: a taken piece flies into the inventory from where it was clicked. It comes onto the cursor and is put away at once (so knocks still land on the next slab), and the knapping scene turns off Diegesis's own gain flight, which always started from the middle of the screen.
+
 # Hands-On TerraFirmaCraft 1.0.65 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

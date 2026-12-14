@@ -31,10 +31,13 @@ final class KnappingBehavior implements StationBehavior {
     private static final String CELL = "cell_";
     private static final int SQUARES = 25;
     private static final int SIDE = 5;
-    /** The grid as knapping.json lays it, in scene pixels: the first square's centre, the step, the squares' top. */
-    private static final float FIRST = 12.4F;
+    /**
+     * The grid as knapping.json lays it, on the tilted "board" node in the squares' top: the first square's centre from the grid's
+     * centre, and the step, in scene pixels.
+     */
+    private static final float FIRST = 4.4F;
     private static final float STEP = 2.2F;
-    private static final float TOP = 6.0F + 16.0F * 0.08F;
+    private static final String BOARD = "board";
 
     /** Squares knocked off, not yet confirmed gone by the server; and whether a drag across the grid is under way. */
     private int knocked;
@@ -46,6 +49,8 @@ final class KnappingBehavior implements StationBehavior {
     private float lastZ = Float.NaN;
     /** The left button, as the game's screen saw it pressed and released (real clicks and scripted ones alike). */
     private static boolean buttonDown;
+    /** A taken piece comes onto the cursor where it was clicked; it is put away into the inventory from there. */
+    private ItemStack carriedSeen = ItemStack.EMPTY;
 
     static void onMouse(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
         if (event.getButton() == 0) {
@@ -111,6 +116,7 @@ final class KnappingBehavior implements StationBehavior {
 
     @Override
     public void frame(StationView view, float partialTick) {
+        putAwayTaken(view);
         if (!dragging) {
             return;
         }
@@ -120,7 +126,7 @@ final class KnappingBehavior implements StationBehavior {
             lastZ = Float.NaN;
             return;
         }
-        view.cursorOn(TOP).ifPresent(point -> {
+        view.pointerOn(BOARD, 0.0F).ifPresent(point -> {
             // A quick drag crosses several squares between two frames: walk the way in steps under half a square, so each one
             // crossed is knocked (with its own sound), not only the one under the cursor now.
             float x = point.x();
@@ -144,9 +150,75 @@ final class KnappingBehavior implements StationBehavior {
         });
     }
 
+    /**
+     * The knapping station has no place to set anything down, so whatever comes onto the cursor (the piece just taken from the
+     * result spot) flies into the inventory from where it was clicked, and the next knocks land on the fresh slab.
+     */
+    private void putAwayTaken(StationView view) {
+        net.minecraft.client.player.LocalPlayer player = net.minecraft.client.Minecraft.getInstance().player;
+        ItemStack carried = player == null ? ItemStack.EMPTY : player.containerMenu.getCarried();
+        if (!carried.isEmpty() && carried != carriedSeen) {
+            carriedSeen = carried;
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            double scale = (double) mc.getWindow().getGuiScaledWidth() / mc.getWindow().getScreenWidth();
+            view.showOverlay(new TakenFlight(carried.copy(), (float) (mc.mouseHandler.xpos() * scale), (float) (mc.mouseHandler.ypos() * scale)));
+            view.putAwayCarried();
+        } else if (carried.isEmpty()) {
+            carriedSeen = ItemStack.EMPTY;
+        }
+    }
+
     @Override
     public void onClose(StationView view) {
         dragging = false;
+    }
+
+    /**
+     * The taken piece flying from where it was clicked down to the item strip at the bottom of the screen, shrinking a little as it
+     * goes, the way a picked-up item flies into the inventory. Draws nothing once it has landed and never takes a click.
+     */
+    private static final class TakenFlight implements com.pockyl.diegesis.api.client.ScreenOverlay {
+        private static final float SECONDS = 0.45F;
+        private final ItemStack stack;
+        private final float fromX;
+        private final float fromY;
+        private final long start = System.nanoTime();
+
+        TakenFlight(ItemStack stack, float fromX, float fromY) {
+            this.stack = stack;
+            this.fromX = fromX;
+            this.fromY = fromY;
+        }
+
+        @Override
+        public void render(net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+            float t = (System.nanoTime() - start) / 1.0E9F / SECONDS;
+            if (t >= 1.0F) {
+                return;
+            }
+            float ease = 1.0F - (1.0F - t) * (1.0F - t);
+            float toX = graphics.guiWidth() / 2.0F;
+            float toY = graphics.guiHeight() - 12.0F;
+            float x = fromX + (toX - fromX) * ease;
+            // A slight arc upward first, as a thrown item rises before it falls.
+            float y = fromY + (toY - fromY) * ease - 18.0F * (float) Math.sin(Math.PI * t);
+            float size = 2.4F - 1.4F * ease;
+            graphics.pose().pushPose();
+            graphics.pose().translate(x, y, 400.0F);
+            graphics.pose().scale(size, size, 1.0F);
+            graphics.renderItem(stack, -8, -8);
+            graphics.pose().popPose();
+        }
+
+        @Override
+        public boolean mouseClicked(double x, double y, int button) {
+            return false;
+        }
+
+        @Override
+        public boolean contains(double x, double y) {
+            return false;
+        }
     }
 
     /** The square whose tile holds this point of the grid's top, or -1 off the grid. */

@@ -346,9 +346,9 @@ public class StationGameTests {
         ItemStack result = station.state.getOutput(KnappingStation.RESULT);
         check(h, result.is(item("tfc:stone/knife_head/igneous_intrusive")), "expected a knife head, got " + result);
         ItemStack taken = station.take(KnappingStation.RESULT);
-        // The head goes straight into the inventory, not onto the cursor, so the next piece can be knocked at once.
-        check(h, taken.isEmpty() && player.getInventory().countItem(item("tfc:stone/knife_head/igneous_intrusive")) > 0,
-                "knife head not in the inventory, took " + taken);
+        // The head comes onto the cursor where it was clicked (the client puts it away from there), and the result spot is empty.
+        check(h, taken.is(item("tfc:stone/knife_head/igneous_intrusive")), "took " + taken + " instead of the knife head");
+        check(h, station.state.getOutput(KnappingStation.RESULT).isEmpty(), "the taken head is still on the result spot");
         check(h, player.getMainHandItem().getCount() == 1, "TFC uses one rock per piece, hand has " + player.getMainHandItem());
         check(h, station.effects.contains(KnappingStation.EFFECT_KNOCK), "no knock effect");
         station.close();
