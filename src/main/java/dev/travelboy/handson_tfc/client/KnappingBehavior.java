@@ -135,6 +135,7 @@ final class KnappingBehavior implements StationBehavior {
 
     @Override
     public void frame(StationView view, float partialTick) {
+        keepOnTop(view);
         putAwayTaken(view);
         if (!dragging) {
             return;
@@ -167,6 +168,17 @@ final class KnappingBehavior implements StationBehavior {
             lastX = x;
             lastZ = z;
         });
+    }
+
+    /**
+     * Drawn over the world every frame, not only once at the start: in a modpack (Sodium, Iris) the piece opened with the looked-at
+     * block still over it until the first click, so the flag set when the scene was ready did not hold.
+     */
+    private static void keepOnTop(StationView view) {
+        for (int i = 0; i < SQUARES; i++) {
+            view.node(CELL + i).ifPresent(node -> node.setOnTop(true));
+        }
+        view.node("result").ifPresent(node -> node.setOnTop(true));
     }
 
     /**

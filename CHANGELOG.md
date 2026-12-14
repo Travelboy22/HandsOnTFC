@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.69 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Knapping: the piece is set to draw over the world every frame, not only when the scene is ready. In a modpack with Sodium and Iris the looked-at block still covered part of the piece until the first click.
+
 # Hands-On TerraFirmaCraft 1.0.68 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
