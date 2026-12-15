@@ -138,6 +138,7 @@ final class KnappingBehavior implements StationBehavior {
     public void frame(StationView view, float partialTick) {
         keepOnTop(view);
         putAwayTaken(view);
+        closeWhenUsedUp(view);
         if (!dragging) {
             return;
         }
@@ -169,6 +170,33 @@ final class KnappingBehavior implements StationBehavior {
             lastX = x;
             lastZ = z;
         });
+    }
+
+    /** When the station closes itself because the material ran out; 0 while there is a piece to work. */
+    private long closeAt;
+
+    /**
+     * With nothing left in the hand for a fresh piece, the server clears the pattern after the last result is taken (KnappingLogic).
+     * The view would stay open on nothing, so it closes as Escape does, once the taken piece has flown into the inventory.
+     */
+    private void closeWhenUsedUp(StationView view) {
+        CompoundTag data = view.state().data();
+        boolean usedUp = data.contains(KnappingStation.PATTERN) && data.getInt(KnappingStation.PATTERN) == 0
+                && view.state().getOutput(KnappingStation.RESULT).isEmpty();
+        if (!usedUp) {
+            closeAt = 0L;
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (closeAt == 0L) {
+            closeAt = now + 500L;
+        }
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        boolean carrying = mc.player != null && !mc.player.containerMenu.getCarried().isEmpty();
+        if (now >= closeAt && !carrying && mc.screen != null) {
+            closeAt = 0L;
+            mc.screen.onClose();
+        }
     }
 
     /**

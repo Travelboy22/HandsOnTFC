@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.71 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Knapping: when the last piece is taken and too little is left in the hand for another, the station closes by itself once the piece has flown into the inventory. It used to stay open on an empty view until Escape or E.
+
 # Hands-On TerraFirmaCraft 1.0.70 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
