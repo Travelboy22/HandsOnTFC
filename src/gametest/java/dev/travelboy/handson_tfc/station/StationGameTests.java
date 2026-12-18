@@ -39,6 +39,8 @@ import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.devices.BellowsBlock;
 import net.dries007.tfc.common.component.forge.ForgeRule;
 import net.dries007.tfc.common.component.forge.ForgeStep;
+import net.dries007.tfc.common.component.forge.ForgingBonus;
+import net.dries007.tfc.common.component.forge.ForgingBonusComponent;
 import net.dries007.tfc.common.component.forge.Forging;
 import net.dries007.tfc.common.component.forge.ForgingCapability;
 import net.dries007.tfc.common.component.heat.HeatCapability;
@@ -216,63 +218,6 @@ public class StationGameTests {
     // ---------- anvil ----------
 
     /** TFC's work, its target and its rules: the shortest blows that finish the plan, as a player reads them off the scale. */
-    private static List<ForgeStep> plan(int work, int target, List<ForgeRule> rules) {
-        List<ForgeStep> best = null;
-        for (ForgeStep third : ForgeStep.VALUES) {
-            for (ForgeStep second : ForgeStep.VALUES) {
-                for (ForgeStep last : ForgeStep.VALUES) {
-                    if (!rules.stream().allMatch(rule -> rule.matches(last, second, third))) {
-                        continue;
-                    }
-                    int before = target - third.step() - second.step() - last.step();
-                    if (before < 0 || before >= ForgeStep.LIMIT || before + third.step() < 0 || before + third.step() + second.step() < 0) {
-                        continue;
-                    }
-                    List<ForgeStep> path = path(work, before);
-                    if (path != null) {
-                        path.add(third);
-                        path.add(second);
-                        path.add(last);
-                        if (best == null || path.size() < best.size()) {
-                            best = path;
-                        }
-                    }
-                }
-            }
-        }
-        return best;
-    }
-
-    private static List<ForgeStep> path(int from, int to) {
-        ForgeStep[] via = new ForgeStep[ForgeStep.LIMIT];
-        int[] prev = new int[ForgeStep.LIMIT];
-        boolean[] seen = new boolean[ForgeStep.LIMIT];
-        ArrayDeque<Integer> queue = new ArrayDeque<>();
-        queue.add(from);
-        seen[from] = true;
-        while (!queue.isEmpty()) {
-            int at = queue.poll();
-            if (at == to) {
-                List<ForgeStep> steps = new ArrayList<>();
-                for (int p = to; p != from; p = prev[p]) {
-                    steps.add(via[p]);
-                }
-                Collections.reverse(steps);
-                return steps;
-            }
-            for (ForgeStep step : ForgeStep.VALUES) {
-                int next = at + step.step();
-                if (next >= 0 && next < ForgeStep.LIMIT && !seen[next]) {
-                    seen[next] = true;
-                    via[next] = step;
-                    prev[next] = at;
-                    queue.add(next);
-                }
-            }
-        }
-        return null;
-    }
-
     @GameTest(template = T, timeoutTicks = 200)
     public static void anvilForgesACopperSheetBlowByBlow(GameTestHelper h) {
         BlockPos pos = put(h, 4, 4, block("tfc:metal/anvil/copper").defaultBlockState());
@@ -288,17 +233,51 @@ public class StationGameTests {
         Forging forging = ForgingCapability.get(onAnvil);
         AnvilRecipe recipe = forging.getRecipe();
         check(h, recipe != null, "the plan from the book was not set");
-        List<ForgeStep> blows = plan(forging.work(), forging.target(), recipe.getRules());
-        check(h, blows != null, "no way to finish the plan");
-        for (ForgeStep step : blows) {
+        List<ForgeStep> blows = ForgePlanner.plan(forging.work(), forging.target(), recipe.getRules(), forging.lastSteps());
+        check(h, blows != null && !blows.isEmpty(), "no way to finish the plan");
+        check(h, "forge".equals(station.state.data().getString(AnvilStation.MODE)), "the station does not ask for a blow");
+        // The player only hammers: every well struck blow is TFC's next step toward the plan.
+        for (int i = 0; i < blows.size(); i++) {
             HeatCapability.setTemperature(station.item(AnvilStation.MAIN, 0), 1000);
-            station.action(AnvilStation.ACTION_STRIKE, data(AnvilStation.STEP, step.name().toLowerCase(Locale.ROOT)));
+            station.action(AnvilStation.ACTION_BLOW, score(1.0F));
         }
         ItemStack result = station.item(AnvilStation.MAIN, 0);
         check(h, result.is(item("tfc:metal/sheet/copper")), "expected a copper sheet after " + blows + ", got " + result);
         check(h, player.getMainHandItem().getDamageValue() > 0, "hammer not worn");
         check(h, station.effects.contains(AnvilStation.EFFECT_BLOW), "no blow effect for the players around");
         h.succeed();
+    }
+
+    @GameTest(template = T, timeoutTicks = 200)
+    public static void anvilBonusFollowsTheHammering(GameTestHelper h) {
+        check(h, forgeHead(h, 4, 1.0F) == ForgingBonus.PERFECT, "well struck blows did not give a perfect head");
+        check(h, forgeHead(h, 8, 0.2F) == ForgingBonus.NONE, "poorly struck blows gave a bonus");
+        h.succeed();
+    }
+
+    /** A copper pickaxe head forged with every blow scored {@code score}; its forging bonus (tools take one, sheets do not). */
+    private static ForgingBonus forgeHead(GameTestHelper h, int x, float score) {
+        BlockPos pos = put(h, x, 4, block("tfc:metal/anvil/copper").defaultBlockState());
+        ServerPlayer player = player(h, pos);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack("tfc:metal/hammer/copper", 1));
+        FakeStation station = FakeStation.block(AnvilStation.TYPE, h.getLevel(), pos, player);
+        ItemStack piece = stack("tfc:metal/ingot/copper", 1);
+        HeatCapability.setTemperature(piece, 1000);
+        check(h, station.place(AnvilStation.MAIN, 0, piece), "piece refused on the anvil");
+        station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/metal/pickaxe_head/copper"));
+        for (int i = 0; i < 40 && !station.item(AnvilStation.MAIN, 0).is(item("tfc:metal/pickaxe_head/copper")); i++) {
+            HeatCapability.setTemperature(station.item(AnvilStation.MAIN, 0), 1000);
+            station.action(AnvilStation.ACTION_BLOW, score(score));
+        }
+        ItemStack result = station.item(AnvilStation.MAIN, 0);
+        check(h, result.is(item("tfc:metal/pickaxe_head/copper")), "blows did not finish the head, got " + result);
+        return ForgingBonusComponent.get(result);
+    }
+
+    private static CompoundTag score(float score) {
+        CompoundTag tag = new CompoundTag();
+        tag.putFloat(AnvilStation.SCORE, score);
+        return tag;
     }
 
     @GameTest(template = T)
@@ -315,7 +294,10 @@ public class StationGameTests {
         check(h, station.place(AnvilStation.SECOND, 0, second), "second ingot refused");
         check(h, station.place(AnvilStation.FLUX, 0, stack("tfc:powder/flux", 2)), "flux refused");
         check(h, !station.place(AnvilStation.HAMMER, 0, stack("minecraft:stick", 1)), "a stick went into the hammer slot");
-        station.action(AnvilStation.ACTION_WELD, new CompoundTag());
+        check(h, "weld".equals(station.state.data().getString(AnvilStation.MODE)), "the station does not ask for a weld");
+        station.action(AnvilStation.ACTION_BLOW, score(1.0F));
+        check(h, station.item(AnvilStation.MAIN, 0).is(item("tfc:metal/ingot/copper")), "welded after one blow (it takes two)");
+        station.action(AnvilStation.ACTION_BLOW, score(1.0F));
         check(h, station.item(AnvilStation.MAIN, 0).is(item("tfc:metal/double_ingot/copper")), "no double ingot: " + station.item(AnvilStation.MAIN, 0));
         check(h, station.item(AnvilStation.SECOND, 0).isEmpty(), "second ingot left");
         check(h, station.item(AnvilStation.FLUX, 0).getCount() == 1, "flux not used");

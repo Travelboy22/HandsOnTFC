@@ -1,3 +1,22 @@
+# Hands-On TerraFirmaCraft 1.0.72 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- The anvil (metal and stone) is now the hammer anvil, after the smithing of Kingdom Come: Deliverance II. Lay the hot piece on the anvil and pick the plan in the book. A glowing spot on the piece shows where to strike next and how hard: a small pale glint for a light blow, an orange glow for medium, a large red glow for heavy. Over the piece the mouse becomes a hammer and the view leans after it; hold the button to raise the hammer (an arc fills through light, medium and heavy) and release to strike. The piece changes shape with every blow (the ingot shrinks away as the finished item grows in).
+- Every blow is one of TFC's forging steps, worked out by the new ForgePlanner (a search over the work and the last three steps, so the plan's rules are met and steps already struck count) and applied with TFC's own AnvilBlockEntity.work: TFC's heat check, hammer wear and finishing all stay. The player never picks draw, punch, bend, upset or shrink.
+- Each blow is scored on how close it lands to the spot and whether its strength matches (0 to 1). When TFC finishes a piece whose recipe takes a forging bonus, the average replaces TFC's step-count bonus: 0.9 and up perfectly forged, 0.75 expertly, 0.55 well, 0.35 modestly, below that none.
+- Welding: with two pieces and flux on the anvil, the spot moves to the second piece and two blows weld them (TFC's own weld).
+- New station actions and data: action "blow" (score) replaces "strike" and "weld"; the station shares mode (forge, weld or none), strength, spot, done and left.
+- TFC's renderer leaves the piece out while it is being hammered (AnvilHammerMixin, ordinal 1), so the station can draw it changing shape.
+
+## Known
+
+- TFC grants its "Perfectly Forged" advancement as it finishes a piece, before the hammering's bonus replaces its own; the item itself carries the hammering's bonus.
+
+## Kept
+
+- The first anvil (TFC's eight technique buttons, the work bar, the rules, the weld button) is not deleted: it is in archive/anvil-classic in the repository, with a README on restoring it, and tagged anvil-classic in git. It is not built into the mod.
+
 # Hands-On TerraFirmaCraft 1.0.71 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

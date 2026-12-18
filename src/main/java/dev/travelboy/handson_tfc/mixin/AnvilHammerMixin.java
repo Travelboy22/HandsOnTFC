@@ -54,6 +54,24 @@ public abstract class AnvilHammerMixin {
         pose.popPose();
     }
 
+    /**
+     * The piece (TFC's main input). While the hammer anvil is working it, the station draws it changing shape blow by blow, so
+     * TFC leaves it out (see WorkedAnvils).
+     */
+    @WrapOperation(
+            method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            at = @At(value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V",
+                    ordinal = 1),
+            require = 0)
+    private void handson_tfc$leavePieceToStation(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
+            PoseStack pose, MultiBufferSource buffers, Level level, int seed, Operation<Void> original, AnvilBlockEntity anvil, float partialTick,
+            PoseStack poseArg, MultiBufferSource buffersArg, int lightArg, int overlayArg) {
+        if (!dev.travelboy.handson_tfc.client.WorkedAnvils.isWorked(anvil.getBlockPos())) {
+            original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
+        }
+    }
+
     /** The flux, toward the horn by about a pixel (in TFC's flux frame, scaled 0.6), off the ingots. */
     @WrapOperation(
             method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",

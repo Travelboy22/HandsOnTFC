@@ -1,19 +1,19 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "A TFC anvil seen from its side (the +x side; hardy prongs at z 13..16 on the left, horn at z 0..5 on the right). The face is x 5.5..10.5, z 5..13 at 11 px. TFC's own renderer draws what lies on the face, glowing with its heat: the hammer, the flux, the piece, the second piece; the slots are hidden pads over those places. Near the player lie TFC's eight technique buttons as its own screen lays them out, two rows of four (light, medium, punch, bend over hard, draw, upset, shrink), each drawn with TFC's button and icon. Floating between them and the anvil, tilted to the player, is TFC's work bar (work_card), drawn by WorkBarPainter straight from TFC's anvil texture exactly as TFC's screen draws it. Just above it, in its tilted plane, the plan's three rules (rules) show TFC's icon for each on a green (met) or red button. The buttons and rules are drawn by TfcButtonPainter from TFC's own anvil texture (as shipped in TFC), the bar by WorkBarPainter from the texture in use. weld is TFC's weld button, drawn by WeldButtonPainter, on the tip of the horn (the right end).",
+  "$comment": "A TFC anvil seen from above and in front, as the smith stands at it (the +x side; hardy prongs at z 13..16 on the left, horn at z 0..5 on the right). The face is x 5.5..10.5, z 5..13 at 11.1 px. TFC's own renderer draws what lies on the face (hammer, flux, second piece); the slots are hidden pads over those places. While a piece is being hammered, TFC leaves the piece itself to the station: piece_from (what it was) shrinks away and piece_to (what it becomes) grows in, blow by blow (AnvilBehavior sets their items). spot is the glowing place to strike next, its colour and size telling the blow asked for (drawn by HotSpotPainter, moved by AnvilBehavior); the hammer follows the mouse as a cursor. hammer_blow is the hammer that comes down on each blow. The plan book lies beside the anvil; the paper opens TFC's screen. The first, button anvil is kept in archive/anvil-classic.",
   "idle_visible": false,
   "camera": {
     "position": [
-      36,
-      40,
-      8.5
+      17.5,
+      24.6,
+      11.3
     ],
     "target": [
-      15,
-      1,
-      8.5
+      8,
+      10.5,
+      11.0
     ],
-    "fov": 44
+    "fov": 50
   },
   "interface": {
     "hover_outline": true,
@@ -161,240 +161,6 @@
       ]
     },
     {
-      "id": "hit_light",
-      "pos": [
-        20.9,
-        0.05,
-        14.4
-      ],
-      "collider": {
-        "from": [
-          -1.7,
-          0,
-          -1.7
-        ],
-        "to": [
-          1.7,
-          0.6,
-          1.7
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.hit_light",
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    {
-      "id": "hit_medium",
-      "pos": [
-        20.9,
-        0.05,
-        10.6
-      ],
-      "collider": {
-        "from": [
-          -1.7,
-          0,
-          -1.7
-        ],
-        "to": [
-          1.7,
-          0.6,
-          1.7
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.hit_medium",
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    {
-      "id": "punch",
-      "pos": [
-        20.9,
-        0.05,
-        6.8
-      ],
-      "collider": {
-        "from": [
-          -1.7,
-          0,
-          -1.7
-        ],
-        "to": [
-          1.7,
-          0.6,
-          1.7
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.punch",
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    {
-      "id": "bend",
-      "pos": [
-        20.9,
-        0.05,
-        3.0
-      ],
-      "collider": {
-        "from": [
-          -1.7,
-          0,
-          -1.7
-        ],
-        "to": [
-          1.7,
-          0.6,
-          1.7
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.bend",
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    {
-      "id": "hit_hard",
-      "pos": [
-        24.3,
-        0.05,
-        14.4
-      ],
-      "collider": {
-        "from": [
-          -1.7,
-          0,
-          -1.7
-        ],
-        "to": [
-          1.7,
-          0.6,
-          1.7
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.hit_hard",
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    {
-      "id": "draw",
-      "pos": [
-        24.3,
-        0.05,
-        10.6
-      ],
-      "collider": {
-        "from": [
-          -1.7,
-          0,
-          -1.7
-        ],
-        "to": [
-          1.7,
-          0.6,
-          1.7
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.draw",
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    {
-      "id": "upset",
-      "pos": [
-        24.3,
-        0.05,
-        6.8
-      ],
-      "collider": {
-        "from": [
-          -1.7,
-          0,
-          -1.7
-        ],
-        "to": [
-          1.7,
-          0.6,
-          1.7
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.upset",
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    {
-      "id": "shrink",
-      "pos": [
-        24.3,
-        0.05,
-        3.0
-      ],
-      "collider": {
-        "from": [
-          -1.7,
-          0,
-          -1.7
-        ],
-        "to": [
-          1.7,
-          0.6,
-          1.7
-        ]
-      },
-      "tooltip": "tfc.enum.forgestep.shrink",
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    {
-      "id": "weld",
-      "pos": [
-        8,
-        10.7,
-        1.6
-      ],
-      "collider": {
-        "from": [
-          -1.7,
-          -0.2,
-          -1.7
-        ],
-        "to": [
-          1.7,
-          0.6,
-          1.7
-        ]
-      },
-      "tooltip": "handson_tfc.anvil.weld",
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    {
       "id": "hammer_blow",
       "pos": [
         8,
@@ -414,103 +180,15 @@
       }
     },
     {
-      "id": "work_card",
-      "pos": [
-        20.4,
-        8.0,
-        8.5
-      ],
-      "rotation": [
-        -62,
-        90,
-        0
-      ]
-    },
-    {
-      "id": "rules",
-      "pos": [
-        15.9,
-        9.85,
-        8.5
-      ],
-      "rotation": [
-        0,
-        180,
-        22.2
-      ],
-      "children": [
-        {
-          "id": "rule_0",
-          "pos": [
-            0,
-            0,
-            -4.4
-          ],
-          "collider": {
-            "from": [
-              -2.2,
-              -0.2,
-              -2.0
-            ],
-            "to": [
-              2.2,
-              0.6,
-              2.0
-            ]
-          }
-        },
-        {
-          "id": "rule_1",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "collider": {
-            "from": [
-              -2.2,
-              -0.2,
-              -2.0
-            ],
-            "to": [
-              2.2,
-              0.6,
-              2.0
-            ]
-          }
-        },
-        {
-          "id": "rule_2",
-          "pos": [
-            0,
-            0,
-            4.4
-          ],
-          "collider": {
-            "from": [
-              -2.2,
-              -0.2,
-              -2.0
-            ],
-            "to": [
-              2.2,
-              0.6,
-              2.0
-            ]
-          }
-        }
-      ]
-    },
-    {
       "id": "book_open",
       "pos": [
-        15,
-        9,
-        27
+        6,
+        4,
+        36
       ],
       "rotation": [
-        -46,
-        -70,
+        -50,
+        -80,
         0
       ],
       "scale": 1.25,
@@ -562,6 +240,64 @@
         ]
       },
       "tooltip": "handson_tfc.tfc_screen"
+    },
+    {
+      "id": "piece_from",
+      "pos": [
+        8,
+        11.35,
+        11.5
+      ],
+      "rotation": [
+        -90,
+        90,
+        0
+      ],
+      "scale": 0.6,
+      "hidden": true,
+      "pickable": false,
+      "visual": {
+        "item": "tfc:metal/ingot/copper",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "id": "piece_to",
+      "pos": [
+        8,
+        11.35,
+        11.5
+      ],
+      "rotation": [
+        -90,
+        90,
+        0
+      ],
+      "scale": 0.6,
+      "hidden": true,
+      "pickable": false,
+      "visual": {
+        "item": "tfc:metal/sheet/copper",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "id": "spot",
+      "pos": [
+        8,
+        11.55,
+        11.5
+      ],
+      "hidden": true,
+      "pickable": false
     }
   ],
   "inventory_drawer": {

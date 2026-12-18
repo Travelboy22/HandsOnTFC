@@ -18,9 +18,11 @@ import dev.travelboy.handson_tfc.HandsOnTFC;
 
 /**
  * Every TFC anvil: {@link #TYPE} the metal ones, {@link #ROCK_TYPE} the stone ones (a plain block of rock, whose items TFC lays
- * higher, so it has a scene of its own). Both work alike. The piece lies on the face and the hammer comes down where the player clicks: each place on
- * the anvil is one of TFC's eight forging techniques, and each blow is TFC's own {@code work} with its rules, heat and wear. Two
- * pieces and flux weld with a blow on the second piece; the plan is picked in the book beside the anvil.
+ * higher, so it has a scene of its own). Both work alike: the hammer anvil. The hot piece lies on the face; a glowing spot on it
+ * shows where to strike next and how hard (light, medium or heavy), and the player aims the hammer and strikes. Every blow is one
+ * of TFC's own forging steps, worked out by {@link ForgePlanner} so the plan's rules are met, with TFC's heat and hammer wear; how
+ * well the blows were aimed and judged decides TFC's forging bonus. Two pieces and flux weld in two blows. The plan is picked in
+ * the book beside the anvil. The first, button anvil is kept in archive/anvil-classic.
  */
 public final class AnvilStation {
     public static final ResourceLocation ID = HandsOnTFC.id("anvil");
@@ -29,13 +31,24 @@ public final class AnvilStation {
     public static final String SECOND = "second";
     public static final String HAMMER = "hammer";
     public static final String FLUX = "flux";
-    /** Custom actions: a blow of technique {@link #STEP} (a {@code ForgeStep} name), a weld, a plan by {@link #RECIPE} id. */
-    public static final String ACTION_STRIKE = "strike";
-    public static final String ACTION_WELD = "weld";
+    /** Custom actions: a blow, with how well it was struck ({@link #SCORE}, 0 to 1); a plan by {@link #RECIPE} id. */
+    public static final String ACTION_BLOW = "blow";
     public static final String ACTION_PLAN = "plan";
-    public static final String STEP = "step";
+    public static final String SCORE = "score";
     public static final String RECIPE = "recipe";
-    /** Effect for everyone around: a blow landed on node {@code node}. */
+    /**
+     * What the station shares for the next blow (station data): {@link #MODE} is "forge", "weld" or "" (nothing to hammer);
+     * {@link #STRENGTH} the blow asked for (1 light, 2 medium, 3 heavy); {@link #SPOT} which place on the piece to strike;
+     * {@link #DONE} and {@link #LEFT} the blows struck and still to come, for the piece's change of shape.
+     */
+    public static final String MODE = "mode";
+    public static final String STRENGTH = "strength";
+    public static final String SPOT = "spot";
+    public static final String DONE = "done";
+    public static final String LEFT = "left";
+    public static final String MODE_FORGE = "forge";
+    public static final String MODE_WELD = "weld";
+    /** Effect for everyone around: a blow landed, with how well (0 to 100) as the node name. */
     public static final ResourceLocation EFFECT_BLOW = HandsOnTFC.id("anvil_blow");
 
     public static final StationType TYPE = build(ID, false);

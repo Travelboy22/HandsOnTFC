@@ -1,119 +1,99 @@
 package dev.travelboy.handson_tfc.client;
 
-import java.util.List;
-import java.util.Locale;
-
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.lwjgl.glfw.GLFW;
 
+import com.pockyl.diegesis.api.client.DiegesisParticles;
 import com.pockyl.diegesis.api.client.StationBehavior;
 import com.pockyl.diegesis.api.client.StationView;
-import com.pockyl.diegesis.api.event.SceneEvent;
+import com.pockyl.diegesis.api.scene.Visual;
 import com.pockyl.diegesis.api.state.SlotRef;
 import com.pockyl.diegesis.api.state.StationState;
-import net.dries007.tfc.common.blockentities.AnvilBlockEntity;
-import net.dries007.tfc.common.component.forge.ForgeRule;
-import net.dries007.tfc.common.component.forge.ForgeStep;
 import net.dries007.tfc.common.component.forge.Forging;
 import net.dries007.tfc.common.component.forge.ForgingCapability;
+import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 import dev.travelboy.handson_tfc.station.AnvilStation;
 
 /**
- * The hand at the anvil. Each of TFC's eight techniques is a button in front of the anvil (a node named after the step, drawn with
- * TFC's own button and icon by {@link TfcButtonPainter}); a click brings the hammer down on the piece and asks the server for that blow. Floating between the
- * buttons and the anvil is TFC's own work bar ({@link WorkBarPainter}), and over it the plan's rules as TFC draws them ({@link RulePainter}).
+ * The hammer anvil. The hot piece lies on the face; a glowing spot on it (HotSpotPainter) shows where the next blow goes and how
+ * hard: a small pale glint for light, orange for medium, a large red glow for heavy. Over the piece the mouse becomes a hammer,
+ * and the view leans a little after it. Hold the button to raise the hammer (an arc beside it fills through light, medium and
+ * heavy), release to strike. Each blow is scored on how close it lands to the spot and whether its strength matches, and sent to
+ * the server, which applies TFC's next forging step (AnvilLogic). The piece changes shape with every blow: what it was shrinks
+ * away while what it becomes grows in. With two pieces and flux on the anvil, two blows weld them.
  */
 final class AnvilBehavior implements StationBehavior {
-    /** TFC's work bar card: one pixel of TFC's screen in scene pixels (its 168 pixel strip 24 scene pixels wide). */
-    private static final float SCREEN_PIXEL = 24.0F / 168.0F;
-    private static final String WORK_CARD = "work_card";
+    private static final String MAIN = AnvilStation.MAIN;
+    private static final String SPOT = "spot";
+    private static final String FROM = "piece_from";
+    private static final String TO = "piece_to";
     private static final String HAMMER_HEAD = "hammer_blow";
-    private static final String RULE = "rule_";
-    private static final String WELD = "weld";
-    private final RulePainter[] rulePainters = new RulePainter[3];
+    /** The places on the piece a blow may be asked for, from the piece's centre in scene pixels (x across, z along the face). */
+    private static final float[][] SPOTS = {{0.0F, 0.0F}, {-0.9F, 0.6F}, {0.9F, -0.5F}, {-0.6F, -0.8F}, {0.7F, 0.8F}, {0.0F, -1.1F}, {0.0F, 1.0F}};
+    /** Seconds the button is held: below the first, a light blow; below the second, medium; beyond, heavy. */
+    private static final float MEDIUM_HOLD = 0.25F;
+    private static final float HEAVY_HOLD = 0.6F;
+    private static final float FULL_HOLD = 0.9F;
+    /** How far from the spot a blow still counts as on it, and where it stops counting at all, in scene pixels. */
+    private static final float ON_SPOT = 0.5F;
+    private static final float OFF_SPOT = 2.0F;
+    /** The piece's size on the face, as the scene lays it. */
+    private static final float PIECE_SCALE = 0.6F;
+    /** How far the view leans toward the hammer, at most, in scene pixels. */
+    private static final float LEAN = 1.2F;
 
+    /** The station being hammered at, for the mouse and screen events (one at a time). */
+    private static AnvilBehavior active;
+
+    private final HotSpotPainter spotPainter = new HotSpotPainter();
+    private StationView view;
+    private String mode = "";
+    private boolean cold;
+    private int strength;
+    private int spot;
+    private float progress;
+    private Vector3f spotAt = new Vector3f();
+    private Vector3f faceCentre = new Vector3f();
+    /** Where the spot and the hammer sit in the scene before they are moved (moveTo takes offsets from there). */
+    private Vector3f spotBase = new Vector3f();
+    private Vector3f hammerBase = new Vector3f();
+    /** The scene point under the mouse on the face, or null off the piece. */
+    private Vector3f aim;
+    private long chargeStart = -1L;
+    private float leanX;
+    private float leanZ;
     private float blowTime = -1.0F;
-    private final WorkBarPainter bar = new WorkBarPainter(SCREEN_PIXEL);
-    private final WeldButtonPainter weld = new WeldButtonPainter();
+    private boolean cursorHidden;
 
     AnvilBehavior(StationView view) {
-    }
-
-    @Override
-    public void onEvent(StationView view, SceneEvent event) {
-        if (!(event instanceof SceneEvent.Click click) || click.button() != 0) {
-            return;
-        }
-        String node = click.node();
-        if (WELD.equals(node)) {
-            view.sendAction(AnvilStation.ACTION_WELD, new CompoundTag());
-            blow(view, AnvilStation.SECOND);
-            return;
-        }
-        for (ForgeStep step : ForgeStep.VALUES) {
-            String name = step.name().toLowerCase(Locale.ROOT);
-            if (name.equals(node)) {
-                CompoundTag data = new CompoundTag();
-                data.putString(AnvilStation.STEP, name);
-                view.sendAction(AnvilStation.ACTION_STRIKE, data);
-                blow(view, AnvilStation.MAIN);
-                return;
-            }
-        }
-    }
-
-    /** The hammer comes down on the piece (or the weld) and lifts again. */
-    private void blow(StationView view, String target) {
-        view.playGesture("hammer");
-        view.node(target).ifPresent(zone -> view.node(HAMMER_HEAD).ifPresent(hammer -> {
-            var at = zone.scenePosition();
-            hammer.setVisible(true);
-            hammer.moveTo(at.x(), at.y() + 6.0F, at.z(), 0.0F);
-            hammer.moveTo(at.x(), at.y() + 0.5F, at.z(), 0.08F);
-        }));
-        blowTime = view.age();
-    }
-
-    @Override
-    public void tick(StationView view) {
-        weld.show(view.level().getBlockEntity(view.pos()) instanceof AnvilBlockEntity anvil && anvil.canWeldNow());
-    }
-
-    @Override
-    public void frame(StationView view, float deltaSeconds) {
-        if (blowTime >= 0.0F && view.age() - blowTime > 0.25F) {
-            view.node(HAMMER_HEAD).ifPresent(hammer -> hammer.setVisible(false));
-            blowTime = -1.0F;
-        }
+        this.view = view;
     }
 
     @Override
     public void onSceneReady(StationView view) {
-        view.node(WORK_CARD).ifPresent(card -> card.setPainter(bar));
-        view.node(WELD).ifPresent(button -> button.setPainter(weld));
-        for (ForgeStep step : ForgeStep.VALUES) {
-            view.node(step.name().toLowerCase(Locale.ROOT)).ifPresent(button ->
-                    button.setPainter(new TfcButtonPainter(step.buttonX(), step.buttonY(), step.iconX(), step.iconY())));
-        }
+        this.view = view;
+        view.node(SPOT).ifPresent(node -> node.setPainter(spotPainter));
+        view.node(MAIN).ifPresent(node -> faceCentre = new Vector3f(node.scenePosition()));
+        view.node(SPOT).ifPresent(node -> spotBase = new Vector3f(node.scenePosition()));
+        view.node(HAMMER_HEAD).ifPresent(node -> hammerBase = new Vector3f(node.scenePosition()));
         // Where each item goes: TFC's faint slot pictures, from its screen (the slots at 22,76 22,20 138,76 and 22,38).
         hint(view, AnvilStation.MAIN, 22, 76);
         hint(view, AnvilStation.SECOND, 22, 20);
         hint(view, "hammer", 138, 76);
         hint(view, "flux", 22, 38);
-        for (int i = 0; i < 3; i++) {
-            rulePainters[i] = new RulePainter();
-            final RulePainter painter = rulePainters[i];
-            view.node(RULE + i).ifPresent(button -> button.setPainter(painter));
-        }
-        refresh(view);
-    }
-
-    @Override
-    public void onStateChanged(StationView view, StationState.Changes changes) {
         refresh(view);
     }
 
@@ -121,41 +101,257 @@ final class AnvilBehavior implements StationBehavior {
         view.node(slot + "_hint").ifPresent(node -> node.setPainter(new SlotHintPainter(u, v)));
     }
 
-    /** Moves the pegs and colours the rule marks from the forging data TFC keeps on the piece itself. */
+    @Override
+    public void onStateChanged(StationView view, StationState.Changes changes) {
+        refresh(view);
+    }
+
+    private int ticks;
+
+    /** The piece cools without any change to the station: look again every half second. */
+    @Override
+    public void tick(StationView view) {
+        if (++ticks % 10 == 0) {
+            refresh(view);
+        }
+    }
+
+    /** Reads what to strike next from the station's data, and lays out the spot and the changing piece. */
     private void refresh(StationView view) {
-        ItemStack piece = view.state().getItem(SlotRef.of(AnvilStation.MAIN, 0));
-        ItemStack second = view.state().getItem(SlotRef.of(AnvilStation.SECOND, 0));
-        // A slot's picture shows only while the slot is empty.
+        CompoundTag data = view.state().data();
+        mode = data.getString(AnvilStation.MODE);
+        ItemStack onFace = view.state().getItem(SlotRef.of(MAIN, 0));
+        // A piece cooled below working heat is not hammered: no spot, no hammer, and it can be taken back to the forge.
+        cold = AnvilStation.MODE_FORGE.equals(mode) && !onFace.isEmpty() && HeatCapability.get(onFace) != null
+                && !HeatCapability.get(onFace).canWork();
+        if (cold) {
+            mode = "";
+        }
+        strength = data.getInt(AnvilStation.STRENGTH);
+        spot = data.getInt(AnvilStation.SPOT);
+        int done = data.getInt(AnvilStation.DONE);
+        int left = data.getInt(AnvilStation.LEFT);
+        progress = done + left == 0 ? 0.0F : (float) done / (done + left);
+
         for (String slot : new String[] {AnvilStation.MAIN, AnvilStation.SECOND, "hammer", "flux"}) {
             boolean empty = view.state().getItem(SlotRef.of(slot, 0)).isEmpty();
             view.node(slot + "_hint").ifPresent(node -> node.setVisible(empty));
         }
+
+        ItemStack piece = view.state().getItem(SlotRef.of(MAIN, 0));
         Forging forging = piece.isEmpty() ? null : ForgingCapability.get(piece);
         AnvilRecipe recipe = forging == null ? null : forging.getRecipe();
-        bar.show(forging != null && recipe != null, forging == null ? 0 : forging.work(), forging == null ? 0 : forging.target());
-        List<ForgeRule> rules = recipe == null ? List.of() : recipe.getRules();
-        for (int i = 0; i < 3; i++) {
-            final int index = i;
-            view.node(RULE + i).ifPresent(button -> {
-                if (index < rules.size()) {
-                    ForgeRule rule = rules.get(index);
-                    boolean met = forging.matches(rule);
-                    rulePainters[index].show(rule, met);
-                    button.setVisible(true);
-                    button.setTooltip(rule.getDescriptionId());
-                } else {
-                    button.setVisible(false);
-                }
-            });
-        }
-        view.node(AnvilStation.MAIN).ifPresent(node -> node.setTooltip(piece.isEmpty()
+        // While the hot piece is hammered it is not picked up (and shows no item tooltip over the spot).
+        view.node(MAIN).ifPresent(node -> node.setEnabled(!AnvilStation.MODE_FORGE.equals(mode)));
+        view.node(MAIN).ifPresent(node -> node.setTooltip(piece.isEmpty()
                 ? Component.translatable("handson_tfc.anvil.place_main")
+                : cold
+                ? Component.translatable("handson_tfc.anvil.too_cold")
                 : recipe == null
                 ? Component.translatable("handson_tfc.anvil.no_plan")
                 : Component.translatable("handson_tfc.anvil.plan", recipe.getResultItem(view.level().registryAccess()).getHoverName())));
+
+        // The spot: on the piece while forging, on the second piece while welding.
+        Vector3fc base = faceCentre;
+        if (AnvilStation.MODE_WELD.equals(mode)) {
+            base = view.node(AnvilStation.SECOND).map(node -> (Vector3fc) new Vector3f(node.scenePosition())).orElse(faceCentre);
+        }
+        float[] offset = SPOTS[Math.floorMod(spot, SPOTS.length)];
+        spotAt = new Vector3f(base.x() + offset[0], base.y(), base.z() + offset[1]);
+        spotPainter.show(mode.isEmpty() ? 0 : strength);
+        view.node(SPOT).ifPresent(node -> {
+            node.setVisible(!mode.isEmpty());
+            node.moveTo(spotAt.x() - spotBase.x(), spotAt.y() - faceCentre.y(), spotAt.z() - spotBase.z(), 0.08F);
+        });
+
+        // The piece changing shape: what it was shrinks away, what it becomes grows in.
+        boolean forging_ = AnvilStation.MODE_FORGE.equals(mode) && recipe != null;
+        Item fromItem = piece.isEmpty() ? Items.AIR : piece.getItem();
+        Item toItem = recipe == null ? Items.AIR : recipe.getResultItem(view.level().registryAccess()).getItem();
+        view.node(FROM).ifPresent(node -> {
+            node.setVisible(forging_);
+            if (forging_) {
+                node.setVisual(pieceVisual(fromItem, hot(piece)));
+                node.scaleTo(PIECE_SCALE * Math.max(0.0F, 1.0F - 0.85F * progress), 0.15F);
+            }
+        });
+        view.node(TO).ifPresent(node -> {
+            node.setVisible(forging_ && progress > 0.2F);
+            if (forging_) {
+                node.setVisual(pieceVisual(toItem, hot(piece)));
+                node.scaleTo(PIECE_SCALE * Math.min(1.0F, Math.max(0.0F, (progress - 0.2F) / 0.8F)), 0.15F);
+            }
+        });
     }
 
-    static ResourceLocation recipeId(AnvilRecipe recipe) {
-        return AnvilRecipe.getId(recipe);
+    /** A piece lying flat on the face as TFC lays it (its fixed display), glowing while hot. */
+    private static Visual pieceVisual(Item item, boolean hot) {
+        Visual visual = Visual.ofItem(item).withItemDisplay(net.minecraft.world.item.ItemDisplayContext.FIXED).withAnchor(new Vector3f(8.0F, 8.0F, 8.0F));
+        return hot ? visual.asEmissive() : visual;
+    }
+
+    private static boolean hot(ItemStack piece) {
+        return !piece.isEmpty() && HeatCapability.get(piece) != null && HeatCapability.get(piece).getTemperature() > 400.0F;
+    }
+
+    @Override
+    public void frame(StationView view, float partialTick) {
+        boolean working = !mode.isEmpty();
+        active = working ? this : (active == this ? null : active);
+        if (AnvilStation.MODE_FORGE.equals(mode)) {
+            WorkedAnvils.seen(view.pos());
+            // A hot piece glows (an emissive visual, see pieceVisual); once cooled below working heat it is not hammered.
+        }
+        // Where the mouse is on the face, if over the piece.
+        aim = null;
+        if (working) {
+            view.cursorOn(faceCentre.y()).ifPresent(point -> {
+                if (Math.abs(point.x() - faceCentre.x()) <= 3.2F && point.z() >= faceCentre.z() - 3.5F && point.z() <= faceCentre.z() + 4.0F) {
+                    aim = new Vector3f(point);
+                }
+            });
+        }
+        // The view leans gently after the hammer.
+        float wantX = aim == null ? 0.0F : Math.max(-LEAN, Math.min(LEAN, (aim.x() - faceCentre.x()) * 0.35F));
+        float wantZ = aim == null ? 0.0F : Math.max(-LEAN, Math.min(LEAN, (aim.z() - faceCentre.z()) * 0.35F));
+        leanX += (wantX - leanX) * 0.08F;
+        leanZ += (wantZ - leanZ) * 0.08F;
+        view.moveCamera(leanX, 0.0F, leanZ);
+        setCursorHidden(aim != null);
+        if (blowTime >= 0.0F && view.age() - blowTime > 0.25F) {
+            view.node(HAMMER_HEAD).ifPresent(hammer -> hammer.setVisible(false));
+            blowTime = -1.0F;
+        }
+    }
+
+    @Override
+    public void onClose(StationView view) {
+        setCursorHidden(false);
+        chargeStart = -1L;
+        if (active == this) {
+            active = null;
+        }
+    }
+
+    private void setCursorHidden(boolean hidden) {
+        if (hidden != cursorHidden) {
+            cursorHidden = hidden;
+            GLFW.glfwSetInputMode(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_CURSOR,
+                    hidden ? GLFW.GLFW_CURSOR_HIDDEN : GLFW.GLFW_CURSOR_NORMAL);
+        }
+    }
+
+    /** Seconds the button has been held for the blow being raised. */
+    private float held() {
+        return chargeStart < 0 ? 0.0F : (System.nanoTime() - chargeStart) / 1.0E9F;
+    }
+
+    private static int strengthOf(float held) {
+        return held < MEDIUM_HOLD ? 1 : held < HEAVY_HOLD ? 2 : 3;
+    }
+
+    /** The blow comes down where the hammer is: scored, sent, and shown. */
+    private void strike() {
+        float held = held();
+        chargeStart = -1L;
+        if (aim == null || mode.isEmpty()) {
+            return;
+        }
+        int struck = strengthOf(held);
+        float distance = (float) Math.hypot(aim.x() - spotAt.x(), aim.z() - spotAt.z());
+        float place = distance <= ON_SPOT ? 1.0F : Math.max(0.0F, 1.0F - (distance - ON_SPOT) / (OFF_SPOT - ON_SPOT));
+        int off = Math.abs(struck - strength);
+        float force = off == 0 ? 1.0F : off == 1 ? 0.4F : 0.0F;
+        float score = 0.5F * place + 0.5F * force;
+        CompoundTag data = new CompoundTag();
+        data.putFloat(AnvilStation.SCORE, score);
+        view.sendAction(AnvilStation.ACTION_BLOW, data);
+
+        // The hammer comes down on the place struck, with sparks for a good blow.
+        Vector3f at = new Vector3f(aim);
+        view.playGesture("hammer");
+        view.node(HAMMER_HEAD).ifPresent(hammer -> {
+            hammer.setVisible(true);
+            hammer.moveTo(at.x() - hammerBase.x(), at.y() + 6.0F - hammerBase.y(), at.z() - hammerBase.z(), 0.0F);
+            hammer.moveTo(at.x() - hammerBase.x(), at.y() + 0.5F - hammerBase.y(), at.z() - hammerBase.z(), 0.08F);
+        });
+        blowTime = view.age();
+        float pitch = 0.8F + 0.15F * struck + 0.1F * score;
+        view.playSound(SoundEvents.ANVIL_USE, MAIN, 0.25F + 0.1F * struck, pitch);
+        if (score >= 0.7F) {
+            view.spawnParticles(DiegesisParticles.SPARK, at, new Vector3f(0.0F, 0.6F, 0.0F), 0.6F, 6 + 4 * struck, 0xFFFFC040);
+        }
+    }
+
+    // ---------- the mouse, before Diegesis's screen sees it ----------
+
+    static void onPress(ScreenEvent.MouseButtonPressed.Pre event) {
+        AnvilBehavior anvil = active;
+        if (anvil != null && event.getButton() == 0 && anvil.aim != null) {
+            anvil.chargeStart = System.nanoTime();
+            event.setCanceled(true);
+        }
+    }
+
+    static void onRelease(ScreenEvent.MouseButtonReleased.Pre event) {
+        AnvilBehavior anvil = active;
+        if (anvil != null && event.getButton() == 0 && anvil.chargeStart >= 0) {
+            anvil.strike();
+            event.setCanceled(true);
+        }
+    }
+
+    /** The hammer as the cursor over the piece, with the arc that fills while a blow is raised and the blow asked for. */
+    static void drawCursor(ScreenEvent.Render.Post event) {
+        AnvilBehavior anvil = active;
+        if (anvil == null || anvil.aim == null) {
+            return;
+        }
+        GuiGraphics graphics = event.getGuiGraphics();
+        float x = event.getMouseX();
+        float y = event.getMouseY();
+        float held = anvil.held();
+        int asked = anvil.strength;
+        // The blow asked for, in the spot's colour, above the hammer.
+        Component word = Component.translatable("handson_tfc.anvil.blow." + asked);
+        int colour = 0xFF000000 | HotSpotPainter.colourOf(asked);
+        graphics.drawCenteredString(Minecraft.getInstance().font, word, (int) x, (int) y - 22, colour);
+        // The hammer, tipped back while raised.
+        float raise = Math.min(1.0F, held / FULL_HOLD);
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 400.0F);
+        graphics.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-35.0F * raise));
+        graphics.pose().scale(1.5F, 1.5F, 1.0F);
+        graphics.renderItem(anvil.hammerItem(), -4, -12);
+        graphics.pose().popPose();
+        // The arc: three bands, light, medium, heavy; the asked one outlined; filled as far as the blow is raised.
+        int left = (int) x + 14;
+        int bottom = (int) y + 10;
+        int[] edges = {0, (int) (MEDIUM_HOLD / FULL_HOLD * 30), (int) (HEAVY_HOLD / FULL_HOLD * 30), 30};
+        for (int band = 1; band <= 3; band++) {
+            int top = bottom - edges[band];
+            int low = bottom - edges[band - 1];
+            int bandColour = 0xFF000000 | HotSpotPainter.colourOf(band);
+            graphics.fill(left, top, left + 5, low, 0x55000000);
+            if (band == asked) {
+                graphics.renderOutline(left - 1, top - 1, 7, low - top + 2, bandColour);
+            }
+        }
+        if (anvil.chargeStart >= 0) {
+            int filled = (int) (Math.min(1.0F, held / FULL_HOLD) * 30);
+            int bandNow = strengthOf(held);
+            graphics.fill(left + 1, bottom - filled, left + 4, bottom, 0xFF000000 | HotSpotPainter.colourOf(bandNow));
+        }
+    }
+
+    /** The hammer to draw: the one on the anvil or in hand, else a wrought iron one. */
+    private ItemStack hammerItem() {
+        ItemStack onAnvil = view.state().getItem(SlotRef.of("hammer", 0));
+        if (!onAnvil.isEmpty()) {
+            return onAnvil;
+        }
+        ItemStack inHand = view.heldStack();
+        return !inHand.isEmpty() ? inHand : new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                ResourceLocation.fromNamespaceAndPath("tfc", "metal/hammer/wrought_iron")));
     }
 }

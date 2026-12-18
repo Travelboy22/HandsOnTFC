@@ -28,13 +28,18 @@ public final class HandsOnTFCClient {
         modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional.class, BarrelLids::register);
         modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult.class, PotBars::wrap);
         modBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(HandsOnTFCClient::registerBehaviors));
-        NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, event -> WorkedQuerns.nextFrame());
+        NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, event -> {
+            WorkedQuerns.nextFrame();
+            WorkedAnvils.nextFrame();
+        });
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre.class, AnvilBehavior::onPress);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonReleased.Pre.class, AnvilBehavior::onRelease);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post.class, AnvilBehavior::drawCursor);
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre.class, KnappingBehavior::onMouse);
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonReleased.Pre.class, KnappingBehavior::onMouse);
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post.class, KnappingBehavior::drawFlight);
         modBus.addListener(RegisterClientReloadListenersEvent.class,
                 event -> event.registerReloadListener((ResourceManagerReloadListener) manager -> {
-                    WorkBarPainter.forget();
                     TfcButtonPainter.forget();
                 }));
     }

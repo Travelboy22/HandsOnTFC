@@ -1,6 +1,6 @@
 {
   "handson_tfc.quern.turn": "Hold and turn the handle",
-  "handson_tfc.anvil.weld": "Strike to weld (needs flux)",
+  "handson_tfc.anvil.weld": "Two blows on the spot to weld",
   "handson_tfc.anvil.no_plan": "Pick a plan in the book",
   "handson_tfc.anvil.plan": "Forging: %s",
   "handson_tfc.barrel.seal": "Put the lid on to seal the barrel",
@@ -20,5 +20,9 @@
   "handson_tfc.anvil.place_main": "Piece to work: a hot ingot or piece",
   "handson_tfc.anvil.place_second": "Second piece, to weld onto the first",
   "handson_tfc.anvil.place_hammer": "Hammer",
-  "handson_tfc.anvil.place_flux": "Flux, for welding"
+  "handson_tfc.anvil.place_flux": "Flux, for welding",
+  "handson_tfc.anvil.blow.1": "Light",
+  "handson_tfc.anvil.blow.2": "Medium",
+  "handson_tfc.anvil.blow.3": "Heavy",
+  "handson_tfc.anvil.too_cold": "Too cold to work: reheat it at the forge"
 }

@@ -1,19 +1,44 @@
 package dev.travelboy.handson_tfc.station;
 
-import java.util.Locale;
+import java.util.List;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
+import com.pockyl.diegesis.api.state.SlotRef;
 import com.pockyl.diegesis.api.station.StationContext;
 import com.pockyl.diegesis.api.station.StationLogic;
 import net.dries007.tfc.common.blockentities.AnvilBlockEntity;
 import net.dries007.tfc.common.component.forge.ForgeStep;
+import net.dries007.tfc.common.component.forge.Forging;
+import net.dries007.tfc.common.component.forge.ForgingBonus;
+import net.dries007.tfc.common.component.forge.ForgingBonusComponent;
+import net.dries007.tfc.common.component.forge.ForgingCapability;
+import net.dries007.tfc.common.recipes.AnvilRecipe;
 
-/** The server's side of the anvil: TFC's own anvil inventory, and TFC's own work, weld and plan for every blow. */
+/**
+ * The server's side of the hammer anvil. TFC's own anvil inventory is bound to the station's slots. For every blow the player
+ * strikes, {@link ForgePlanner} works out the next of TFC's forging steps toward the plan (meeting its rules), and TFC's own
+ * {@code work} applies it with its heat check, hammer wear and finishing. The blows' scores are averaged; when TFC finishes the
+ * piece, that average replaces TFC's step-count forging bonus. With two pieces and flux on the anvil, two blows weld them.
+ */
 final class AnvilLogic implements StationLogic {
+    /** Blows needed to weld. */
+    private static final int WELD_BLOWS = 2;
+    /** The places on the piece a blow may be asked for, taken in turn (see the client's spots). */
+    private static final int SPOTS = 7;
+
+    private float scoreSum;
+    private int scored;
+    private int done;
+    private int weldBlows;
+    /** What was last shared, to share again only when the piece or the plan changes. */
+    private String shared = "";
+
     AnvilLogic(StationContext station) {
         if (station.blockEntity() instanceof AnvilBlockEntity anvil) {
             bind(station, anvil, AnvilStation.MAIN, AnvilBlockEntity.SLOT_INPUT_MAIN);
@@ -28,39 +53,153 @@ final class AnvilLogic implements StationLogic {
     }
 
     @Override
+    public void onOpen(StationContext station, Player player) {
+        share(station, true);
+    }
+
+    @Override
+    public void onSlotChanged(StationContext station, SlotRef slot) {
+        if (AnvilStation.MAIN.equals(slot.group())) {
+            weldBlows = 0;
+        }
+        share(station, false);
+    }
+
+    @Override
+    public void tick(StationContext station) {
+        if (!station.isClientSide() && station.level().getGameTime() % 10 == 0) {
+            share(station, false);
+        }
+    }
+
+    @Override
     public void onCustomAction(StationContext station, Player player, String action, CompoundTag data) {
         if (!(station.blockEntity() instanceof AnvilBlockEntity anvil) || !(player instanceof ServerPlayer serverPlayer)) {
             return;
         }
         switch (action) {
-            case AnvilStation.ACTION_STRIKE -> {
-                ForgeStep step = step(data.getString(AnvilStation.STEP));
-                if (step != null) {
-                    anvil.work(serverPlayer, step);
-                    station.effect(AnvilStation.EFFECT_BLOW, data.getString(AnvilStation.STEP));
-                }
-            }
-            case AnvilStation.ACTION_WELD -> {
-                anvil.weld(player);
-                station.effect(AnvilStation.EFFECT_BLOW, AnvilStation.SECOND);
-            }
             case AnvilStation.ACTION_PLAN -> {
                 ResourceLocation recipe = ResourceLocation.tryParse(data.getString(AnvilStation.RECIPE));
                 if (recipe != null) {
                     anvil.chooseRecipe(recipe);
+                    resetScores();
                 }
+                share(station, true);
             }
+            case AnvilStation.ACTION_BLOW -> blow(station, anvil, serverPlayer, Mth.clamp(data.getFloat(AnvilStation.SCORE), 0.0F, 1.0F));
             default -> {
             }
         }
     }
 
-    private static ForgeStep step(String name) {
-        for (ForgeStep step : ForgeStep.VALUES) {
-            if (step.name().toLowerCase(Locale.ROOT).equals(name)) {
-                return step;
+    private void blow(StationContext station, AnvilBlockEntity anvil, ServerPlayer player, float score) {
+        if (anvil.canWeldNow()) {
+            weldBlows++;
+            station.effect(AnvilStation.EFFECT_BLOW, String.valueOf(Math.round(score * 100)));
+            if (weldBlows >= WELD_BLOWS) {
+                weldBlows = 0;
+                anvil.weld(player);
+                resetScores();
+            }
+            share(station, true);
+            return;
+        }
+        ItemStack piece = anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
+        Forging forging = piece.isEmpty() ? null : ForgingCapability.get(piece);
+        AnvilRecipe recipe = forging == null ? null : forging.getRecipe();
+        if (recipe == null) {
+            return;
+        }
+        List<ForgeStep> steps = ForgePlanner.plan(forging.work(), forging.target(), recipe.getRules(), forging.lastSteps());
+        if (steps == null || steps.isEmpty()) {
+            return;
+        }
+        int workedBefore = forging.totalWorked();
+        ItemStack result = recipe.getResultItem(station.level().registryAccess());
+        anvil.work(player, steps.get(0));
+        ItemStack after = anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
+        Forging afterForging = after.isEmpty() ? null : ForgingCapability.get(after);
+        boolean finished = !after.isEmpty() && after.getItem() == result.getItem() && (afterForging == null || afterForging.getRecipe() == null);
+        boolean landed = finished || (afterForging != null && afterForging.totalWorked() != workedBefore);
+        if (!landed) {
+            // TFC refused the blow (too cold, no hammer, the anvil too low): it said why; nothing counts.
+            share(station, true);
+            return;
+        }
+        scoreSum += score;
+        scored++;
+        done++;
+        station.effect(AnvilStation.EFFECT_BLOW, String.valueOf(Math.round(score * 100)));
+        if (finished) {
+            if (recipe.shouldApplyForgingBonus()) {
+                // TFC set its own bonus (from the step count, always perfect here); the hammering decides it instead. TFC's set
+                // leaves a stack alone for NONE, so a poorly hammered piece has the bonus taken off.
+                ForgingBonus bonus = bonusFor(scoreSum / scored);
+                if (bonus == ForgingBonus.NONE) {
+                    after.remove(net.dries007.tfc.common.component.TFCComponents.FORGING_BONUS.get());
+                } else {
+                    ForgingBonusComponent.set(after, bonus, player);
+                }
+                anvil.setAndUpdateSlots(AnvilBlockEntity.SLOT_INPUT_MAIN);
+            }
+            resetScores();
+        }
+        share(station, true);
+    }
+
+    /** How well the piece was hammered, as TFC's forging bonus. */
+    static ForgingBonus bonusFor(float average) {
+        return average >= 0.9F ? ForgingBonus.PERFECT
+                : average >= 0.75F ? ForgingBonus.EXPERT
+                : average >= 0.55F ? ForgingBonus.WELL
+                : average >= 0.35F ? ForgingBonus.MODEST
+                : ForgingBonus.NONE;
+    }
+
+    private void resetScores() {
+        scoreSum = 0.0F;
+        scored = 0;
+        done = 0;
+    }
+
+    /** Tells the clients what to strike next: weld, forge (with the blow's strength and place), or nothing. */
+    private void share(StationContext station, boolean force) {
+        if (station.isClientSide() || !(station.blockEntity() instanceof AnvilBlockEntity anvil)) {
+            return;
+        }
+        String mode = "";
+        int strength = 0;
+        int left = 0;
+        if (anvil.canWeldNow()) {
+            mode = AnvilStation.MODE_WELD;
+            strength = weldBlows == 0 ? 2 : 3;
+            left = WELD_BLOWS - weldBlows;
+        } else {
+            ItemStack piece = anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
+            Forging forging = piece.isEmpty() ? null : ForgingCapability.get(piece);
+            AnvilRecipe recipe = forging == null ? null : forging.getRecipe();
+            if (recipe != null) {
+                List<ForgeStep> steps = ForgePlanner.plan(forging.work(), forging.target(), recipe.getRules(), forging.lastSteps());
+                if (steps != null && !steps.isEmpty()) {
+                    mode = AnvilStation.MODE_FORGE;
+                    strength = ForgePlanner.strengthOf(steps.get(0));
+                    left = steps.size();
+                }
             }
         }
-        return null;
+        int spot = mode.isEmpty() ? 0 : Math.floorMod(done * 3 + weldBlows * 5 + left, SPOTS);
+        String key = mode + ":" + strength + ":" + spot + ":" + done + ":" + left;
+        if (!force && key.equals(shared)) {
+            return;
+        }
+        shared = key;
+        // A copy: the state only sends data that differs from what it holds.
+        CompoundTag data = station.state().data().copy();
+        data.putString(AnvilStation.MODE, mode);
+        data.putInt(AnvilStation.STRENGTH, strength);
+        data.putInt(AnvilStation.SPOT, spot);
+        data.putInt(AnvilStation.DONE, done);
+        data.putInt(AnvilStation.LEFT, left);
+        station.state().setData(data);
     }
 }
