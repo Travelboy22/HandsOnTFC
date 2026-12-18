@@ -250,15 +250,23 @@ public class StationGameTests {
 
     @GameTest(template = T, timeoutTicks = 200)
     public static void anvilBonusFollowsTheHammering(GameTestHelper h) {
-        check(h, forgeHead(h, 4, 1.0F) == ForgingBonus.PERFECT, "well struck blows did not give a perfect head");
-        check(h, forgeHead(h, 8, 0.2F) == ForgingBonus.NONE, "poorly struck blows gave a bonus");
+        int held = AnvilStation.heldPerfectGrants();
+        int granted = AnvilStation.perfectGrants();
+        check(h, forgeHead(h, 4, 1.0F, player(h, h.absolutePos(new BlockPos(4, 2, 4)))) == ForgingBonus.PERFECT,
+                "well struck blows did not give a perfect head");
+        // TFC's "Perfectly Forged" (from its step count, always perfect here) is held back; the hammering grants it instead.
+        check(h, AnvilStation.heldPerfectGrants() == held + 1, "TFC's Perfectly Forged grant was not held back");
+        check(h, AnvilStation.perfectGrants() == granted + 1, "a perfect head did not grant Perfectly Forged");
+        check(h, forgeHead(h, 8, 0.2F, player(h, h.absolutePos(new BlockPos(8, 2, 4)))) == ForgingBonus.NONE,
+                "poorly struck blows gave a bonus");
+        check(h, AnvilStation.heldPerfectGrants() == held + 2, "TFC's Perfectly Forged grant was not held back");
+        check(h, AnvilStation.perfectGrants() == granted + 1, "a poorly hammered head granted Perfectly Forged");
         h.succeed();
     }
 
     /** A copper pickaxe head forged with every blow scored {@code score}; its forging bonus (tools take one, sheets do not). */
-    private static ForgingBonus forgeHead(GameTestHelper h, int x, float score) {
+    private static ForgingBonus forgeHead(GameTestHelper h, int x, float score, ServerPlayer player) {
         BlockPos pos = put(h, x, 4, block("tfc:metal/anvil/copper").defaultBlockState());
-        ServerPlayer player = player(h, pos);
         player.setItemInHand(InteractionHand.MAIN_HAND, stack("tfc:metal/hammer/copper", 1));
         FakeStation station = FakeStation.block(AnvilStation.TYPE, h.getLevel(), pos, player);
         ItemStack piece = stack("tfc:metal/ingot/copper", 1);

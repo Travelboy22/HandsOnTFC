@@ -4,7 +4,8 @@
   "package": "dev.travelboy.handson_tfc.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "QuernBlockEntityAccessor"
+    "QuernBlockEntityAccessor",
+    "AnvilPerfectMixin"
   ],
   "injectors": {
     "defaultRequire": 1

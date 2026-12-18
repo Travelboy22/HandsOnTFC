@@ -209,16 +209,16 @@
     {
       "id": "tfc_screen",
       "pos": [
-        22.6,
-        0.2,
-        -1.6
+        10.5,
+        14.15,
+        2.0
       ],
       "rotation": [
         -90,
-        0,
+        90,
         0
       ],
-      "scale": 0.3,
+      "scale": 0.25,
       "visual": {
         "item": "minecraft:paper",
         "anchor": [

@@ -116,7 +116,12 @@ final class AnvilLogic implements StationLogic {
         }
         int workedBefore = forging.totalWorked();
         ItemStack result = recipe.getResultItem(station.level().registryAccess());
-        anvil.work(player, steps.get(0));
+        AnvilStation.setHammering(true);
+        try {
+            anvil.work(player, steps.get(0));
+        } finally {
+            AnvilStation.setHammering(false);
+        }
         ItemStack after = anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
         Forging afterForging = after.isEmpty() ? null : ForgingCapability.get(after);
         boolean finished = !after.isEmpty() && after.getItem() == result.getItem() && (afterForging == null || afterForging.getRecipe() == null);
@@ -139,6 +144,10 @@ final class AnvilLogic implements StationLogic {
                     after.remove(net.dries007.tfc.common.component.TFCComponents.FORGING_BONUS.get());
                 } else {
                     ForgingBonusComponent.set(after, bonus, player);
+                }
+                // TFC's own grant waited (AnvilPerfectMixin): it is earned by the hammering.
+                if (bonus == ForgingBonus.PERFECT) {
+                    AnvilStation.grantPerfect(player);
                 }
                 anvil.setAndUpdateSlots(AnvilBlockEntity.SLOT_INPUT_MAIN);
             }

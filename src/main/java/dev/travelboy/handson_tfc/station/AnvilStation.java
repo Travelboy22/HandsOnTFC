@@ -78,6 +78,39 @@ public final class AnvilStation {
     private AnvilStation() {
     }
 
+    /** True while a hammer anvil blow is applied (server thread only): TFC's "Perfectly Forged" waits for the blows' score. */
+    private static boolean hammering;
+
+    public static boolean isHammering() {
+        return hammering;
+    }
+
+    static void setHammering(boolean on) {
+        hammering = on;
+    }
+
+    /** How often TFC's grant was held back during a blow, and how often the hammering granted it (for the game tests). */
+    private static int heldPerfectGrants;
+    private static int perfectGrants;
+
+    public static void holdPerfectGrant() {
+        heldPerfectGrants++;
+    }
+
+    public static int heldPerfectGrants() {
+        return heldPerfectGrants;
+    }
+
+    public static int perfectGrants() {
+        return perfectGrants;
+    }
+
+    /** TFC's "Perfectly Forged", earned by the hammering. */
+    static void grantPerfect(net.minecraft.server.level.ServerPlayer player) {
+        perfectGrants++;
+        net.dries007.tfc.util.advancements.TFCAdvancements.PERFECTLY_FORGED.trigger(player);
+    }
+
     public static void register() {
         Diegesis.register(TYPE);
         Diegesis.register(ROCK_TYPE);

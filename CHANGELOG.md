@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.73 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Hammer anvil: TFC's "Perfectly Forged" advancement now follows the hammering. TFC grants it from its step count as it finishes a piece, which on the hammer anvil is always perfect; that grant now waits (AnvilPerfectMixin) and the station grants it only when the blows' score comes out perfectly forged. On TFC's own anvil screen TFC grants it as always.
+- Hammer anvil: the paper that opens TFC's own anvil screen lay behind the new camera and could not be seen or clicked. It now lies on the anvil face at the horn end, on the metal and the stone anvil, and opens TFC's screen as before.
+
 # Hands-On TerraFirmaCraft 1.0.72 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
@@ -8,10 +15,6 @@
 - Welding: with two pieces and flux on the anvil, the spot moves to the second piece and two blows weld them (TFC's own weld).
 - New station actions and data: action "blow" (score) replaces "strike" and "weld"; the station shares mode (forge, weld or none), strength, spot, done and left.
 - TFC's renderer leaves the piece out while it is being hammered (AnvilHammerMixin, ordinal 1), so the station can draw it changing shape.
-
-## Known
-
-- TFC grants its "Perfectly Forged" advancement as it finishes a piece, before the hammering's bonus replaces its own; the item itself carries the hammering's bonus.
 
 ## Kept
 
