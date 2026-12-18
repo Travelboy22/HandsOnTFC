@@ -1,0 +1,573 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "A TFC stone anvil: a plain block of rock (no horn, no facing). TFC lays its items on it 3 px higher than on a metal anvil (14 px), in the same row: the hammer, the flux, the piece, the second piece. Otherwise as anvil.json: the camera stands further back for the taller block, and the weld button lies on the top's near right corner, clear of the hammer. ",
+  "idle_visible": false,
+  "camera": {
+    "position": [
+      42,
+      48,
+      8.5
+    ],
+    "target": [
+      15,
+      3,
+      8.5
+    ],
+    "fov": 48
+  },
+  "interface": {
+    "hover_outline": true,
+    "hide_player": true
+  },
+  "player": {
+    "gestures": {
+      "hammer": {
+        "pose": "strike"
+      }
+    },
+    "poses": {
+      "strike": {
+        "right_arm": [
+          -150,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "main",
+      "pos": [
+        8,
+        14.1,
+        11.5
+      ],
+      "slot": {
+        "slot": "main",
+        "size": 3.4,
+        "display": "hidden",
+        "counts": "never"
+      },
+      "tooltip": "handson_tfc.anvil.place_main",
+      "children": [
+        {
+          "id": "main_hint",
+          "pos": [
+            0,
+            0.1,
+            0.0
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "pickable": false
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "pos": [
+        8,
+        14.1,
+        13.4
+      ],
+      "slot": {
+        "slot": "second",
+        "size": 3.6,
+        "display": "hidden",
+        "counts": "never"
+      },
+      "tooltip": "handson_tfc.anvil.place_second",
+      "children": [
+        {
+          "id": "second_hint",
+          "pos": [
+            0,
+            0.1,
+            1.6
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "pickable": false
+        }
+      ]
+    },
+    {
+      "id": "hammer",
+      "pos": [
+        8,
+        14.1,
+        4.7
+      ],
+      "slot": {
+        "slot": "hammer",
+        "size": 2.2,
+        "display": "hidden",
+        "counts": "never"
+      },
+      "tooltip": "handson_tfc.anvil.place_hammer",
+      "children": [
+        {
+          "id": "hammer_hint",
+          "pos": [
+            0,
+            0.1,
+            0.0
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "pickable": false
+        }
+      ]
+    },
+    {
+      "id": "flux",
+      "pos": [
+        8,
+        14.1,
+        8.0
+      ],
+      "slot": {
+        "slot": "flux",
+        "size": 2.2,
+        "display": "hidden",
+        "counts": "never"
+      },
+      "tooltip": "handson_tfc.anvil.place_flux",
+      "children": [
+        {
+          "id": "flux_hint",
+          "pos": [
+            0,
+            0.1,
+            0.2
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "pickable": false
+        }
+      ]
+    },
+    {
+      "id": "hit_light",
+      "pos": [
+        20.9,
+        0.05,
+        14.4
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.hit_light",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "hit_medium",
+      "pos": [
+        20.9,
+        0.05,
+        10.6
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.hit_medium",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "punch",
+      "pos": [
+        20.9,
+        0.05,
+        6.8
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.punch",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "bend",
+      "pos": [
+        20.9,
+        0.05,
+        3.0
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.bend",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "hit_hard",
+      "pos": [
+        24.3,
+        0.05,
+        14.4
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.hit_hard",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "draw",
+      "pos": [
+        24.3,
+        0.05,
+        10.6
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.draw",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "upset",
+      "pos": [
+        24.3,
+        0.05,
+        6.8
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.upset",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "shrink",
+      "pos": [
+        24.3,
+        0.05,
+        3.0
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "tfc.enum.forgestep.shrink",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "weld",
+      "pos": [
+        12.6,
+        14.1,
+        2.4
+      ],
+      "collider": {
+        "from": [
+          -1.7,
+          -0.2,
+          -1.7
+        ],
+        "to": [
+          1.7,
+          0.6,
+          1.7
+        ]
+      },
+      "tooltip": "handson_tfc.anvil.weld",
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "hammer_blow",
+      "pos": [
+        8,
+        19.0,
+        8
+      ],
+      "hidden": true,
+      "pickable": false,
+      "scale": 0.6,
+      "visual": {
+        "item": "tfc:metal/hammer/wrought_iron",
+        "anchor": [
+          8,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "id": "work_card",
+      "pos": [
+        20.4,
+        8.0,
+        8.5
+      ],
+      "rotation": [
+        -62,
+        90,
+        0
+      ]
+    },
+    {
+      "id": "rules",
+      "pos": [
+        15.9,
+        9.85,
+        8.5
+      ],
+      "rotation": [
+        0,
+        180,
+        22.2
+      ],
+      "children": [
+        {
+          "id": "rule_0",
+          "pos": [
+            0,
+            0,
+            -4.4
+          ],
+          "collider": {
+            "from": [
+              -2.2,
+              -0.2,
+              -2.0
+            ],
+            "to": [
+              2.2,
+              0.6,
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "rule_1",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "collider": {
+            "from": [
+              -2.2,
+              -0.2,
+              -2.0
+            ],
+            "to": [
+              2.2,
+              0.6,
+              2.0
+            ]
+          }
+        },
+        {
+          "id": "rule_2",
+          "pos": [
+            0,
+            0,
+            4.4
+          ],
+          "collider": {
+            "from": [
+              -2.2,
+              -0.2,
+              -2.0
+            ],
+            "to": [
+              2.2,
+              0.6,
+              2.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "book_open",
+      "pos": [
+        15,
+        9,
+        27
+      ],
+      "rotation": [
+        -46,
+        -70,
+        0
+      ],
+      "scale": 1.25,
+      "hidden": true,
+      "collider": {
+        "from": [
+          -5.3,
+          -0.4,
+          -3.9
+        ],
+        "to": [
+          5.3,
+          1.4,
+          3.9
+        ]
+      }
+    },
+    {
+      "id": "tfc_screen",
+      "pos": [
+        22.6,
+        0.2,
+        -1.6
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": 0.3,
+      "visual": {
+        "item": "minecraft:paper",
+        "anchor": [
+          8,
+          8,
+          8
+        ]
+      },
+      "collider": {
+        "from": [
+          -8,
+          -8,
+          -2
+        ],
+        "to": [
+          8,
+          8,
+          2
+        ]
+      },
+      "tooltip": "handson_tfc.tfc_screen"
+    }
+  ],
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true
+  }
+}
