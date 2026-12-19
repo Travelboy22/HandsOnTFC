@@ -43,6 +43,13 @@ final class AnvilBook implements BookSource {
         return pages;
     }
 
+    /** The piece already on the anvil counts as at hand, so its plans are not shown greyed out when the inventory holds no other. */
+    @Override
+    public List<ItemStack> inStation(StationView view) {
+        ItemStack piece = view.state().getItem(SlotRef.of(AnvilStation.MAIN, 0));
+        return piece.isEmpty() ? List.of() : List.of(piece);
+    }
+
     @Override
     public void picked(StationView view, BookPage page, boolean shift) {
         CompoundTag data = new CompoundTag();

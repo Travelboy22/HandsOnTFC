@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.77 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Anvil plan book: the plans for the piece on the anvil are no longer greyed out when the inventory holds no second piece. The book counts the piece already on the anvil as at hand (Diegesis BookSource.inStation).
+
+## Changed
+
+- Hammer anvil: every blow rings with TFC's own anvil hit sound (tfc:block.anvil.hit), welds too. A light blow is soft and bright, a medium one fuller, a heavy one loud and deep. A wrong blow gives a dull, low knock.
+
 # Hands-On TerraFirmaCraft 1.0.76 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

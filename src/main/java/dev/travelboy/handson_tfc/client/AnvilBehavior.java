@@ -302,7 +302,8 @@ final class AnvilBehavior implements StationBehavior {
         if (miss != null) {
             missWord = miss;
             missAt = System.nanoTime();
-            view.playSound(SoundEvents.STONE_HIT, MAIN, 0.6F, 0.6F);
+            // A dull, low knock: the hammer met the metal, but not as asked.
+            view.playSound(anvilHit(), MAIN, 0.35F + 0.15F * struck, 0.55F);
             return;
         }
         missWord = null;
@@ -310,9 +311,17 @@ final class AnvilBehavior implements StationBehavior {
         CompoundTag data = new CompoundTag();
         data.putFloat(AnvilStation.SCORE, score);
         view.sendAction(AnvilStation.ACTION_BLOW, data);
-        float pitch = 0.8F + 0.15F * struck + 0.1F * score;
-        view.playSound(SoundEvents.ANVIL_USE, MAIN, 0.25F + 0.1F * struck, pitch);
+        // TFC's own hammer-on-anvil ring: a light tap is soft and bright, a heavy blow loud and deep.
+        float volume = struck == 1 ? 0.45F : struck == 2 ? 0.75F : 1.0F;
+        float pitch = (struck == 1 ? 1.2F : struck == 2 ? 1.0F : 0.82F) + 0.08F * (view.level().random.nextFloat() - 0.5F);
+        view.playSound(anvilHit(), MAIN, volume, pitch);
         view.spawnParticles(DiegesisParticles.SPARK, at, new Vector3f(0.0F, 0.6F, 0.0F), 0.6F, (int) ((6 + 4 * struck) * score), 0xFFFFC040);
+    }
+
+    /** TFC's anvil hit (tfc:block.anvil.hit), or vanilla's anvil if it is missing. */
+    private static net.minecraft.sounds.SoundEvent anvilHit() {
+        var sound = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.fromNamespaceAndPath("tfc", "block.anvil.hit"));
+        return sound != null ? sound : SoundEvents.ANVIL_USE;
     }
 
     // ---------- the mouse, before Diegesis's screen sees it ----------
