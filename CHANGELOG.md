@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.76 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Hammer anvil: only the blow asked for counts. A blow of the wrong strength, or one that lands off the glow, does nothing to the piece and costs nothing: the hammer still falls with a dull clank, a short word by the hammer says what was wrong (Too light, Too heavy, Off the spot), and the player strikes again. Before, every blow moved the forging on and only lowered the score.
+- The score of a right blow, which sets the forging bonus, is now how near the glow's middle it lands: full within half a pixel, down to 0.4 at the glow's edge.
+
 # Hands-On TerraFirmaCraft 1.0.75 (Minecraft 1.21.1, NeoForge)
 
 ## Added

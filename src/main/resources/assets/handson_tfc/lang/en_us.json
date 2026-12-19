@@ -27,5 +27,8 @@
   "handson_tfc.anvil.too_cold": "Too cold to work: reheat it at the forge",
   "handson_tfc.anvil.heat.work": "Work",
   "handson_tfc.anvil.heat.weld": "Weld",
-  "handson_tfc.anvil.tongs.wear": "%s / %s uses left"
+  "handson_tfc.anvil.tongs.wear": "%s / %s uses left",
+  "handson_tfc.anvil.miss.too_light": "Too light",
+  "handson_tfc.anvil.miss.too_heavy": "Too heavy",
+  "handson_tfc.anvil.miss.off_spot": "Off the spot"
 }

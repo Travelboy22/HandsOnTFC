@@ -31,8 +31,9 @@ import dev.travelboy.handson_tfc.station.AnvilStation;
  * The hammer anvil. The hot piece lies on the face; a glowing spot on it (HotSpotPainter) shows where the next blow goes and how
  * hard: a small pale glint for light, orange for medium, a large red glow for heavy. Over the piece the mouse becomes a hammer,
  * and the view leans a little after it. Hold the button to raise the hammer (an arc beside it fills through light, medium and
- * heavy), release to strike. Each blow is scored on how close it lands to the spot and whether its strength matches, and sent to
- * the server, which applies TFC's next forging step (AnvilLogic). The piece changes shape with every blow: what it was shrinks
+ * heavy), release to strike. Only the blow asked for counts (the right strength, on the glow); a wrong one does nothing and the
+ * player strikes again. A right blow is scored on how near the glow's middle it lands and sent to the server, which applies TFC's
+ * next forging step (AnvilLogic). The piece changes shape with every blow: what it was shrinks
  * away while what it becomes grows in. With two pieces and flux on the anvil, two blows weld them.
  */
 final class AnvilBehavior implements StationBehavior {
@@ -49,9 +50,11 @@ final class AnvilBehavior implements StationBehavior {
     private static final float MEDIUM_HOLD = 0.25F;
     private static final float HEAVY_HOLD = 0.6F;
     private static final float FULL_HOLD = 0.9F;
-    /** How far from the spot a blow still counts as on it, and where it stops counting at all, in scene pixels. */
+    /** Within this of the glow's middle a blow is spot on (full score); beyond ACCEPT it misses the glow and does not count. */
     private static final float ON_SPOT = 0.5F;
-    private static final float OFF_SPOT = 2.0F;
+    private static final float ACCEPT = 1.2F;
+    /** How long the word on a wrong blow stays by the hammer, in seconds. */
+    private static final float MISS_SHOWN = 1.2F;
     /** The piece's size on the face, as the scene lays it. */
     private static final float PIECE_SCALE = 0.6F;
     /** How far the view leans toward the hammer, at most, in scene pixels. */
@@ -85,6 +88,9 @@ final class AnvilBehavior implements StationBehavior {
     private float leanZ;
     private float blowTime = -1.0F;
     private boolean cursorHidden;
+    /** What was wrong with the last blow (too_light, too_heavy, off_spot), shown by the hammer for a moment; null after a right one. */
+    private String missWord;
+    private long missAt;
 
     AnvilBehavior(StationView view) {
         this.view = view;
@@ -269,7 +275,11 @@ final class AnvilBehavior implements StationBehavior {
         return held < MEDIUM_HOLD ? 1 : held < HEAVY_HOLD ? 2 : 3;
     }
 
-    /** The blow comes down where the hammer is: scored, sent, and shown. */
+    /**
+     * The blow comes down where the hammer is. Only the blow asked for counts: the right strength, landing on the glow. A wrong blow
+     * does nothing to the piece and costs nothing (the hammer still falls, with a dull clank and a word on what was wrong); the
+     * player strikes again. A right blow is sent with its score, how near the glow's middle it landed, which sets the bonus.
+     */
     private void strike() {
         float held = held();
         chargeStart = -1L;
@@ -278,15 +288,9 @@ final class AnvilBehavior implements StationBehavior {
         }
         int struck = strengthOf(held);
         float distance = (float) Math.hypot(aim.x() - spotAt.x(), aim.z() - spotAt.z());
-        float place = distance <= ON_SPOT ? 1.0F : Math.max(0.0F, 1.0F - (distance - ON_SPOT) / (OFF_SPOT - ON_SPOT));
-        int off = Math.abs(struck - strength);
-        float force = off == 0 ? 1.0F : off == 1 ? 0.4F : 0.0F;
-        float score = 0.5F * place + 0.5F * force;
-        CompoundTag data = new CompoundTag();
-        data.putFloat(AnvilStation.SCORE, score);
-        view.sendAction(AnvilStation.ACTION_BLOW, data);
+        String miss = struck < strength ? "too_light" : struck > strength ? "too_heavy" : distance > ACCEPT ? "off_spot" : null;
 
-        // The hammer comes down on the place struck, with sparks for a good blow.
+        // The hammer comes down on the place struck either way.
         Vector3f at = new Vector3f(aim);
         view.playGesture("hammer");
         view.node(HAMMER_HEAD).ifPresent(hammer -> {
@@ -295,11 +299,20 @@ final class AnvilBehavior implements StationBehavior {
             hammer.moveTo(at.x() - hammerBase.x(), at.y() + 0.5F - hammerBase.y(), at.z() - hammerBase.z(), 0.08F);
         });
         blowTime = view.age();
+        if (miss != null) {
+            missWord = miss;
+            missAt = System.nanoTime();
+            view.playSound(SoundEvents.STONE_HIT, MAIN, 0.6F, 0.6F);
+            return;
+        }
+        missWord = null;
+        float score = distance <= ON_SPOT ? 1.0F : 1.0F - 0.6F * (distance - ON_SPOT) / (ACCEPT - ON_SPOT);
+        CompoundTag data = new CompoundTag();
+        data.putFloat(AnvilStation.SCORE, score);
+        view.sendAction(AnvilStation.ACTION_BLOW, data);
         float pitch = 0.8F + 0.15F * struck + 0.1F * score;
         view.playSound(SoundEvents.ANVIL_USE, MAIN, 0.25F + 0.1F * struck, pitch);
-        if (score >= 0.7F) {
-            view.spawnParticles(DiegesisParticles.SPARK, at, new Vector3f(0.0F, 0.6F, 0.0F), 0.6F, 6 + 4 * struck, 0xFFFFC040);
-        }
+        view.spawnParticles(DiegesisParticles.SPARK, at, new Vector3f(0.0F, 0.6F, 0.0F), 0.6F, (int) ((6 + 4 * struck) * score), 0xFFFFC040);
     }
 
     // ---------- the mouse, before Diegesis's screen sees it ----------
@@ -350,6 +363,11 @@ final class AnvilBehavior implements StationBehavior {
         Component word = Component.translatable("handson_tfc.anvil.blow." + asked);
         int colour = 0xFF000000 | HotSpotPainter.colourOf(asked);
         graphics.drawCenteredString(Minecraft.getInstance().font, word, cx, cy + 12, colour);
+        // A wrong blow: what was wrong, under the blow asked for, for a moment.
+        if (anvil.missWord != null && (System.nanoTime() - anvil.missAt) / 1.0E9F < MISS_SHOWN) {
+            graphics.drawCenteredString(Minecraft.getInstance().font, Component.translatable("handson_tfc.anvil.miss." + anvil.missWord),
+                    cx, cy + 23, 0xFFFF6A5A);
+        }
         // The hammer, tipped back while raised, turning about the point struck.
         float raise = Math.min(1.0F, held / FULL_HOLD);
         graphics.pose().pushPose();
