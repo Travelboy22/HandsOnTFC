@@ -1,3 +1,13 @@
+# Hands-On TerraFirmaCraft 1.0.80 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Hammer anvil: a piece put on the anvil waits for the player's plan. TFC no longer picks one by itself (the last plan used, or the only one), and a piece still unstruck can be taken back off; it stays on the anvil from the first blow until it is finished.
+
+## Fixed
+
+- Anvil: the faint pictures in the empty floating places (second piece, main piece, flux) stand the right way up again.
+
 # Hands-On TerraFirmaCraft 1.0.79 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

@@ -312,6 +312,24 @@ public class StationGameTests {
         h.succeed();
     }
 
+    @GameTest(template = T)
+    public static void anvilWaitsForThePlayersPlan(GameTestHelper h) {
+        BlockPos pos = put(h, 4, 4, block("tfc:metal/anvil/copper").defaultBlockState());
+        ServerPlayer player = player(h, pos);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack("tfc:metal/hammer/copper", 1));
+        FakeStation station = FakeStation.block(AnvilStation.TYPE, h.getLevel(), pos, player);
+        ItemStack piece = stack("tfc:metal/double_ingot/copper", 1);
+        HeatCapability.setTemperature(piece, 1000);
+        check(h, station.place(AnvilStation.MAIN, 0, piece), "piece refused on the anvil");
+        // A double ingot has one plan, the sheet, which TFC would pick by itself.
+        check(h, ForgingCapability.get(station.item(AnvilStation.MAIN, 0)).getRecipe() == null, "a plan was picked before the player chose one");
+        station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/metal/sheet/copper"));
+        check(h, ForgingCapability.get(station.item(AnvilStation.MAIN, 0)).getRecipe() != null, "the player's plan was not taken");
+        check(h, station.place(AnvilStation.FLUX, 0, stack("tfc:powder/flux", 1)), "flux refused");
+        check(h, ForgingCapability.get(station.item(AnvilStation.MAIN, 0)).getRecipe() != null, "the player's plan was dropped when flux went on");
+        h.succeed();
+    }
+
     // ---------- knapping ----------
 
     @GameTest(template = T)

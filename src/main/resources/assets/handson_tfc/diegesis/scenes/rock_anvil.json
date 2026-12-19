@@ -60,7 +60,7 @@
           ],
           "rotation": [
             0,
-            0,
+            -90,
             0
           ],
           "pickable": false
@@ -96,7 +96,7 @@
           ],
           "rotation": [
             0,
-            0,
+            -90,
             0
           ],
           "pickable": false
@@ -168,7 +168,7 @@
           ],
           "rotation": [
             0,
-            0,
+            -90,
             0
           ],
           "pickable": false

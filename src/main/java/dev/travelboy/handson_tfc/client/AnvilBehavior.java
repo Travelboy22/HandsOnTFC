@@ -161,8 +161,9 @@ final class AnvilBehavior implements StationBehavior {
         ItemStack piece = view.state().getItem(SlotRef.of(MAIN, 0));
         Forging forging = piece.isEmpty() ? null : ForgingCapability.get(piece);
         AnvilRecipe recipe = forging == null ? null : forging.getRecipe();
-        // While the hot piece is hammered it is not picked up (and shows no item tooltip over the spot).
-        view.node(MAIN).ifPresent(node -> node.setEnabled(!AnvilStation.MODE_FORGE.equals(mode)));
+        // Once struck, the piece stays on the anvil until it is finished; before the first blow it may still be taken back.
+        boolean struck = forging != null && forging.isWorked();
+        view.node(MAIN).ifPresent(node -> node.setEnabled(!(AnvilStation.MODE_FORGE.equals(mode) && struck)));
         view.node(MAIN).ifPresent(node -> node.setTooltip(piece.isEmpty()
                 ? Component.translatable("handson_tfc.anvil.place_main")
                 : cold

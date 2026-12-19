@@ -49,7 +49,22 @@ final class AnvilLogic implements StationLogic {
     }
 
     private static void bind(StationContext station, AnvilBlockEntity anvil, String group, int slot) {
-        station.state().bindSlots(group, new HandlerSlots(anvil.getInventory(), anvil, slot, 1, anvil::setAndUpdateSlots, false));
+        station.state().bindSlots(group, new HandlerSlots(anvil.getInventory(), anvil, slot, 1, changed -> updated(anvil, changed), false));
+    }
+
+    /**
+     * After a slot changes, TFC picks a plan by itself for an unworked piece (the anvil's last plan, or the only one). Here the
+     * player picks: a plan TFC chose on its own, or one an unworked piece brought with it, is taken off again. A plan the player
+     * picked stays while the other slots change, and once the piece is struck it is kept.
+     */
+    static void updated(AnvilBlockEntity anvil, int slot) {
+        ItemStack before = anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
+        boolean picked = slot != AnvilBlockEntity.SLOT_INPUT_MAIN && !before.isEmpty() && ForgingCapability.get(before).getRecipe() != null;
+        anvil.setAndUpdateSlots(slot);
+        if (!picked) {
+            ForgingCapability.clearRecipeIfNotWorked(anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN));
+            anvil.markForSync();
+        }
     }
 
     @Override
