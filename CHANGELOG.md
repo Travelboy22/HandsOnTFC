@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.74 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Hammer anvil: the hammer drawn at the mouse no longer covers the glowing spot. The point a blow lands on is marked by a small open cross with its middle clear, the hammer is drawn above and to the right of it, the blow asked for (Light, Medium, Heavy) below it, and the charge arc to its left.
+
 # Hands-On TerraFirmaCraft 1.0.73 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

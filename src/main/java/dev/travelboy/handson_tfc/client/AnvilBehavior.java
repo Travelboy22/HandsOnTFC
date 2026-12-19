@@ -312,20 +312,31 @@ final class AnvilBehavior implements StationBehavior {
         float y = event.getMouseY();
         float held = anvil.held();
         int asked = anvil.strength;
-        // The blow asked for, in the spot's colour, above the hammer.
+        int cx = (int) x;
+        int cy = (int) y;
+        // Where the blow lands: an open cross, its middle left clear so the glowing spot under it shows.
+        int tick = 0xE0FFFFFF;
+        int shade = 0x90000000;
+        for (int[] arm : new int[][] {{-6, 0, -3, 1}, {3, 0, 6, 1}, {0, -6, 1, -3}, {0, 3, 1, 6}}) {
+            graphics.fill(cx + arm[0] - 1, cy + arm[1] - 1, cx + arm[2] + 1, cy + arm[3] + 1, shade);
+        }
+        for (int[] arm : new int[][] {{-6, 0, -3, 1}, {3, 0, 6, 1}, {0, -6, 1, -3}, {0, 3, 1, 6}}) {
+            graphics.fill(cx + arm[0], cy + arm[1], cx + arm[2], cy + arm[3], tick);
+        }
+        // Everything else keeps off the spot: the hammer above and to the right, the blow asked for and the arc below and left.
         Component word = Component.translatable("handson_tfc.anvil.blow." + asked);
         int colour = 0xFF000000 | HotSpotPainter.colourOf(asked);
-        graphics.drawCenteredString(Minecraft.getInstance().font, word, (int) x, (int) y - 22, colour);
-        // The hammer, tipped back while raised.
+        graphics.drawCenteredString(Minecraft.getInstance().font, word, cx, cy + 12, colour);
+        // The hammer, tipped back while raised, turning about the point struck.
         float raise = Math.min(1.0F, held / FULL_HOLD);
         graphics.pose().pushPose();
         graphics.pose().translate(x, y, 400.0F);
         graphics.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-35.0F * raise));
         graphics.pose().scale(1.5F, 1.5F, 1.0F);
-        graphics.renderItem(anvil.hammerItem(), -4, -12);
+        graphics.renderItem(anvil.hammerItem(), 5, -21);
         graphics.pose().popPose();
         // The arc: three bands, light, medium, heavy; the asked one outlined; filled as far as the blow is raised.
-        int left = (int) x + 14;
+        int left = cx - 20;
         int bottom = (int) y + 10;
         int[] edges = {0, (int) (MEDIUM_HOLD / FULL_HOLD * 30), (int) (HEAVY_HOLD / FULL_HOLD * 30), 30};
         for (int band = 1; band <= 3; band++) {
