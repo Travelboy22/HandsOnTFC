@@ -4,14 +4,14 @@
   "idle_visible": false,
   "camera": {
     "position": [
-      17.5,
-      24.6,
-      11.3
+      18.92,
+      26.71,
+      8.5
     ],
     "target": [
       8,
       10.5,
-      11.0
+      8.5
     ],
     "fov": 50
   },
@@ -187,9 +187,9 @@
         36
       ],
       "rotation": [
-        -50,
-        -80,
-        0
+        -31.9,
+        -87.5,
+        45.2
       ],
       "scale": 1.25,
       "hidden": true,
@@ -297,6 +297,20 @@
         11.5
       ],
       "hidden": true,
+      "pickable": false
+    },
+    {
+      "id": "heat_bar",
+      "pos": [
+        12.9,
+        10.7,
+        8.5
+      ],
+      "rotation": [
+        -69.4,
+        90.0,
+        0.0
+      ],
       "pickable": false
     }
   ],

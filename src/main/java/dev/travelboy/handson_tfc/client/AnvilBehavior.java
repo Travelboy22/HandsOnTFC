@@ -41,6 +41,8 @@ final class AnvilBehavior implements StationBehavior {
     private static final String FROM = "piece_from";
     private static final String TO = "piece_to";
     private static final String HAMMER_HEAD = "hammer_blow";
+    /** The heat bar on the anvil's front (AnvilHeatPainter). */
+    private static final String HEAT = "heat_bar";
     /** The places on the piece a blow may be asked for, from the piece's centre in scene pixels (x across, z along the face). */
     private static final float[][] SPOTS = {{0.0F, 0.0F}, {-0.9F, 0.6F}, {0.9F, -0.5F}, {-0.6F, -0.8F}, {0.7F, 0.8F}, {0.0F, -1.1F}, {0.0F, 1.0F}};
     /** Seconds the button is held: below the first, a light blow; below the second, medium; beyond, heavy. */
@@ -57,8 +59,14 @@ final class AnvilBehavior implements StationBehavior {
 
     /** The station being hammered at, for the mouse and screen events (one at a time). */
     private static AnvilBehavior active;
+    /** The anvil open at the moment, hammered at or not (for the tongs in the corner). */
+    private static AnvilBehavior open;
+    /** TFC Hot or Not's gear that keeps hot things from burning the hand (its tongs, mittens, potholders), read by name. */
+    private static final net.minecraft.tags.TagKey<Item> INSULATING = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tfchotornot", "insulating"));
 
     private final HotSpotPainter spotPainter = new HotSpotPainter();
+    private final AnvilHeatPainter heatPainter = new AnvilHeatPainter();
     private StationView view;
     private String mode = "";
     private boolean cold;
@@ -85,7 +93,9 @@ final class AnvilBehavior implements StationBehavior {
     @Override
     public void onSceneReady(StationView view) {
         this.view = view;
+        open = this;
         view.node(SPOT).ifPresent(node -> node.setPainter(spotPainter));
+        view.node(HEAT).ifPresent(node -> node.setPainter(heatPainter));
         view.node(MAIN).ifPresent(node -> faceCentre = new Vector3f(node.scenePosition()));
         view.node(SPOT).ifPresent(node -> spotBase = new Vector3f(node.scenePosition()));
         view.node(HAMMER_HEAD).ifPresent(node -> hammerBase = new Vector3f(node.scenePosition()));
@@ -196,6 +206,12 @@ final class AnvilBehavior implements StationBehavior {
 
     @Override
     public void frame(StationView view, float partialTick) {
+        // The heat bar runs down with the piece as it cools.
+        ItemStack onFace = view.state().getItem(SlotRef.of(MAIN, 0));
+        var heat = onFace.isEmpty() ? null : HeatCapability.get(onFace);
+        boolean heats = heat != null && heat.getWorkingTemperature() > 0.0F;
+        heatPainter.show(heats, heats ? heat.getTemperature() : 0.0F, heats ? heat.getWorkingTemperature() : 0.0F,
+                heats ? heat.getWeldingTemperature() : 0.0F);
         boolean working = !mode.isEmpty();
         active = working ? this : (active == this ? null : active);
         if (AnvilStation.MODE_FORGE.equals(mode)) {
@@ -230,6 +246,9 @@ final class AnvilBehavior implements StationBehavior {
         chargeStart = -1L;
         if (active == this) {
             active = null;
+        }
+        if (open == this) {
+            open = null;
         }
     }
 
@@ -303,6 +322,10 @@ final class AnvilBehavior implements StationBehavior {
 
     /** The hammer as the cursor over the piece, with the arc that fills while a blow is raised and the blow asked for. */
     static void drawCursor(ScreenEvent.Render.Post event) {
+        AnvilBehavior opened = open;
+        if (opened != null) {
+            opened.drawTongs(event.getGuiGraphics());
+        }
         AnvilBehavior anvil = active;
         if (anvil == null || anvil.aim == null) {
             return;
@@ -353,6 +376,51 @@ final class AnvilBehavior implements StationBehavior {
             int bandNow = strengthOf(held);
             graphics.fill(left + 1, bottom - filled, left + 4, bottom, 0xFF000000 | HotSpotPainter.colourOf(bandNow));
         }
+    }
+
+    /**
+     * The tongs (or mittens, or potholder: TFC Hot or Not's insulating gear) in the off hand, in the screen's bottom right corner with
+     * how much wear they have left, so the player sees them run out before they break. The main hand counts if the off hand holds none.
+     */
+    private void drawTongs(GuiGraphics graphics) {
+        var player = Minecraft.getInstance().player;
+        if (player == null) {
+            return;
+        }
+        ItemStack tongs = insulating(player.getOffhandItem());
+        if (tongs.isEmpty()) {
+            tongs = insulating(player.getMainHandItem());
+        }
+        if (tongs.isEmpty()) {
+            return;
+        }
+        var font = Minecraft.getInstance().font;
+        int width = graphics.guiWidth();
+        int height = graphics.guiHeight();
+        Component name = tongs.getHoverName();
+        Component wear = tongs.isDamageableItem()
+                ? Component.translatable("handson_tfc.anvil.tongs.wear", tongs.getMaxDamage() - tongs.getDamageValue(), tongs.getMaxDamage())
+                : Component.empty();
+        int textWidth = Math.max(font.width(name), font.width(wear));
+        int right = width - 6;
+        int bottom = height - 6;
+        int left = right - 36 - textWidth;
+        int top = bottom - 30;
+        graphics.fill(left, top, right, bottom, 0x90000000);
+        graphics.pose().pushPose();
+        graphics.pose().translate(left + 3, top + 3, 0.0F);
+        graphics.pose().scale(1.5F, 1.5F, 1.0F);
+        graphics.renderItem(tongs, 0, 0);
+        graphics.renderItemDecorations(font, tongs, 0, 0);
+        graphics.pose().popPose();
+        graphics.drawString(font, name, left + 32, top + 5, 0xFFFFFFFF);
+        if (tongs.isDamageableItem()) {
+            graphics.drawString(font, wear, left + 32, top + 16, 0xFF000000 | tongs.getBarColor());
+        }
+    }
+
+    private static ItemStack insulating(ItemStack stack) {
+        return !stack.isEmpty() && stack.is(INSULATING) ? stack : ItemStack.EMPTY;
     }
 
     /** The hammer to draw: the one on the anvil or in hand, else a wrought iron one. */

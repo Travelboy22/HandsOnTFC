@@ -24,5 +24,8 @@
   "handson_tfc.anvil.blow.1": "Light",
   "handson_tfc.anvil.blow.2": "Medium",
   "handson_tfc.anvil.blow.3": "Heavy",
-  "handson_tfc.anvil.too_cold": "Too cold to work: reheat it at the forge"
+  "handson_tfc.anvil.too_cold": "Too cold to work: reheat it at the forge",
+  "handson_tfc.anvil.heat.work": "Work",
+  "handson_tfc.anvil.heat.weld": "Weld",
+  "handson_tfc.anvil.tongs.wear": "%s / %s uses left"
 }

@@ -1,3 +1,15 @@
+# Hands-On TerraFirmaCraft 1.0.75 (Minecraft 1.21.1, NeoForge)
+
+## Added
+
+- Hammer anvil: a heat bar on the anvil's front, turned to face the camera. It fills in TFC's colour for the piece's heat and runs down as the piece cools; a line marked Weld shows where welding stops and one marked Work where working stops (AnvilHeatPainter).
+- Hammer anvil: the tongs (or mittens, or potholder) in the off hand, from TFC Hot or Not's insulating gear (item tag tfchotornot:insulating), show in the screen's bottom right corner while the anvil is open, with their durability bar and uses left, so the player sees them wearing out before they break. Without TFC Hot or Not nothing shows.
+
+## Changed
+
+- Anvil camera: centred on the whole anvil, horn included, and a little further back; the stone anvil further back still, so all of its top shows.
+- The plan book lies turned to face the camera, flat and readable.
+
 # Hands-On TerraFirmaCraft 1.0.74 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
