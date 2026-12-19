@@ -17,6 +17,8 @@ final class HotSpotPainter implements NodePainter {
     private static final int[] COLOURS = {0, 0xFFF2C8, 0xFF9A2E, 0xFF3A1E};
     private static final float[] RADII = {0.0F, 0.55F, 0.8F, 1.05F};
 
+    /** The ring sits a hair above the glow it edges, so the two never share a plane and flicker. */
+    private static final float RING_LIFT = 0.08F;
     private int strength;
     private long shownAt = System.nanoTime();
 
@@ -49,18 +51,18 @@ final class HotSpotPainter implements NodePainter {
         for (int i = 0; i < SEGMENTS; i++) {
             float a0 = (float) (Math.PI * 2 * i / SEGMENTS);
             float a1 = (float) (Math.PI * 2 * (i + 1) / SEGMENTS);
-            quad(out, last, 0.0F, 0.0F, radius, a0, a1, rgb, (int) (170 * pulse), 0);
+            quad(out, last, 0.0F, 0.0F, 0.0F, radius, a0, a1, rgb, (int) (170 * pulse), 0);
         }
         // The ring: a thin bright band at the edge, so the place reads clearly from above.
         for (int i = 0; i < SEGMENTS; i++) {
             float a0 = (float) (Math.PI * 2 * i / SEGMENTS);
             float a1 = (float) (Math.PI * 2 * (i + 1) / SEGMENTS);
-            quad(out, last, radius * 0.86F, radius * 0.86F, radius, a0, a1, rgb, 210, 210);
+            quad(out, last, RING_LIFT, radius * 0.86F, radius * 0.86F, radius, a0, a1, rgb, 210, 210);
         }
     }
 
     /** One slice of a ring between {@code inner} and {@code outer}, flat on the node's top, from angle a0 to a1. */
-    private static void quad(VertexConsumer out, PoseStack.Pose pose, float inner, float innerB, float outer, float a0, float a1,
+    private static void quad(VertexConsumer out, PoseStack.Pose pose, float y, float inner, float innerB, float outer, float a0, float a1,
             int rgb, int innerAlpha, int outerAlpha) {
         int r = rgb >> 16 & 0xFF;
         int g = rgb >> 8 & 0xFF;
@@ -70,13 +72,13 @@ final class HotSpotPainter implements NodePainter {
         float c1 = (float) Math.cos(a1);
         float s1 = (float) Math.sin(a1);
         // Both windings, so it shows whichever way the render type culls.
-        out.addVertex(pose, inner * c0, 0.0F, inner * s0).setColor(r, g, b, innerAlpha);
-        out.addVertex(pose, outer * c0, 0.0F, outer * s0).setColor(r, g, b, outerAlpha);
-        out.addVertex(pose, outer * c1, 0.0F, outer * s1).setColor(r, g, b, outerAlpha);
-        out.addVertex(pose, innerB * c1, 0.0F, innerB * s1).setColor(r, g, b, innerAlpha);
-        out.addVertex(pose, innerB * c1, 0.0F, innerB * s1).setColor(r, g, b, innerAlpha);
-        out.addVertex(pose, outer * c1, 0.0F, outer * s1).setColor(r, g, b, outerAlpha);
-        out.addVertex(pose, outer * c0, 0.0F, outer * s0).setColor(r, g, b, outerAlpha);
-        out.addVertex(pose, inner * c0, 0.0F, inner * s0).setColor(r, g, b, innerAlpha);
+        out.addVertex(pose, inner * c0, y, inner * s0).setColor(r, g, b, innerAlpha);
+        out.addVertex(pose, outer * c0, y, outer * s0).setColor(r, g, b, outerAlpha);
+        out.addVertex(pose, outer * c1, y, outer * s1).setColor(r, g, b, outerAlpha);
+        out.addVertex(pose, innerB * c1, y, innerB * s1).setColor(r, g, b, innerAlpha);
+        out.addVertex(pose, innerB * c1, y, innerB * s1).setColor(r, g, b, innerAlpha);
+        out.addVertex(pose, outer * c1, y, outer * s1).setColor(r, g, b, outerAlpha);
+        out.addVertex(pose, outer * c0, y, outer * s0).setColor(r, g, b, outerAlpha);
+        out.addVertex(pose, inner * c0, y, inner * s0).setColor(r, g, b, innerAlpha);
     }
 }

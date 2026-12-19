@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.79 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Anvil: the items in the floating places stand the right way up (they were turned a quarter turn).
+- Hammer anvil: the circle where to strike no longer flickers. Its bright edge lay in the same plane as the glow inside it; the edge now sits a hair above, and the whole circle a little higher over the piece.
+
 # Hands-On TerraFirmaCraft 1.0.78 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
