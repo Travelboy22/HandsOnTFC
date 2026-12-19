@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.81 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Anvil: the pieces and the flux in the floating places are turned around to match how they lie on the anvil.
+
 # Hands-On TerraFirmaCraft 1.0.80 (Minecraft 1.21.1, NeoForge)
 
 ## Changed
