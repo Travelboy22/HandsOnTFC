@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.83 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Stone anvil: the sheet of paper that opens TFC's screen sits further to the right, at the end of the stone.
+
 # Hands-On TerraFirmaCraft 1.0.82 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
