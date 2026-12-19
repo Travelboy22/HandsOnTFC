@@ -39,14 +39,14 @@
     {
       "id": "main",
       "pos": [
-        8,
-        14.1,
-        11.5
+        3.2,
+        19.0,
+        10.5
       ],
       "slot": {
         "slot": "main",
-        "size": 3.4,
-        "display": "hidden",
+        "size": 3.0,
+        "display": "flat",
         "counts": "never"
       },
       "tooltip": "handson_tfc.anvil.place_main",
@@ -56,28 +56,33 @@
           "pos": [
             0,
             0.1,
-            0.0
+            0
           ],
           "rotation": [
             0,
-            180,
+            0,
             0
           ],
           "pickable": false
         }
+      ],
+      "rotation": [
+        4.3,
+        -177.1,
+        51.8
       ]
     },
     {
       "id": "second",
       "pos": [
-        8,
-        14.1,
-        13.4
+        3.2,
+        19.0,
+        14.0
       ],
       "slot": {
         "slot": "second",
-        "size": 3.6,
-        "display": "hidden",
+        "size": 3.0,
+        "display": "flat",
         "counts": "never"
       },
       "tooltip": "handson_tfc.anvil.place_second",
@@ -87,28 +92,33 @@
           "pos": [
             0,
             0.1,
-            1.6
+            0
           ],
           "rotation": [
             0,
-            180,
+            0,
             0
           ],
           "pickable": false
         }
+      ],
+      "rotation": [
+        11.6,
+        -172.0,
+        52.1
       ]
     },
     {
       "id": "hammer",
       "pos": [
-        8,
-        14.1,
-        4.7
+        3.2,
+        19.0,
+        3.5
       ],
       "slot": {
         "slot": "hammer",
-        "size": 2.2,
-        "display": "hidden",
+        "size": 3.0,
+        "display": "flat",
         "counts": "never"
       },
       "tooltip": "handson_tfc.anvil.place_hammer",
@@ -118,28 +128,33 @@
           "pos": [
             0,
             0.1,
-            0.0
+            0
           ],
           "rotation": [
             0,
-            180,
+            0,
             0
           ],
           "pickable": false
         }
+      ],
+      "rotation": [
+        -10.6,
+        172.7,
+        52.1
       ]
     },
     {
       "id": "flux",
       "pos": [
-        8,
-        14.1,
-        8.0
+        3.2,
+        19.0,
+        7.0
       ],
       "slot": {
         "slot": "flux",
-        "size": 2.2,
-        "display": "hidden",
+        "size": 3.0,
+        "display": "flat",
         "counts": "never"
       },
       "tooltip": "handson_tfc.anvil.place_flux",
@@ -149,15 +164,20 @@
           "pos": [
             0,
             0.1,
-            0.2
+            0
           ],
           "rotation": [
             0,
-            180,
+            0,
             0
           ],
           "pickable": false
         }
+      ],
+      "rotation": [
+        -3.2,
+        177.8,
+        51.8
       ]
     },
     {
@@ -293,7 +313,7 @@
       "id": "spot",
       "pos": [
         8,
-        14.55,
+        14.95,
         11.5
       ],
       "hidden": true,
@@ -311,6 +331,26 @@
         90.0,
         0.0
       ],
+      "pickable": false
+    },
+    {
+      "id": "main_place",
+      "pos": [
+        8,
+        14.1,
+        11.5
+      ],
+      "hidden": true,
+      "pickable": false
+    },
+    {
+      "id": "second_place",
+      "pos": [
+        8,
+        14.1,
+        13.4
+      ],
+      "hidden": true,
       "pickable": false
     }
   ],

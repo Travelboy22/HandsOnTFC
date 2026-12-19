@@ -42,6 +42,9 @@ final class AnvilBehavior implements StationBehavior {
     private static final String FROM = "piece_from";
     private static final String TO = "piece_to";
     private static final String HAMMER_HEAD = "hammer_blow";
+    /** Where the piece and the second piece lie on the face; the slots for them float over the anvil. */
+    private static final String MAIN_PLACE = "main_place";
+    private static final String SECOND_PLACE = "second_place";
     /** The heat bar on the anvil's front (AnvilHeatPainter). */
     private static final String HEAT = "heat_bar";
     /** The places on the piece a blow may be asked for, from the piece's centre in scene pixels (x across, z along the face). */
@@ -102,7 +105,8 @@ final class AnvilBehavior implements StationBehavior {
         open = this;
         view.node(SPOT).ifPresent(node -> node.setPainter(spotPainter));
         view.node(HEAT).ifPresent(node -> node.setPainter(heatPainter));
-        view.node(MAIN).ifPresent(node -> faceCentre = new Vector3f(node.scenePosition()));
+        // Where the piece lies on the face (the slots themselves float over the anvil, facing the camera).
+        view.node(MAIN_PLACE).ifPresent(node -> faceCentre = new Vector3f(node.scenePosition()));
         view.node(SPOT).ifPresent(node -> spotBase = new Vector3f(node.scenePosition()));
         view.node(HAMMER_HEAD).ifPresent(node -> hammerBase = new Vector3f(node.scenePosition()));
         // Where each item goes: TFC's faint slot pictures, from its screen (the slots at 22,76 22,20 138,76 and 22,38).
@@ -170,7 +174,7 @@ final class AnvilBehavior implements StationBehavior {
         // The spot: on the piece while forging, on the second piece while welding.
         Vector3fc base = faceCentre;
         if (AnvilStation.MODE_WELD.equals(mode)) {
-            base = view.node(AnvilStation.SECOND).map(node -> (Vector3fc) new Vector3f(node.scenePosition())).orElse(faceCentre);
+            base = view.node(SECOND_PLACE).map(node -> (Vector3fc) new Vector3f(node.scenePosition())).orElse(faceCentre);
         }
         float[] offset = SPOTS[Math.floorMod(spot, SPOTS.length)];
         spotAt = new Vector3f(base.x() + offset[0], base.y(), base.z() + offset[1]);
@@ -293,7 +297,10 @@ final class AnvilBehavior implements StationBehavior {
         // The hammer comes down on the place struck either way.
         Vector3f at = new Vector3f(aim);
         view.playGesture("hammer");
+        ItemStack hammerStack = hammerItem();
         view.node(HAMMER_HEAD).ifPresent(hammer -> {
+            // The hammer that falls is the player's own: the one on the anvil, else the one in hand.
+            hammer.setVisual(Visual.ofItem(hammerStack.getItem()).withAnchor(new Vector3f(8.0F, 2.0F, 8.0F)));
             hammer.setVisible(true);
             hammer.moveTo(at.x() - hammerBase.x(), at.y() + 6.0F - hammerBase.y(), at.z() - hammerBase.z(), 0.0F);
             hammer.moveTo(at.x() - hammerBase.x(), at.y() + 0.5F - hammerBase.y(), at.z() - hammerBase.z(), 0.08F);

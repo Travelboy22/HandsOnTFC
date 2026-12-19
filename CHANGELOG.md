@@ -1,3 +1,14 @@
+# Hands-On TerraFirmaCraft 1.0.78 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Anvil: the four places to put things (second piece, main piece, flux, hammer) float in a row over the anvil, turned to face the camera, so the hammer cursor over the piece never lands on them. Each shows its item, or TFC's faint picture while empty; the items still lie on the anvil as TFC draws them, and the hammering and the glow stay on the face. On the stone anvil, a full block, they float higher.
+- Hammer anvil: the hammer that falls on a blow is the player's own (the one on the anvil, else the one in hand), not always a wrought iron one.
+
+## Fixed
+
+- Hammer anvil: the glow where to strike no longer flickers against the piece under it (it lay at the height of the piece's top face).
+
 # Hands-On TerraFirmaCraft 1.0.77 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
