@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.82 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Metal anvil: the sheet of paper that opens TFC's screen lies on the end of the horn instead of floating beside it.
+
 # Hands-On TerraFirmaCraft 1.0.81 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
