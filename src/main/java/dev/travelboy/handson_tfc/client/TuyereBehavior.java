@@ -30,6 +30,7 @@ final class TuyereBehavior implements StationBehavior {
     private static final String FURNACE = "furnace";
     private static final String TUBE = "tuyere_tube";
     private static final String TIP = "tuyere_tip";
+    private static final String CHARGE = "charge";
     /** The colour the inner end of the pipe glows at full heat. */
     private static final int HOT = 0xFF6A48;
     /** How see-through the glass tube is. */
@@ -47,6 +48,7 @@ final class TuyereBehavior implements StationBehavior {
     private boolean shownSet;
     /** How hot the pipe's inner end looks, 0 to 1: it heats up and cools down over a second or two. */
     private float heat;
+    private final ChargePainter charge = new ChargePainter();
     /** Whether the tip is drawn glowing (emissive) now; null until first set. */
     private Boolean tipGlowing;
     private long last = System.nanoTime();
@@ -80,6 +82,7 @@ final class TuyereBehavior implements StationBehavior {
 
     @Override
     public void onSceneReady(StationView view) {
+        view.node(CHARGE).ifPresent(node -> node.setPainter(charge));
         lit = null;
         shownSet = false;
         frame(view, 0.0F);
@@ -123,6 +126,19 @@ final class TuyereBehavior implements StationBehavior {
             view.node(TIP).ifPresent(node -> node.setVisual(glowing ? visual.asEmissive() : visual));
         }
         view.node(TIP).ifPresent(node -> node.setTint(glowing ? blend(t) : 0xFFFFFFFF));
+        // The charge in the window: what the server says the furnace holds.
+        var data = view.state().data();
+        charge.show(data.getInt(dev.travelboy.handson_tfc.station.Heats.ORE), data.getInt(dev.travelboy.handson_tfc.station.Heats.FLUX),
+                data.getInt(dev.travelboy.handson_tfc.station.Heats.FUEL), data.getInt(dev.travelboy.handson_tfc.station.Heats.CAPACITY),
+                itemOf(data.getString(dev.travelboy.handson_tfc.station.Heats.ORE_ITEM)),
+                itemOf(data.getString(dev.travelboy.handson_tfc.station.Heats.FLUX_ITEM)),
+                itemOf(data.getString(dev.travelboy.handson_tfc.station.Heats.FUEL_ITEM)),
+                data.getFloat(dev.travelboy.handson_tfc.station.Heats.HEAT), on);
+    }
+
+    private static ItemStack itemOf(String id) {
+        ResourceLocation key = id.isEmpty() ? null : ResourceLocation.tryParse(id);
+        return key == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(key));
     }
 
     /** The plain metal's colour (white, no tint) toward red-hot by {@code t}. */

@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.89 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Blast furnace: a window above the tuyere hole looks into the furnace. Its charge of ore, flux and charcoal shows there in layers, the ore and flux it really holds, filling the window as the furnace fills up to its capacity, and glowing with the furnace's heat.
+
 # Hands-On TerraFirmaCraft 1.0.88 (Minecraft 1.21.1, NeoForge)
 
 ## Removed

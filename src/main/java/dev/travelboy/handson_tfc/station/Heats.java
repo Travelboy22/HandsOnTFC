@@ -21,6 +21,10 @@ public final class Heats {
     public static final String FUEL = "fuel";
     public static final String FLUX = "flux";
     public static final String CAPACITY = "capacity";
+    /** Which ore, flux and fuel a blast furnace holds (the first of each), by item id: its view shows them through its window. */
+    public static final String ORE_ITEM = "ore_item";
+    public static final String FLUX_ITEM = "flux_item";
+    public static final String FUEL_ITEM = "fuel_item";
 
     private Heats() {
     }
@@ -62,7 +66,21 @@ public final class Heats {
             data.putInt(FUEL, furnace.getFuelCount());
             data.putInt(FLUX, furnace.getCatalystCount());
             data.putInt(CAPACITY, furnace.getCapacity());
+            var stacks = (dev.travelboy.handson_tfc.mixin.BlastFurnaceStacksAccessor) furnace;
+            data.putString(ORE_ITEM, firstOf(stacks.handson_tfc$inputStacks()));
+            data.putString(FLUX_ITEM, firstOf(stacks.handson_tfc$catalystStacks()));
+            data.putString(FUEL_ITEM, firstOf(stacks.handson_tfc$fuelStacks()));
         }
         station.state().setData(data);
+    }
+
+    /** The id of the first thing in a list, or empty. */
+    private static String firstOf(java.util.List<net.minecraft.world.item.ItemStack> stacks) {
+        for (net.minecraft.world.item.ItemStack stack : stacks) {
+            if (!stack.isEmpty()) {
+                return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            }
+        }
+        return "";
     }
 }
