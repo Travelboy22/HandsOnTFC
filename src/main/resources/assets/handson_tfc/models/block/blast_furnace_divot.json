@@ -1,5 +1,5 @@
 {
-  "__comment": "TFC's blast furnace with two openings in its front (north) face: low down, the tuyere hole (x 4-12, y 1-8, 6 deep); above it a window into the furnace (x 5-11, y 10-15, 4 deep) where the view shows the charge.",
+  "__comment": "TFC's blast furnace with two openings in its front (north) face: low down, the tuyere hole (x 4-12, y 1-8, 6 deep); above it a window into the furnace (x 5-11, y 9-15, 4 deep) where the view shows TFC's ore and fuel meters.",
   "parent": "block/block",
   "textures": {
     "particle": "tfc:block/devices/blast_furnace/side",
@@ -131,7 +131,7 @@
       ],
       "to": [
         16,
-        10,
+        9,
         16
       ],
       "faces": {
@@ -199,7 +199,7 @@
     {
       "from": [
         0,
-        10,
+        9,
         0
       ],
       "to": [
@@ -228,7 +228,7 @@
     {
       "from": [
         11,
-        10,
+        9,
         0
       ],
       "to": [
@@ -257,7 +257,7 @@
     {
       "from": [
         5,
-        10,
+        9,
         4
       ],
       "to": [

@@ -30,7 +30,10 @@ final class TuyereBehavior implements StationBehavior {
     private static final String FURNACE = "furnace";
     private static final String TUBE = "tuyere_tube";
     private static final String TIP = "tuyere_tip";
-    private static final String CHARGE = "charge";
+    private static final String ORE_METER = "ore_meter";
+    private static final String FUEL_METER = "fuel_meter";
+    /** The meters are drawn 5.6 scene pixels tall: one of their 66 screen pixels is this many scene pixels. */
+    private static final float METER_PIXEL = 5.6F / 66.0F;
     /** The colour the inner end of the pipe glows at full heat. */
     private static final int HOT = 0xFF6A48;
     /** How see-through the glass tube is. */
@@ -48,7 +51,9 @@ final class TuyereBehavior implements StationBehavior {
     private boolean shownSet;
     /** How hot the pipe's inner end looks, 0 to 1: it heats up and cools down over a second or two. */
     private float heat;
-    private final ChargePainter charge = new ChargePainter();
+    private final FurnaceMeterPainter oreMeter = new FurnaceMeterPainter(false, METER_PIXEL);
+    private final FurnaceMeterPainter fuelMeter = new FurnaceMeterPainter(true, METER_PIXEL);
+    private String meterTips = "";
     /** Whether the tip is drawn glowing (emissive) now; null until first set. */
     private Boolean tipGlowing;
     private long last = System.nanoTime();
@@ -82,7 +87,9 @@ final class TuyereBehavior implements StationBehavior {
 
     @Override
     public void onSceneReady(StationView view) {
-        view.node(CHARGE).ifPresent(node -> node.setPainter(charge));
+        view.node(ORE_METER).ifPresent(node -> node.setPainter(oreMeter));
+        view.node(FUEL_METER).ifPresent(node -> node.setPainter(fuelMeter));
+        meterTips = "";
         lit = null;
         shownSet = false;
         frame(view, 0.0F);
@@ -126,20 +133,25 @@ final class TuyereBehavior implements StationBehavior {
             view.node(TIP).ifPresent(node -> node.setVisual(glowing ? visual.asEmissive() : visual));
         }
         view.node(TIP).ifPresent(node -> node.setTint(glowing ? blend(t) : 0xFFFFFFFF));
-        // The charge in the window: what the server says the furnace holds.
+        // TFC's ore and fuel meters in the window, from what the server says the furnace holds; the most a full chimney holds
+        // is TFC's own server setting, as its screen reads it.
         var data = view.state().data();
-        charge.show(data.getInt(dev.travelboy.handson_tfc.station.Heats.ORE), data.getInt(dev.travelboy.handson_tfc.station.Heats.FLUX),
-                data.getInt(dev.travelboy.handson_tfc.station.Heats.FUEL), data.getInt(dev.travelboy.handson_tfc.station.Heats.CAPACITY),
-                itemOf(data.getString(dev.travelboy.handson_tfc.station.Heats.ORE_ITEM)),
-                itemOf(data.getString(dev.travelboy.handson_tfc.station.Heats.FLUX_ITEM)),
-                itemOf(data.getString(dev.travelboy.handson_tfc.station.Heats.FUEL_ITEM)),
-                data.getFloat(dev.travelboy.handson_tfc.station.Heats.HEAT), on);
+        int ore = data.getInt(dev.travelboy.handson_tfc.station.Heats.ORE);
+        int fuel = data.getInt(dev.travelboy.handson_tfc.station.Heats.FUEL);
+        int capacity = data.getInt(dev.travelboy.handson_tfc.station.Heats.CAPACITY);
+        int max = net.dries007.tfc.config.TFCConfig.SERVER.blastFurnaceCapacity.get()
+                * net.dries007.tfc.config.TFCConfig.SERVER.blastFurnaceMaxChimneyHeight.get();
+        oreMeter.show(ore, capacity, max, on);
+        fuelMeter.show(fuel, capacity, max, on);
+        String tips = ore + "/" + fuel + "/" + capacity;
+        if (!tips.equals(meterTips)) {
+            meterTips = tips;
+            // TFC's own hover text for its meters.
+            view.node(ORE_METER).ifPresent(node -> node.setTooltip(net.minecraft.network.chat.Component.translatable("tfc.tooltip.blast_furnace_ore", ore, capacity)));
+            view.node(FUEL_METER).ifPresent(node -> node.setTooltip(net.minecraft.network.chat.Component.translatable("tfc.tooltip.blast_furnace_fuel", fuel, capacity)));
+        }
     }
 
-    private static ItemStack itemOf(String id) {
-        ResourceLocation key = id.isEmpty() ? null : ResourceLocation.tryParse(id);
-        return key == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(key));
-    }
 
     /** The plain metal's colour (white, no tint) toward red-hot by {@code t}. */
     private static int blend(float t) {

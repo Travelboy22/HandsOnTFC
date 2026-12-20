@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's blast furnace from the front. The view hides the block and draws it as furnace, TFC's furnace with a hole in its front low down at the hearth (handson_tfc:block/blast_furnace_divot, lit or not as the block is; TuyereBehavior swaps them). tuyere is TFC's one slot: a pad filling the hole, where the tuyere is put, turned so its empty picture faces forward; tuyere_tube is the tuyere lying in the hole as a glass tube in its colour, sloping down into the hearth, all inside the block; charge, at the back of the window above the hole, shows what the furnace holds (ChargePainter): its ore, flux and charcoal in layers, filling the window as it fills, glowing while hot; tuyere_tip is the pipe's inner part, which glows red-hot while the furnace burns. bellows_handle is the flat bellows button, on the front of the TFC bellows beside it (placed for one east of it, on the left as seen; HeatBehavior moves it to a bellows on the west), where the chimney over the bellows leaves it in sight: a click is one push. heat_bar, TFC's thermometer, stands on the furnace's front edge next to the button and alone tells the heat and what is inside on hover; heat is only where the sparks fly. Ore, flux and fuel still go in at the chimney top as TFC has it.",
+  "$comment": "TFC's blast furnace from the front. The view hides the block and draws it as furnace, TFC's furnace with a hole in its front low down at the hearth (handson_tfc:block/blast_furnace_divot, lit or not as the block is; TuyereBehavior swaps them). tuyere is TFC's one slot: a pad filling the hole, where the tuyere is put, turned so its empty picture faces forward; tuyere_tube is the tuyere lying in the hole as a glass tube in its colour, sloping down into the hearth, all inside the block; ore_meter and fuel_meter, at the back of the window above the hole, are TFC's two meters from its blast furnace screen (FurnaceMeterPainter), ore on the left and fuel on the right, with TFC's count on hover; tuyere_tip is the pipe's inner part, which glows red-hot while the furnace burns. bellows_handle is the flat bellows button, on the front of the TFC bellows beside it (placed for one east of it, on the left as seen; HeatBehavior moves it to a bellows on the west), where the chimney over the bellows leaves it in sight: a click is one push. heat_bar, TFC's thermometer, stands on the furnace's front edge next to the button and alone tells the heat and what is inside on hover; heat is only where the sparks fly. Ore, flux and fuel still go in at the chimney top as TFC has it.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -84,13 +84,54 @@
       "pickable": false
     },
     {
-      "id": "charge",
+      "id": "ore_meter",
       "pos": [
-        8,
-        10,
+        9.4,
+        12,
         3.9
       ],
-      "pickable": false
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "collider": {
+        "from": [
+          -0.6,
+          -2.9,
+          -0.3
+        ],
+        "to": [
+          0.6,
+          2.9,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": "fuel_meter",
+      "pos": [
+        6.6,
+        12,
+        3.9
+      ],
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "collider": {
+        "from": [
+          -0.6,
+          -2.9,
+          -0.3
+        ],
+        "to": [
+          0.6,
+          2.9,
+          0.3
+        ]
+      }
     },
     {
       "id": "heat",

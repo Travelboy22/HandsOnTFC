@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.91 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Blast furnace: the window above the tuyere hole now holds TFC's two meters from its blast furnace screen, input on the left and fuel on the right, drawn from TFC's own screen art. Hovering one shows TFC's count, such as "Input: 12 / 20". The pieces of ore and charcoal shown there before are gone.
+
 # Hands-On TerraFirmaCraft 1.0.90 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

@@ -5,8 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "QuernBlockEntityAccessor",
-    "AnvilPerfectMixin",
-    "BlastFurnaceStacksAccessor"
+    "AnvilPerfectMixin"
   ],
   "injectors": {
     "defaultRequire": 1
