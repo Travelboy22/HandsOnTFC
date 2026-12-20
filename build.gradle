@@ -27,11 +27,7 @@ legacyForge {
     }
 
     runs {
-        client {
-            client()
-            // Dev only: Mixin writes the classes it changed to run/.mixin.out, to see what was applied
-            systemProperty 'mixin.debug.export', 'true'
-        }
+        client { client() }
         server { server(); programArgument '--nogui'; gameDirectory = project.file('run-server') }
         gameTestServer {
             type = 'gameTestServer'
