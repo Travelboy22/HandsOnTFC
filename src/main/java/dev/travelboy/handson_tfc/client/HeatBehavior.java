@@ -64,6 +64,8 @@ final class HeatBehavior implements StationBehavior {
             view.node(HANDLE).ifPresent(node -> {
                 net.minecraft.core.BlockPos bellows = bellowsBeside(view);
                 if (bellows == null) {
+                    // No bellows blows into this forge: no button to push.
+                    node.setVisible(false);
                     return;
                 }
                 // The scene puts the button on a bellows east of the forge; this moves it onto wherever the bellows stands.

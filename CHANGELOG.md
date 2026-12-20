@@ -1,3 +1,10 @@
+# Hands-On TerraFirmaCraft 1.0.87 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Charcoal forge: the bellows button only shows when a bellows blows into the forge, and the camera looks straight at the forge's middle.
+- Crucible: TFC's thermometer stands to the right of the crucible; the place where a mold is filled sits to the right of the grid on top; the sheet of paper for TFC's screen leans on the top right of the crucible's front.
+
 # Hands-On TerraFirmaCraft 1.0.86 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed
