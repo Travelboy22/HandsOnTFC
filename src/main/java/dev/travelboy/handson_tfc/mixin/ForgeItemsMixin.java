@@ -26,7 +26,7 @@ import dev.travelboy.handson_tfc.HandsOnConfig;
 public abstract class ForgeItemsMixin {
     @WrapOperation(
             method = "render(Lnet/dries007/tfc/common/blockentities/CharcoalForgeBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
-            at = @At(value = "INVOKE",
+            at = @At(remap = true, value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V"),
             require = 0)
     private void handson_tfc$leaveToTheView(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,

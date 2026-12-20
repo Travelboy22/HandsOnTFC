@@ -37,14 +37,14 @@ public abstract class GrillItemsMixin {
     }
 
     @WrapOperation(method = "render(Lnet/dries007/tfc/common/blockentities/GrillBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
-            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(DDD)V"), require = 0)
+            at = @At(remap = true, value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(DDD)V"), require = 0)
     private void handson_tfc$apart(PoseStack pose, double x, double y, double z, Operation<Void> original) {
         double lift = HandsOnConfig.enabled("grill") ? handson_tfc$laid++ * handson_tfc$STEP : 0.0;
         original.call(pose, x, y + lift, z);
     }
 
     @WrapOperation(method = "render(Lnet/dries007/tfc/common/blockentities/GrillBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
-            at = @At(value = "INVOKE", target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;", ordinal = 1), require = 0)
+            at = @At(remap = true, value = "INVOKE", target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;", ordinal = 1), require = 0)
     private Quaternionf handson_tfc$facePlayer(Axis axis, float degrees, Operation<Quaternionf> original) {
         return original.call(axis, HandsOnConfig.enabled("grill") ? degrees + 180.0F : degrees);
     }

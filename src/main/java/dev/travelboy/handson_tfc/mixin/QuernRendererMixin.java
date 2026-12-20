@@ -25,7 +25,7 @@ import dev.travelboy.handson_tfc.client.WorkedQuerns;
 public abstract class QuernRendererMixin {
     @WrapOperation(
             method = "render(Lnet/dries007/tfc/common/blockentities/QuernBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
-            at = @At(value = "INVOKE",
+            at = @At(remap = true, value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V",
                     ordinal = 0))
     private void handson_tfc$leaveFlourToStation(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
@@ -38,7 +38,7 @@ public abstract class QuernRendererMixin {
 
     @WrapOperation(
             method = "render(Lnet/dries007/tfc/common/blockentities/QuernBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
-            at = @At(value = "INVOKE",
+            at = @At(remap = true, value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V",
                     ordinal = 1))
     private void handson_tfc$leaveHandstoneToStation(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
@@ -51,7 +51,7 @@ public abstract class QuernRendererMixin {
 
     @WrapOperation(
             method = "render(Lnet/dries007/tfc/common/blockentities/QuernBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
-            at = @At(value = "INVOKE",
+            at = @At(remap = true, value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V",
                     ordinal = 2))
     private void handson_tfc$leaveGrainToStation(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
