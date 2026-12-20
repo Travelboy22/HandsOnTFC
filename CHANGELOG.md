@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.84 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Anvil (stone and metal): shift-clicking a hammer onto the anvil no longer also shows a second, phantom hammer on the work place. Each place now takes only what TFC lets it take: hammers in the hammer place, flux in the flux place, and neither on the work places.
+
 # Hands-On TerraFirmaCraft 1.0.83 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

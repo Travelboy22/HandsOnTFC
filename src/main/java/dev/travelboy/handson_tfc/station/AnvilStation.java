@@ -12,6 +12,7 @@ import com.pockyl.diegesis.api.station.StationType;
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.AnvilBlockEntity;
 import net.dries007.tfc.common.blocks.rock.RockAnvilBlock;
+import net.dries007.tfc.util.Helpers;
 
 import dev.travelboy.handson_tfc.HandsOnConfig;
 import dev.travelboy.handson_tfc.HandsOnTFC;
@@ -62,10 +63,12 @@ public final class AnvilStation {
                 // slots too (it can be heated), so the hammer and flux places come first, or a shift-clicked hammer lands on the
                 // work spot and TFC then asks for a hammer.
                 .schema(StationSchema.builder()
-                        .slots(HAMMER, 1, SlotRules.DEFAULT.kept())
-                        .slots(FLUX, 1, SlotRules.DEFAULT.kept())
-                        .slots(MAIN, 1, SlotRules.DEFAULT.kept())
-                        .slots(SECOND, 1, SlotRules.DEFAULT.kept())
+                        // Each place takes what TFC lets it take, and the work places take no hammer: the client guesses where a
+                        // shift-click lands from these rules, and with open rules it also drew the hammer on the work spot.
+                        .slots(HAMMER, 1, SlotRules.DEFAULT.kept().accepts(stack -> Helpers.isItem(stack, TFCTags.Items.TOOLS_HAMMER)))
+                        .slots(FLUX, 1, SlotRules.DEFAULT.kept().accepts(stack -> Helpers.isItem(stack, TFCTags.Items.WELDING_FLUX)))
+                        .slots(MAIN, 1, SlotRules.DEFAULT.kept().accepts(AnvilStation::workPiece))
+                        .slots(SECOND, 1, SlotRules.DEFAULT.kept().accepts(AnvilStation::workPiece))
                         .build())
                 .logic(AnvilLogic::new)
                 .openWhen(AnvilStation::opens)
@@ -76,6 +79,11 @@ public final class AnvilStation {
     }
 
     private AnvilStation() {
+    }
+
+    /** What may lie on the work places: anything but a hammer or flux, which have their own places. */
+    static boolean workPiece(net.minecraft.world.item.ItemStack stack) {
+        return !Helpers.isItem(stack, TFCTags.Items.TOOLS_HAMMER) && !Helpers.isItem(stack, TFCTags.Items.WELDING_FLUX);
     }
 
     /** True while a hammer anvil blow is applied (server thread only): TFC's "Perfectly Forged" waits for the blows' score. */
