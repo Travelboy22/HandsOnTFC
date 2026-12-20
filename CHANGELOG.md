@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.90 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Glows breathe slowly and softly, never flicker: the blast furnace's tuyere tip and charge window and the anvil's strike circle now pulse about once every two seconds with only a small change in brightness. The glow in the blast furnace window is fainter, so the charge shows through it.
+
 # Hands-On TerraFirmaCraft 1.0.89 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

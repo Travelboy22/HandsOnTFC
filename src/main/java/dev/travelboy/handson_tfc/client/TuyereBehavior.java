@@ -24,7 +24,7 @@ import dev.travelboy.handson_tfc.station.FurnaceStations;
 /**
  * The blast furnace's tuyere, as a real one: the view draws the furnace itself with a hole in its front low down, at the hearth.
  * The tuyere is put into the hole, and lies in it as a glass tube in the tuyere's own colour, sloping down into the furnace, all inside the block.
- * While the furnace burns, the tube's inner end, reaching into the hearth, glows red-hot and flickers with the fire.
+ * While the furnace burns, the tube's inner end, reaching into the hearth, glows red-hot, breathing softly and slowly.
  */
 final class TuyereBehavior implements StationBehavior {
     private static final String FURNACE = "furnace";
@@ -115,8 +115,8 @@ final class TuyereBehavior implements StationBehavior {
         last = now;
         heat = on && item != null ? Math.min(1.0F, heat + dt * 0.7F) : Math.max(0.0F, heat - dt * 0.4F);
         float seconds = (now % 1_000_000_000_000L) / 1.0E9F;
-        // A fire's unsteady light: two waves, never quite repeating.
-        float flicker = 0.85F + 0.09F * (float) Math.sin(seconds * 6.1F) + 0.06F * (float) Math.sin(seconds * 11.7F + 1.3F);
+        // A slow, soft breathing (about two seconds a breath, a small change), never a flicker: the player may be seizure-sensitive.
+        float flicker = 0.92F + 0.06F * (float) Math.sin(seconds * 3.1F);
         float t = heat * flicker;
         boolean glowing = heat > 0.0F;
         if (item != null && (tipGlowing == null || tipGlowing != glowing)) {

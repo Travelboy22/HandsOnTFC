@@ -42,7 +42,8 @@ final class HotSpotPainter implements NodePainter {
         float seconds = (System.nanoTime() - shownAt) / 1.0E9F;
         // Grows in over a fifth of a second, then breathes.
         float grow = Math.min(1.0F, seconds / 0.2F);
-        float pulse = 0.85F + 0.15F * (float) Math.sin(seconds * 6.0F);
+        // A slow, soft breathing (about two seconds a breath), never a flicker: the player may be seizure-sensitive.
+        float pulse = 0.9F + 0.1F * (float) Math.sin(seconds * 3.1F);
         float radius = RADII[strength] * grow * (0.95F + 0.05F * pulse);
         int rgb = COLOURS[strength];
         VertexConsumer out = buffers.getBuffer(RenderType.lightning());

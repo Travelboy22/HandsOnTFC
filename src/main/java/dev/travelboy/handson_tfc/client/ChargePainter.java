@@ -20,7 +20,7 @@ import com.pockyl.diegesis.api.client.NodePainter;
 /**
  * What a blast furnace holds, seen through the window in its front: its charge of ore, flux and charcoal standing against the
  * back of the window in layers, charcoal and ore by turns as a furnace is charged, the ore with its flux. The window fills from
- * the bottom as the furnace does, full when it holds as much as it can. While the furnace is hot the charge glows with its heat.
+ * the bottom as the furnace does, full when it holds as much as it can. While the furnace is hot the charge glows with its heat, breathing slowly.
  * Drawn in scene pixels from the middle of the window's floor, facing the camera.
  */
 final class ChargePainter implements NodePainter {
@@ -123,8 +123,9 @@ final class ChargePainter implements NodePainter {
             return;
         }
         float seconds = (System.nanoTime() % 1_000_000_000_000L) / 1.0E9F;
-        float flicker = 0.88F + 0.12F * (float) Math.sin(seconds * 5.3F);
-        int alpha = (int) (150 * hot * flicker);
+        // A slow, soft breathing (about two seconds a breath, a small change), never a flicker: the player may be seizure-sensitive.
+        float flicker = 0.94F + 0.06F * (float) Math.sin(seconds * 3.1F);
+        int alpha = (int) (80 * hot * flicker);
         int r = 255;
         int g = (int) (70 + 120 * hot);
         int b = 30;
