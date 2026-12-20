@@ -17,6 +17,8 @@ import net.dries007.tfc.common.blocks.rock.RockAnvilBlock;
 import org.joml.Quaternionf;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 import dev.travelboy.handson_tfc.HandsOnConfig;
 
@@ -33,6 +35,33 @@ public abstract class AnvilHammerMixin {
     private static final float FLUX_TOWARD_HORN = -0.35F;
     /** And toward the anvil's far side by about a pixel, onto the place the player clicks. */
     private static final float FLUX_UP = 0.31F;
+
+    /*
+     * TFC 3 lays the anvil's items mirrored from TFC 4: hammer at +1.2, then the piece 1.3 back, the second piece 0.4 further, the
+     * flux 0.9 forward. The station's places follow TFC 4's layout, so with the station on TFC 3 lays them out as TFC 4 does: the
+     * hammer at -0.4, the piece 1.15 on, the second 0.4 on, the flux 0.9 back.
+     */
+    private static final String RENDER = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V";
+
+    @ModifyConstant(method = RENDER, constant = @Constant(floatValue = 1.2F), require = 0)
+    private float handson_tfc$hammerAsTfc4(float value) {
+        return HandsOnConfig.enabled("anvil") ? -0.4F : value;
+    }
+
+    @ModifyConstant(method = RENDER, constant = @Constant(floatValue = -1.3F), require = 0)
+    private float handson_tfc$pieceAsTfc4(float value) {
+        return HandsOnConfig.enabled("anvil") ? 1.15F : value;
+    }
+
+    @ModifyConstant(method = RENDER, constant = @Constant(floatValue = -0.4F), require = 0)
+    private float handson_tfc$secondAsTfc4(float value) {
+        return HandsOnConfig.enabled("anvil") ? 0.4F : value;
+    }
+
+    @ModifyConstant(method = RENDER, constant = @Constant(floatValue = 0.9F), require = 0)
+    private float handson_tfc$fluxAsTfc4(float value) {
+        return HandsOnConfig.enabled("anvil") ? -0.9F : value;
+    }
 
     @WrapOperation(
             method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
