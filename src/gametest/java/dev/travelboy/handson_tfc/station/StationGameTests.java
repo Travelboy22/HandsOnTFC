@@ -144,10 +144,8 @@ public class StationGameTests {
                 Map.entry("tfc:wood/barrel/oak", BarrelStation.TYPE),
                 Map.entry("tfc:wood/barrel/kapok", BarrelStation.TYPE),
                 Map.entry("tfc:firepit", FireStations.FIREPIT),
-                Map.entry("tfc:stove", FireStations.FIREPIT),
                 Map.entry("tfc:grill", FireStations.GRILL),
                 Map.entry("tfc:pot", FireStations.POT),
-                Map.entry("tfc:stove_pot", FireStations.POT),
                 Map.entry("tfc:charcoal_forge", MetalStations.CHARCOAL_FORGE),
                 Map.entry("tfc:crucible", MetalStations.CRUCIBLE),
                 Map.entry("tfc:ceramic/large_vessel", StorageStations.LARGE_VESSEL),
@@ -226,7 +224,7 @@ public class StationGameTests {
         ItemStack piece = stack("tfc:metal/double_ingot/copper", 1);
         HeatCapability.setTemperature(piece, 1000);
         check(h, station.place(AnvilStation.MAIN, 0, piece), "piece refused on the anvil");
-        station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/metal/sheet/copper"));
+        station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/copper_sheet"));
         ItemStack onAnvil = station.item(AnvilStation.MAIN, 0);
         Forging forging = ForgingCapability.get(onAnvil);
         AnvilRecipe recipe = TfcForging.recipe(forging, h.getLevel());
@@ -270,7 +268,7 @@ public class StationGameTests {
         ItemStack piece = stack("tfc:metal/ingot/copper", 1);
         HeatCapability.setTemperature(piece, 1000);
         check(h, station.place(AnvilStation.MAIN, 0, piece), "piece refused on the anvil");
-        station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/metal/pickaxe_head/copper"));
+        station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/copper_pickaxe_head"));
         for (int i = 0; i < 40 && !station.item(AnvilStation.MAIN, 0).is(item("tfc:metal/pickaxe_head/copper")); i++) {
             HeatCapability.setTemperature(station.item(AnvilStation.MAIN, 0), 1000);
             station.action(AnvilStation.ACTION_BLOW, score(score));
@@ -321,7 +319,7 @@ public class StationGameTests {
         check(h, station.place(AnvilStation.MAIN, 0, piece), "piece refused on the anvil");
         // A double ingot has one plan, the sheet, which TFC would pick by itself.
         check(h, TfcForging.recipe(ForgingCapability.get(station.item(AnvilStation.MAIN, 0)), h.getLevel()) == null, "a plan was picked before the player chose one");
-        station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/metal/sheet/copper"));
+        station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/copper_sheet"));
         check(h, TfcForging.recipe(ForgingCapability.get(station.item(AnvilStation.MAIN, 0)), h.getLevel()) != null, "the player's plan was not taken");
         check(h, station.place(AnvilStation.FLUX, 0, stack("tfc:powder/flux", 1)), "flux refused");
         check(h, TfcForging.recipe(ForgingCapability.get(station.item(AnvilStation.MAIN, 0)), h.getLevel()) != null, "the player's plan was dropped when flux went on");
@@ -475,7 +473,9 @@ public class StationGameTests {
     @GameTest(template = T, timeoutTicks = 60)
     public static void forgeBellowsHandlePushesTfcBellows(GameTestHelper h) {
         BlockPos forge = put(h, 4, 4, TFCBlocks.CHARCOAL_FORGE.get().defaultBlockState());
-        BlockPos bellowsPos = put(h, 5, 4, TFCBlocks.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, Direction.WEST));
+        // TFC 3 forges take air only from a bellows one up beside them (the forge sunk in the floor).
+        BlockPos bellowsPos = h.absolutePos(new BlockPos(5, 3, 4));
+        h.setBlock(5, 3, 4, TFCBlocks.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, Direction.WEST));
         ServerPlayer player = player(h, forge);
         FakeStation station = FakeStation.block(MetalStations.CHARCOAL_FORGE, h.getLevel(), forge, player);
         for (int i = 0; i < 5; i++) {
