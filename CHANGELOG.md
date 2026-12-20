@@ -1,3 +1,11 @@
+# Hands-On TerraFirmaCraft 1.0.92 (Minecraft 1.20.1, Forge)
+
+## Added
+
+- The Minecraft 1.20.1 version: Forge 47, TerraFirmaCraft 3.2, Diegesis 1.0.0-beta.28. It has every station of the 1.21.1 version that TFC 3 has blocks for; TFC 3 has no glass furnace firebox and no stove, so those two are not in it.
+- TFC 3 lays the anvil's items as TFC 4 does while the anvil station is on, so the hammer anvil looks the same on both versions.
+- On TFC 3 a charcoal forge takes air only from a bellows one block up beside it: the forge's bellows button then stands on the bellows' front, and the thermometer and the paper move to the forge's other side. A crucible's thermometer moves to its free side when a block stands beside it.
+
 # Hands-On TerraFirmaCraft 1.0.91 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

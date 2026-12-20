@@ -46,6 +46,8 @@ final class HeatBehavior implements StationBehavior {
     private float pressX;
     private float pressY = -1.0F;
     private float pressZ;
+    private float paperShiftX;
+    private float paperShiftZ;
 
     HeatBehavior(StationView view) {
     }
@@ -59,8 +61,11 @@ final class HeatBehavior implements StationBehavior {
         if (block.is(net.dries007.tfc.common.blocks.TFCBlocks.BLAST_FURNACE.get())) {
             placeAtFirebox(view);
         }
+        if (view.level().getBlockState(view.pos()).is(net.dries007.tfc.common.blocks.TFCBlocks.CRUCIBLE.get())) {
+            barClearOfBlocks(view);
+        }
         if (view.level().getBlockState(view.pos()).is(net.dries007.tfc.common.blocks.TFCBlocks.CHARCOAL_FORGE.get())) {
-            paperOnNeighbour(view);
+            paperOnNeighbour(view, 0.0F, 0.0F);
             view.node(HANDLE).ifPresent(node -> {
                 net.minecraft.core.BlockPos bellows = bellowsBeside(view);
                 if (bellows == null) {
@@ -73,38 +78,74 @@ final class HeatBehavior implements StationBehavior {
                 var at = node.definition().transform().pos();
                 int dx = bellows.getX() - view.pos().getX();
                 int dz = bellows.getZ() - view.pos().getZ();
-                baseX = dx * 16 + 8 - dx * TOWARD_FORGE - at.x();
-                baseY = (bellows.getY() - view.pos().getY()) * 16 + 16.2F - at.y();
-                baseZ = dz * 16 + 8 - dz * TOWARD_FORGE - at.z();
+                // TFC 3: the bellows stands one up beside the forge (the forge sunk in the floor). Its top is too near the camera:
+                // the button stands on its front instead, the face over the forge, upright and facing it.
+                boolean raised = bellows.getY() > view.pos().getY();
+                if (raised) {
+                    baseX = (dx == 0 ? 8 : 8 + dx * 8.0F) - at.x();
+                    baseY = 24.0F - at.y();
+                    baseZ = (dz == 0 ? 8 : 8 + dz * 8.0F) - at.z();
+                    // Turned from lying flat (facing up) to standing on that face, facing the forge.
+                    node.rotateTo(dz * -90.0F, 0.0F, dx * 90.0F, 0.0F);
+                    pressX = dx;
+                    pressY = 0.0F;
+                    pressZ = dz;
+                } else {
+                    baseX = dx * 16 + 8 - dx * TOWARD_FORGE - at.x();
+                    baseY = (bellows.getY() - view.pos().getY()) * 16 + 16.2F - at.y();
+                    baseZ = dz * 16 + 8 - dz * TOWARD_FORGE - at.z();
+                }
                 node.moveTo(baseX, baseY, baseZ, 0.0F);
                 // The thermometer lies between the forge and the button: the scene puts it on the forge's east edge.
                 view.node(HEAT_BAR).ifPresent(bar -> {
                     var put = bar.definition().transform().pos();
-                    float barX = dx == 0 ? put.x() : 8 + dx * 8.9F;
-                    float barZ = dz == 0 ? put.z() : 8 + dz * 8.9F;
+                    // A raised bellows hangs over that edge: the thermometer goes to the forge's other edge.
+                    int side = raised ? -1 : 1;
+                    float barX = dx == 0 ? put.x() : 8 + side * dx * 8.9F;
+                    float barZ = dz == 0 ? put.z() : 8 + side * dz * 8.9F;
                     bar.moveTo(barX - put.x(), 0.0F, barZ - put.z(), 0.0F);
                 });
+                if (raised) {
+                    // The thermometer now stands where the paper lies (beside the forge on the far side): the paper moves out of its way.
+                    paperShiftX = -dx * 2.5F;
+                    paperShiftZ = -dz * 2.5F;
+                    paperOnNeighbour(view, paperShiftX, paperShiftZ);
+                }
             });
         }
+    }
+
+    /**
+     * The crucible's thermometer stands beside it. On TFC 3 the forge's bellows stands one up, level with a crucible on the forge,
+     * and would hide it: then the thermometer stands on the crucible's other side.
+     */
+    private static void barClearOfBlocks(StationView view) {
+        view.node(HEAT_BAR).ifPresent(bar -> {
+            net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(bar.worldPosition());
+            if (at.equals(view.pos()) || view.level().getBlockState(at).getCollisionShape(view.level(), at).isEmpty()) {
+                return;
+            }
+            float x = bar.definition().transform().pos().x();
+            bar.moveTo((16 - x) - x, 0.0F, 0.0F, 0.0F);
+        });
     }
 
     /**
      * The forge's sheet of paper (TFC's screen) lies beside it on the west, at the forge's height. A block standing there would hide
      * it: then it lies on that block's top instead.
      */
-    private static void paperOnNeighbour(StationView view) {
+    private static void paperOnNeighbour(StationView view, float shiftX, float shiftZ) {
         view.node(TfcScreenBehavior.NODE).ifPresent(node -> {
             net.minecraft.core.BlockPos west = view.pos().west();
             var state = view.level().getBlockState(west);
             var shape = state.getCollisionShape(view.level(), west);
             if (shape.isEmpty()) {
+                node.moveTo(shiftX, 0.0F, shiftZ, 0.0F);
                 return;
             }
             float top = (float) shape.max(net.minecraft.core.Direction.Axis.Y) * 16.0F + 0.1F;
             float at = node.definition().transform().pos().y();
-            if (top > at) {
-                node.moveTo(0.0F, top - at, 0.0F, 0.0F);
-            }
+            node.moveTo(shiftX, Math.max(0.0F, top - at), shiftZ, 0.0F);
         });
     }
 
