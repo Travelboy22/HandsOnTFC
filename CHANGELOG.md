@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.92 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Built on Diegesis 1.0.0-beta.28 (was beta.23), the same Diegesis the 1.20.1 version uses; beta.28 or newer is now required. From Diegesis: the item counts of stations around you no longer show through walls, and leaving a station in first person brings your body back at once.
+
 # Hands-On TerraFirmaCraft 1.0.91 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

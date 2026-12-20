@@ -59,9 +59,9 @@ A station switched off keeps TFC's screen. The server's file decides for every p
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1 |
 | TerraFirmaCraft | 4.2.16 or newer (required) |
-| Diegesis | 1.0.0-beta.23 or newer (required) |
+| Diegesis | 1.0.0-beta.28 or newer (required) |
 
-Install it on the client and the server. A server without the mod keeps TFC's screens for everyone. There is no 1.20.1 version, because Diegesis exists only for 1.21.1 and later.
+Install it on the client and the server. A server without the mod keeps TFC's screens for everyone.
 
 ## Building
 
