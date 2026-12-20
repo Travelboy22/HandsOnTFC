@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.86 (Minecraft 1.21.1, NeoForge)
+
+## Fixed
+
+- Charcoal forge: the sheet of paper that opens TFC's screen lies on top of the block beside the forge when one stands there, instead of hidden inside it.
+
 # Hands-On TerraFirmaCraft 1.0.85 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

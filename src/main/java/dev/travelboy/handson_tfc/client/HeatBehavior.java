@@ -60,6 +60,7 @@ final class HeatBehavior implements StationBehavior {
             placeAtFirebox(view);
         }
         if (view.level().getBlockState(view.pos()).is(net.dries007.tfc.common.blocks.TFCBlocks.CHARCOAL_FORGE.get())) {
+            paperOnNeighbour(view);
             view.node(HANDLE).ifPresent(node -> {
                 net.minecraft.core.BlockPos bellows = bellowsBeside(view);
                 if (bellows == null) {
@@ -83,6 +84,26 @@ final class HeatBehavior implements StationBehavior {
                 });
             });
         }
+    }
+
+    /**
+     * The forge's sheet of paper (TFC's screen) lies beside it on the west, at the forge's height. A block standing there would hide
+     * it: then it lies on that block's top instead.
+     */
+    private static void paperOnNeighbour(StationView view) {
+        view.node(TfcScreenBehavior.NODE).ifPresent(node -> {
+            net.minecraft.core.BlockPos west = view.pos().west();
+            var state = view.level().getBlockState(west);
+            var shape = state.getCollisionShape(view.level(), west);
+            if (shape.isEmpty()) {
+                return;
+            }
+            float top = (float) shape.max(net.minecraft.core.Direction.Axis.Y) * 16.0F + 0.1F;
+            float at = node.definition().transform().pos().y();
+            if (top > at) {
+                node.moveTo(0.0F, top - at, 0.0F, 0.0F);
+            }
+        });
     }
 
     /**
