@@ -86,6 +86,13 @@ public final class Device {
      */
     public static StationType build(String name, Supplier<? extends Collection<? extends Block>> blocks, Class<? extends InventoryBlockEntity<?>> type,
                                     List<Group> groups, Opens opens, StationLogic.Factory extra, StationType.Orientation orientation) {
+        return build(name, blocks, type, groups, opens, extra, orientation, false);
+    }
+
+    /** As above; with {@code hidesBlock} the scene draws the block itself (the blast furnace's own model, with its tuyere hole). */
+    public static StationType build(String name, Supplier<? extends Collection<? extends Block>> blocks, Class<? extends InventoryBlockEntity<?>> type,
+                                    List<Group> groups, Opens opens, StationLogic.Factory extra, StationType.Orientation orientation,
+                                    boolean hidesBlock) {
         ResourceLocation id = HandsOnTFC.id(name);
         StationSchema.Builder schema = StationSchema.builder();
         for (Group group : groups) {
@@ -118,6 +125,9 @@ public final class Device {
                     }
                     return hand.isEmpty() || (!Hands.isTool(hand) && takes((InventoryBlockEntity<?>) be, groups, hand));
                 });
+        if (hidesBlock) {
+            builder.hidesBlock();
+        }
         return builder.build();
     }
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "TFC's blast furnace from the front. tuyere is TFC's one slot (the tuyere goes in at its front). bellows_handle is the flat bellows button, on the front of the TFC bellows beside it (placed for one east of it, on the left as seen; HeatBehavior moves it to a bellows on the west), where the chimney over the bellows leaves it in sight: a click is one push. heat_bar, TFC's thermometer, stands on the furnace's front edge next to the button and alone tells the heat and what is inside on hover; heat is only where the sparks fly. Ore, flux and fuel still go in at the chimney top as TFC has it.",
+  "$comment": "TFC's blast furnace from the front. The view hides the block and draws it as furnace, TFC's furnace with a hole in its front low down at the hearth (handson_tfc:block/blast_furnace_divot, lit or not as the block is; TuyereBehavior swaps them). tuyere is TFC's one slot: a pad filling the hole, where the tuyere is put, turned so its empty picture faces forward; tuyere_tube is the tuyere lying in the hole as a glass tube in its colour, sloping down into the hearth, all inside the block; tuyere_tip is the pipe's inner part, which glows red-hot while the furnace burns. bellows_handle is the flat bellows button, on the front of the TFC bellows beside it (placed for one east of it, on the left as seen; HeatBehavior moves it to a bellows on the west), where the chimney over the bellows leaves it in sight: a click is one push. heat_bar, TFC's thermometer, stands on the furnace's front edge next to the button and alone tells the heat and what is inside on hover; heat is only where the sparks fly. Ore, flux and fuel still go in at the chimney top as TFC has it.",
   "idle_visible": false,
   "camera": {
     "position": [
@@ -21,6 +21,69 @@
   },
   "nodes": [
     {
+      "id": "furnace",
+      "pos": [
+        8,
+        0,
+        8
+      ],
+      "visual": {
+        "model": "handson_tfc:block/blast_furnace_divot",
+        "anchor": [
+          8,
+          0,
+          8
+        ]
+      },
+      "pickable": false
+    },
+    {
+      "id": "tuyere_tube",
+      "pos": [
+        6.8,
+        5.6,
+        1.6
+      ],
+      "rotation": [
+        25,
+        25,
+        0
+      ],
+      "visual": {
+        "model": "handson_tfc:block/tuyere_tube/bronze",
+        "anchor": [
+          8,
+          0,
+          0
+        ]
+      },
+      "hidden": true,
+      "pickable": false
+    },
+    {
+      "id": "tuyere_tip",
+      "pos": [
+        6.8,
+        5.6,
+        1.6
+      ],
+      "rotation": [
+        25,
+        25,
+        0
+      ],
+      "visual": {
+        "model": "handson_tfc:block/tuyere_tube_tip/bronze",
+        "anchor": [
+          8,
+          0,
+          0
+        ]
+      },
+      "hidden": true,
+      "pickable": false
+    },
+    {
       "id": "heat",
       "pos": [
         8,
@@ -32,17 +95,23 @@
       "id": "tuyere",
       "pos": [
         8,
-        4,
-        -1
+        4.5,
+        3
       ],
       "slot": {
         "slot": "tuyere",
-        "size": 4,
-        "display": "upright",
+        "size": 6,
+        "display": "hidden",
         "ghost": [
           "#tfc:blast_furnace_tuyeres"
         ]
-      }
+      },
+      "tooltip": "handson_tfc.blast_furnace.tuyere",
+      "rotation": [
+        -90,
+        0,
+        0
+      ]
     },
     {
       "id": "bellows_handle",

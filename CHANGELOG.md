@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.85 (Minecraft 1.21.1, NeoForge)
+
+## Changed
+
+- Blast furnace: the tuyere goes into a hole in the furnace's front, low down at the hearth, instead of a floating slot. It lies there as a glass tube in the tuyere's colour, sloping down into the furnace, all within the block. While the furnace burns, the tube's inner end glows red-hot and flickers with the fire. The hole only takes tuyeres, and its empty picture faces forward.
+
 # Hands-On TerraFirmaCraft 1.0.84 (Minecraft 1.21.1, NeoForge)
 
 ## Fixed

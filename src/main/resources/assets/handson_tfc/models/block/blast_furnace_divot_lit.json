@@ -1,0 +1,8 @@
+{
+  "parent": "handson_tfc:block/blast_furnace_divot",
+  "textures": {
+    "particle": "tfc:block/devices/blast_furnace/side_lit",
+    "side": "tfc:block/devices/blast_furnace/side_lit",
+    "end": "tfc:block/devices/blast_furnace/top_lit"
+  }
+}

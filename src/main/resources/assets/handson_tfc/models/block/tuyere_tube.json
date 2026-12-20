@@ -1,0 +1,130 @@
+{
+  "__comment": "A tuyere as a plain glass tube, coloured from the tuyere item's own sprite (the body's cross shading), drawn as glass. This is the outer end (z 0 to 3.6); tuyere_tube_tip is the part reaching into the hearth, which glows while the furnace burns. Runs along +z; the node's anchor is 8,0,0.",
+  "textures": {
+    "particle": "#metal"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        -1,
+        0
+      ],
+      "to": [
+        9.5,
+        1,
+        3.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        -1.5,
+        0
+      ],
+      "to": [
+        9,
+        1.5,
+        3.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

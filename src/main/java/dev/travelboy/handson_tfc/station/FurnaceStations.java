@@ -19,8 +19,11 @@ public final class FurnaceStations {
     public static final String MOLD = "mold";
     public static final String OUTPUT = "output";
 
+    /** The blast furnace's view draws the furnace itself, with a hole in its front where the tuyere goes in (see TuyereBehavior). */
     public static final StationType BLAST_FURNACE = Device.build("blast_furnace", Device.blocks(TFCBlocks.BLAST_FURNACE),
-            BlastFurnaceBlockEntity.class, List.of(Device.Group.of(TUYERE, 0, 1)), null, MetalStations.BellowsLogic::new);
+            BlastFurnaceBlockEntity.class,
+            List.of(Device.Group.of(TUYERE, 0, 1).taking(stack -> net.dries007.tfc.util.Helpers.isItem(stack, net.dries007.tfc.common.TFCTags.Items.BLAST_FURNACE_TUYERES))),
+            null, MetalStations.BellowsLogic::new, StationType.Orientation.AUTO, true);
 
     public static final StationType FIREBOX = Device.build("firebox", Device.blocks(TFCBlocks.FIREBOX),
             FireboxBlockEntity.class, List.of(Device.Group.of(FUEL, 0, FireboxBlockEntity.SLOTS)), null, MetalStations.BellowsLogic::new);

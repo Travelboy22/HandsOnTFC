@@ -1,0 +1,6 @@
+{
+  "parent": "handson_tfc:block/tuyere_tube",
+  "textures": {
+    "metal": "tfc:item/metal/tuyere/copper"
+  }
+}

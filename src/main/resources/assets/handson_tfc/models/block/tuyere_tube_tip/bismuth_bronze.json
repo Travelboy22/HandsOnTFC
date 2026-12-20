@@ -1,0 +1,6 @@
+{
+  "parent": "handson_tfc:block/tuyere_tube_tip",
+  "textures": {
+    "metal": "tfc:item/metal/tuyere/bismuth_bronze"
+  }
+}

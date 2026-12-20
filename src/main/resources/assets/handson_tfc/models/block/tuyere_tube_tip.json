@@ -1,0 +1,112 @@
+{
+  "__comment": "The inner part of the tuyere pipe (z 3.6 on), reaching into the hearth: drawn red-hot while the furnace burns.",
+  "textures": {
+    "particle": "#metal"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        -1,
+        3.6
+      ],
+      "to": [
+        9.5,
+        1,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        -1.5,
+        3.6
+      ],
+      "to": [
+        9,
+        1.5,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            7,
+            10,
+            8
+          ],
+          "rotation": 90
+        }
+      }
+    }
+  ]
+}

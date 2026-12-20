@@ -30,5 +30,6 @@
   "handson_tfc.anvil.tongs.wear": "%s / %s uses left",
   "handson_tfc.anvil.miss.too_light": "Too light",
   "handson_tfc.anvil.miss.too_heavy": "Too heavy",
-  "handson_tfc.anvil.miss.off_spot": "Off the spot"
+  "handson_tfc.anvil.miss.off_spot": "Off the spot",
+  "handson_tfc.blast_furnace.tuyere": "Tuyere: put it in the hole"
 }

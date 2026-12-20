@@ -26,6 +26,7 @@ public final class HandsOnTFCClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional.class, BarrelLids::register);
+        modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional.class, TuyereBehavior::register);
         modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult.class, PotBars::wrap);
         modBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(HandsOnTFCClient::registerBehaviors));
         NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, event -> {
@@ -62,6 +63,7 @@ public final class HandsOnTFCClient {
         }
         DiegesisClient.addBehavior(FireStations.POT.id(), PotBars.Behavior::new);
         DiegesisClient.addBehavior(MetalStations.CRUCIBLE.id(), CrucibleBehavior::new);
+        DiegesisClient.addBehavior(FurnaceStations.BLAST_FURNACE.id(), TuyereBehavior::new);
         DiegesisClient.registerBehavior(StorageStations.LARGE_VESSEL.id(), HopLidBehavior::new);
         DiegesisClient.registerBehavior(StorageStations.POWDERKEG.id(), HopLidBehavior::new);
         DiegesisClient.registerBehavior(WaterStations.PAN_ID, PanBehavior::new);
