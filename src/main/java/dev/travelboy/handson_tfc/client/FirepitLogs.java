@@ -109,8 +109,8 @@ public final class FirepitLogs {
 
     /** The log in the fire while it burns: TFC's own first log, glowing. */
     public static BakedModel burning() {
-        return Minecraft.getInstance().getModelManager().getModel(net.minecraft.client.resources.model.ModelResourceLocation.standalone(
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "block/firepit_log_1_red")));
+        return Minecraft.getInstance().getModelManager().getModel(
+                new net.minecraft.resources.ResourceLocation("tfc", "block/firepit_log_1_red"));
     }
 
     public static BakedModel model(BlockState log) {
@@ -149,7 +149,7 @@ public final class FirepitLogs {
 
     private static TextureAtlasSprite sprite(BakedModel model, BlockState log, Direction face, RandomSource random) {
         List<BakedQuad> quads = model.getQuads(log, face, random);
-        return quads.isEmpty() ? model.getParticleIcon() : quads.getFirst().getSprite();
+        return quads.isEmpty() ? model.getParticleIcon() : quads.get(0).getSprite();
     }
 
     /** One face, corners top-left, top-right, bottom-right, bottom-left as seen from outside. */
@@ -161,8 +161,8 @@ public final class FirepitLogs {
         float[] vs = {v0, v0, v1, v1};
         // Counter-clockwise as seen from outside, as Minecraft draws a face's front.
         for (int k : new int[] {0, 3, 2, 1}) {
-            out.addVertex(pose, corners[k * 3], corners[k * 3 + 1], corners[k * 3 + 2]).setColor(color).setUv(us[k], vs[k])
-                    .setLight(light).setNormal(pose, nx, ny, nz);
+            Vtx.at(out, pose, corners[k * 3], corners[k * 3 + 1], corners[k * 3 + 2]).color(color).uv(us[k], vs[k])
+                    .uv2(light).normal(pose.normal(), nx, ny, nz).endVertex();
         }
     }
 
@@ -248,7 +248,7 @@ public final class FirepitLogs {
         List<Integer> slots = new ArrayList<>();
         List<Item> items = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
-            ItemStack stack = fire.getInventory().getStackInSlot(i);
+            ItemStack stack = dev.travelboy.handson_tfc.station.Inv.of(fire).getStackInSlot(i);
             if (!stack.isEmpty()) {
                 slots.add(i);
                 items.add(stack.getItem());
@@ -348,7 +348,7 @@ public final class FirepitLogs {
         Done done = DONES.computeIfAbsent(fire, f -> {
             Done fresh = new Done();
             for (int i = 0; i < 2; i++) {
-                ItemStack stack = fire.getInventory().getStackInSlot(DONE_SLOTS[i]);
+                ItemStack stack = dev.travelboy.handson_tfc.station.Inv.of(fire).getStackInSlot(DONE_SLOTS[i]);
                 fresh.items[i] = stack.isEmpty() ? null : stack.getItem();
             }
             return fresh;
@@ -362,7 +362,7 @@ public final class FirepitLogs {
         done.last = gameNow;
         float now = done.clock;
         // The food cooking, standing at the front of the fire.
-        ItemStack cooking = fire.getInventory().getStackInSlot(net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_ITEM_INPUT);
+        ItemStack cooking = dev.travelboy.handson_tfc.station.Inv.of(fire).getStackInSlot(net.dries007.tfc.common.blockentities.FirepitBlockEntity.SLOT_ITEM_INPUT);
         if (!cooking.isEmpty()) {
             pose.pushPose();
             pose.translate(COOKING[0] / 16.0F, COOKING[1] / 16.0F, COOKING[2] / 16.0F);
@@ -372,7 +372,7 @@ public final class FirepitLogs {
             pose.popPose();
         }
         for (int i = 0; i < 2; i++) {
-            ItemStack stack = fire.getInventory().getStackInSlot(DONE_SLOTS[i]);
+            ItemStack stack = dev.travelboy.handson_tfc.station.Inv.of(fire).getStackInSlot(DONE_SLOTS[i]);
             Item item = stack.isEmpty() ? null : stack.getItem();
             if (item != done.items[i]) {
                 if (item != null) {

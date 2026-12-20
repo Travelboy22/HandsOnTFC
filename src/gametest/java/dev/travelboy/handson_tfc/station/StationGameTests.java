@@ -20,14 +20,13 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import com.pockyl.diegesis.api.Diegesis;
 import com.pockyl.diegesis.api.station.StationType;
@@ -37,13 +36,12 @@ import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
 import net.dries007.tfc.common.blockentities.QuernBlockEntity;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.devices.BellowsBlock;
-import net.dries007.tfc.common.component.forge.ForgeRule;
-import net.dries007.tfc.common.component.forge.ForgeStep;
-import net.dries007.tfc.common.component.forge.ForgingBonus;
-import net.dries007.tfc.common.component.forge.ForgingBonusComponent;
-import net.dries007.tfc.common.component.forge.Forging;
-import net.dries007.tfc.common.component.forge.ForgingCapability;
-import net.dries007.tfc.common.component.heat.HeatCapability;
+import net.dries007.tfc.common.capabilities.forge.ForgeRule;
+import net.dries007.tfc.common.capabilities.forge.ForgeStep;
+import net.dries007.tfc.common.capabilities.forge.ForgingBonus;
+import net.dries007.tfc.common.capabilities.forge.Forging;
+import net.dries007.tfc.common.capabilities.forge.ForgingCapability;
+import net.dries007.tfc.common.capabilities.heat.HeatCapability;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
 
 import dev.travelboy.handson_tfc.HandsOnConfig;
@@ -63,7 +61,7 @@ public class StationGameTests {
     // ---------- helpers ----------
 
     private static Item item(String id) {
-        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+        return BuiltInRegistries.ITEM.get(new ResourceLocation(id));
     }
 
     private static ItemStack stack(String id, int count) {
@@ -71,7 +69,7 @@ public class StationGameTests {
     }
 
     private static Block block(String id) {
-        return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
+        return BuiltInRegistries.BLOCK.get(new ResourceLocation(id));
     }
 
     /** Puts {@code block} on a stone floor at {@code rel} and returns its absolute position. */
@@ -94,7 +92,7 @@ public class StationGameTests {
      * data to a connection that cannot take it.
      */
     private static ServerPlayer fakePlayer(GameTestHelper h) {
-        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.get(h.getLevel(),
+        var player = net.minecraftforge.common.util.FakePlayerFactory.get(h.getLevel(),
                 new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "handson_tfc_test"));
         player.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         return player;
@@ -129,8 +127,8 @@ public class StationGameTests {
     }
 
     @SuppressWarnings("unchecked")
-    private static ModConfigSpec.BooleanValue switchOf(String station) {
-        return (ModConfigSpec.BooleanValue) HandsOnConfig.SPEC.getValues().get(List.of("stations", station));
+    private static ForgeConfigSpec.BooleanValue switchOf(String station) {
+        return (ForgeConfigSpec.BooleanValue) HandsOnConfig.SPEC.getValues().get(List.of("stations", station));
     }
 
     // ---------- coverage ----------
@@ -157,8 +155,7 @@ public class StationGameTests {
                 Map.entry("tfc:powderkeg", StorageStations.POWDERKEG),
                 Map.entry("tfc:nest_box", StorageStations.NEST_BOX),
                 Map.entry("tfc:wood/sluice/oak", WaterStations.SLUICE),
-                Map.entry("tfc:blast_furnace", FurnaceStations.BLAST_FURNACE),
-                Map.entry("tfc:firebox", FurnaceStations.FIREBOX));
+                Map.entry("tfc:blast_furnace", FurnaceStations.BLAST_FURNACE));
         List<String> wrong = new ArrayList<>();
         expected.forEach((id, type) -> {
             var found = Diegesis.stationFor(block(id).defaultBlockState());
@@ -178,7 +175,7 @@ public class StationGameTests {
     public static void quernFullTurnGrindsWithTfcRecipeAndWear(GameTestHelper h) {
         BlockPos pos = put(h, 4, 4, TFCBlocks.QUERN.get().defaultBlockState());
         QuernBlockEntity quern = (QuernBlockEntity) h.getLevel().getBlockEntity(pos);
-        quern.getInventory().setStackInSlot(QuernBlockEntity.SLOT_HANDSTONE, stack("tfc:handstone", 1));
+        dev.travelboy.handson_tfc.station.Inv.of(quern).setStackInSlot(QuernBlockEntity.SLOT_HANDSTONE, stack("tfc:handstone", 1));
         quern.setAndUpdateSlots(QuernBlockEntity.SLOT_HANDSTONE);
         ServerPlayer player = player(h, pos);
         FakeStation station = FakeStation.block(QuernStation.TYPE, h.getLevel(), pos, player);
@@ -187,15 +184,15 @@ public class StationGameTests {
         for (int i = 0; i < 5; i++) {
             station.action(QuernStation.ACTION_TURN, data(QuernStation.DEGREES, 60.0F));
         }
-        check(h, quern.getInventory().getStackInSlot(QuernBlockEntity.SLOT_OUTPUT).isEmpty(), "ground before a full turn");
+        check(h, dev.travelboy.handson_tfc.station.Inv.of(quern).getStackInSlot(QuernBlockEntity.SLOT_OUTPUT).isEmpty(), "ground before a full turn");
         station.action(QuernStation.ACTION_TURN, data(QuernStation.DEGREES, 60.0F));
         // A hand that turns too fast counts as the most one action may turn.
         station.action(QuernStation.ACTION_TURN, data(QuernStation.DEGREES, 9999.0F));
         h.runAfterDelay(3, () -> {
-            ItemStack flour = quern.getInventory().getStackInSlot(QuernBlockEntity.SLOT_OUTPUT);
+            ItemStack flour = dev.travelboy.handson_tfc.station.Inv.of(quern).getStackInSlot(QuernBlockEntity.SLOT_OUTPUT);
             check(h, flour.is(item("tfc:food/wheat_flour")) && flour.getCount() == 1, "expected 1 wheat flour, got " + flour);
-            check(h, quern.getInventory().getStackInSlot(QuernBlockEntity.SLOT_INPUT).getCount() == 3, "grain not used once");
-            check(h, quern.getInventory().getStackInSlot(QuernBlockEntity.SLOT_HANDSTONE).getDamageValue() == 1, "handstone not worn");
+            check(h, dev.travelboy.handson_tfc.station.Inv.of(quern).getStackInSlot(QuernBlockEntity.SLOT_INPUT).getCount() == 3, "grain not used once");
+            check(h, dev.travelboy.handson_tfc.station.Inv.of(quern).getStackInSlot(QuernBlockEntity.SLOT_HANDSTONE).getDamageValue() == 1, "handstone not worn");
             h.succeed();
         });
     }
@@ -206,7 +203,7 @@ public class StationGameTests {
         ServerPlayer player = player(h, pos);
         check(h, !opens(QuernStation.TYPE, player, pos), "opened without a handstone (TFC must place it)");
         QuernBlockEntity quern = (QuernBlockEntity) h.getLevel().getBlockEntity(pos);
-        quern.getInventory().setStackInSlot(QuernBlockEntity.SLOT_HANDSTONE, stack("tfc:handstone", 1));
+        dev.travelboy.handson_tfc.station.Inv.of(quern).setStackInSlot(QuernBlockEntity.SLOT_HANDSTONE, stack("tfc:handstone", 1));
         check(h, opens(QuernStation.TYPE, player, pos), "did not open with a handstone and an empty hand");
         player.setItemInHand(InteractionHand.MAIN_HAND, stack("tfc:metal/propick/copper", 1));
         check(h, !opens(QuernStation.TYPE, player, pos), "a prospector's pick opened the station");
@@ -232,9 +229,9 @@ public class StationGameTests {
         station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/metal/sheet/copper"));
         ItemStack onAnvil = station.item(AnvilStation.MAIN, 0);
         Forging forging = ForgingCapability.get(onAnvil);
-        AnvilRecipe recipe = forging.getRecipe();
+        AnvilRecipe recipe = TfcForging.recipe(forging, h.getLevel());
         check(h, recipe != null, "the plan from the book was not set");
-        List<ForgeStep> blows = ForgePlanner.plan(forging.work(), forging.target(), recipe.getRules(), forging.lastSteps());
+        List<ForgeStep> blows = ForgePlanner.plan(TfcForging.work(forging), TfcForging.target(forging), List.of(recipe.getRules()), TfcForging.lastSteps(forging));
         check(h, blows != null && !blows.isEmpty(), "no way to finish the plan");
         check(h, "forge".equals(station.state.data().getString(AnvilStation.MODE)), "the station does not ask for a blow");
         // The player only hammers: every well struck blow is TFC's next step toward the plan.
@@ -253,7 +250,7 @@ public class StationGameTests {
     public static void anvilBonusFollowsTheHammering(GameTestHelper h) {
         int held = AnvilStation.heldPerfectGrants();
         int granted = AnvilStation.perfectGrants();
-        check(h, forgeHead(h, 4, 1.0F, player(h, h.absolutePos(new BlockPos(4, 2, 4)))) == ForgingBonus.PERFECT,
+        check(h, forgeHead(h, 4, 1.0F, player(h, h.absolutePos(new BlockPos(4, 2, 4)))) == ForgingBonus.PERFECTLY_FORGED,
                 "well struck blows did not give a perfect head");
         // TFC's "Perfectly Forged" (from its step count, always perfect here) is held back; the hammering grants it instead.
         check(h, AnvilStation.heldPerfectGrants() == held + 1, "TFC's Perfectly Forged grant was not held back");
@@ -280,7 +277,7 @@ public class StationGameTests {
         }
         ItemStack result = station.item(AnvilStation.MAIN, 0);
         check(h, result.is(item("tfc:metal/pickaxe_head/copper")), "blows did not finish the head, got " + result);
-        return ForgingBonusComponent.get(result);
+        return ForgingBonus.get(result);
     }
 
     private static CompoundTag score(float score) {
@@ -323,11 +320,11 @@ public class StationGameTests {
         HeatCapability.setTemperature(piece, 1000);
         check(h, station.place(AnvilStation.MAIN, 0, piece), "piece refused on the anvil");
         // A double ingot has one plan, the sheet, which TFC would pick by itself.
-        check(h, ForgingCapability.get(station.item(AnvilStation.MAIN, 0)).getRecipe() == null, "a plan was picked before the player chose one");
+        check(h, TfcForging.recipe(ForgingCapability.get(station.item(AnvilStation.MAIN, 0)), h.getLevel()) == null, "a plan was picked before the player chose one");
         station.action(AnvilStation.ACTION_PLAN, data(AnvilStation.RECIPE, "tfc:anvil/metal/sheet/copper"));
-        check(h, ForgingCapability.get(station.item(AnvilStation.MAIN, 0)).getRecipe() != null, "the player's plan was not taken");
+        check(h, TfcForging.recipe(ForgingCapability.get(station.item(AnvilStation.MAIN, 0)), h.getLevel()) != null, "the player's plan was not taken");
         check(h, station.place(AnvilStation.FLUX, 0, stack("tfc:powder/flux", 1)), "flux refused");
-        check(h, ForgingCapability.get(station.item(AnvilStation.MAIN, 0)).getRecipe() != null, "the player's plan was dropped when flux went on");
+        check(h, TfcForging.recipe(ForgingCapability.get(station.item(AnvilStation.MAIN, 0)), h.getLevel()) != null, "the player's plan was dropped when flux went on");
         h.succeed();
     }
 
@@ -416,7 +413,6 @@ public class StationGameTests {
         }
         List<Case> cases = List.of(
                 new Case(StorageStations.NEST_BOX, "tfc:nest_box", StorageStations.ITEMS, "minecraft:egg", null),
-                new Case(FurnaceStations.FIREBOX, "tfc:firebox", FurnaceStations.FUEL, "tfc:wood/log/oak", "minecraft:dirt"),
                 new Case(FurnaceStations.BLAST_FURNACE, "tfc:blast_furnace", FurnaceStations.TUYERE, "tfc:metal/tuyere/copper", "minecraft:dirt"),
                 new Case(WaterStations.SLUICE, "tfc:wood/sluice/oak", WaterStations.SOIL, "tfc:deposit/native_copper/granite", "minecraft:dirt"));
         int x = 1;
@@ -429,8 +425,8 @@ public class StationGameTests {
             check(h, ItemStack.isSameItem(station.item(c.group(), 0), stack(c.good(), 1)), c.block() + " did not keep " + c.good());
             var be = (net.dries007.tfc.common.blockentities.InventoryBlockEntity<?>) h.getLevel().getBlockEntity(pos);
             boolean inTfc = false;
-            for (int i = 0; i < be.getInventory().getSlots(); i++) {
-                inTfc |= be.getInventory().getStackInSlot(i).is(item(c.good()));
+            for (int i = 0; i < dev.travelboy.handson_tfc.station.Inv.of(be).getSlots(); i++) {
+                inTfc |= dev.travelboy.handson_tfc.station.Inv.of(be).getStackInSlot(i).is(item(c.good()));
             }
             check(h, inTfc, c.block() + ": the item is not in TFC's own inventory");
             if (c.bad() != null) {
@@ -506,10 +502,10 @@ public class StationGameTests {
         HeatCapability.setTemperature(copper, 1200);
         check(h, station.place(MetalStations.INPUT, 0, copper), "copper refused in the crucible");
         CrucibleBlockEntity crucible = (CrucibleBlockEntity) h.getLevel().getBlockEntity(pos);
-        h.onEachTick(() -> crucible.getInventory().setTemperature(1300));
+        h.onEachTick(() -> crucible.getCapability(net.dries007.tfc.common.capabilities.heat.HeatCapability.BLOCK_CAPABILITY).ifPresent(heat -> heat.setTemperature(1300)));
         h.succeedWhen(() -> {
             // TFC's own heating takes the copper the station laid in (TFC melts it into its alloy).
-            ItemStack in = crucible.getInventory().getStackInSlot(0);
+            ItemStack in = dev.travelboy.handson_tfc.station.Inv.of(crucible).getStackInSlot(0);
             if (!in.isEmpty()) {
                 h.fail("TFC has not taken the copper yet: " + in);
             }
@@ -517,7 +513,7 @@ public class StationGameTests {
                 check(h, station.place(MetalStations.OUTPUT, 0, stack("tfc:ceramic/ingot_mold", 1)), "a mold was refused on the pouring spot");
                 check(h, !station.place(MetalStations.OUTPUT, 0, stack("minecraft:dirt", 1)), "dirt went on the pouring spot");
             }
-            check(h, crucible.getInventory().getStackInSlot(CrucibleBlockEntity.SLOT_OUTPUT).is(item("tfc:ceramic/ingot_mold")), "the mold is not in TFC's output slot");
+            check(h, dev.travelboy.handson_tfc.station.Inv.of(crucible).getStackInSlot(CrucibleBlockEntity.SLOT_OUTPUT).is(item("tfc:ceramic/ingot_mold")), "the mold is not in TFC's output slot");
         });
     }
 
@@ -549,7 +545,8 @@ public class StationGameTests {
         player.getInventory().clearContent();
         player.moveTo(water.getX() + 0.5, water.getY(), water.getZ() + 0.5);
         ItemStack pan = stack("tfc:pan/filled", 1);
-        pan.set(net.dries007.tfc.common.component.TFCComponents.DEPOSIT.get(), new net.dries007.tfc.common.component.item.ItemComponent(stack("tfc:deposit/native_copper/granite", 1)));
+        // TFC 3's filled pan keeps the deposit's block state in its tag
+        pan.getOrCreateTag().put("state", net.minecraft.nbt.NbtUtils.writeBlockState(block("tfc:deposit/native_copper/granite").defaultBlockState()));
         player.setItemInHand(InteractionHand.MAIN_HAND, pan);
         check(h, WaterStations.PAN.heldOpenCondition().test(player, InteractionHand.MAIN_HAND, pan), "the pan did not open in water");
         FakeStation station = FakeStation.held(WaterStations.PAN, h.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -566,7 +563,7 @@ public class StationGameTests {
     @GameTest(template = T)
     public static void configSwitchOffKeepsTfcsGui(GameTestHelper h) {
         BlockPos quern = put(h, 2, 4, TFCBlocks.QUERN.get().defaultBlockState());
-        ((QuernBlockEntity) h.getLevel().getBlockEntity(quern)).getInventory().setStackInSlot(QuernBlockEntity.SLOT_HANDSTONE, stack("tfc:handstone", 1));
+        dev.travelboy.handson_tfc.station.Inv.of((QuernBlockEntity) h.getLevel().getBlockEntity(quern)).setStackInSlot(QuernBlockEntity.SLOT_HANDSTONE, stack("tfc:handstone", 1));
         BlockPos anvil = put(h, 4, 4, block("tfc:metal/anvil/copper").defaultBlockState());
         BlockPos barrel = put(h, 6, 4, block("tfc:wood/barrel/oak").defaultBlockState());
         BlockPos firepit = put(h, 8, 4, TFCBlocks.FIREPIT.get().defaultBlockState());
@@ -579,7 +576,7 @@ public class StationGameTests {
                 "grill", Map.entry(FireStations.GRILL, grill), "nest_box", Map.entry(StorageStations.NEST_BOX, nest));
         List<String> wrong = new ArrayList<>();
         blocks.forEach((name, entry) -> {
-            ModConfigSpec.BooleanValue value = switchOf(name);
+            ForgeConfigSpec.BooleanValue value = switchOf(name);
             if (!opens(entry.getKey(), player, entry.getValue())) {
                 wrong.add(name + " closed while on");
             }

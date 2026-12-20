@@ -16,7 +16,7 @@ import com.pockyl.diegesis.api.client.StationView;
 import com.pockyl.diegesis.api.event.SceneEvent;
 import com.pockyl.diegesis.api.scene.Visual;
 import com.pockyl.diegesis.api.state.StationState;
-import net.dries007.tfc.util.data.KnappingType;
+import net.dries007.tfc.util.KnappingType;
 
 import dev.travelboy.handson_tfc.station.KnappingStation;
 
@@ -56,7 +56,7 @@ final class KnappingBehavior implements StationBehavior {
      */
     private static TakenFlight flight;
 
-    static void drawFlight(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post event) {
+    static void drawFlight(net.minecraftforge.client.event.ScreenEvent.Render.Post event) {
         TakenFlight current = flight;
         if (current != null && !current.render(event.getGuiGraphics())) {
             flight = null;
@@ -66,13 +66,13 @@ final class KnappingBehavior implements StationBehavior {
     /** A taken piece comes onto the cursor where it was clicked; it is put away into the inventory from there. */
     private ItemStack carriedSeen = ItemStack.EMPTY;
 
-    static void onMouse(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
+    static void onMouse(net.minecraftforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
         if (event.getButton() == 0) {
             buttonDown = true;
         }
     }
 
-    static void onMouse(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonReleased.Pre event) {
+    static void onMouse(net.minecraftforge.client.event.ScreenEvent.MouseButtonReleased.Pre event) {
         if (event.getButton() == 0) {
             buttonDown = false;
         }
@@ -294,7 +294,7 @@ final class KnappingBehavior implements StationBehavior {
         view.node(node).ifPresent(cell -> cell.setVisible(false));
         KnappingType type = typeOf(view);
         if (type != null) {
-            view.playSound(type.clickSound().value(), node, 0.8F, 1.0F);
+            view.playSound(type.clickSound(), node, 0.8F, 1.0F);
             if (type.spawnsParticles()) {
                 view.spawnParticles(DiegesisParticles.DUST, node, 4, 0xFF9A9A9A);
             }
@@ -315,7 +315,7 @@ final class KnappingBehavior implements StationBehavior {
                 return named;
             }
         }
-        return KnappingType.get(view.heldStack());
+        return dev.travelboy.handson_tfc.station.Knappings.of(view.heldStack());
     }
 
     private static boolean standing(StationView view, int index) {
@@ -329,7 +329,7 @@ final class KnappingBehavior implements StationBehavior {
         String path = id.getPath();
         if (path.startsWith("rock/loose/") || path.startsWith("rock/mossy_loose/")) {
             String rock = path.substring(path.lastIndexOf('/') + 1);
-            Optional<Block> raw = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "rock/raw/" + rock));
+            Optional<Block> raw = BuiltInRegistries.BLOCK.getOptional(new ResourceLocation(id.getNamespace(), "rock/raw/" + rock));
             if (raw.isPresent()) {
                 return raw.get();
             }
@@ -338,7 +338,7 @@ final class KnappingBehavior implements StationBehavior {
             return blockItem.getBlock();
         }
         if (path.contains("fire_clay")) {
-            return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath("tfc", "fire_clay_block")).orElse(Blocks.CLAY);
+            return BuiltInRegistries.BLOCK.getOptional(new ResourceLocation("tfc", "fire_clay_block")).orElse(Blocks.CLAY);
         }
         if (path.contains("clay")) {
             return Blocks.CLAY;

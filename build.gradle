@@ -1,13 +1,13 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.149'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.149'
 }
 
 version = "${mod_version}+${minecraft_version}"
 group = 'dev.travelboy.handson_tfc'
 base.archivesName = mod_id
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 sourceSets {
     // Dev-only GameTests (runGameTestServer): every station's logic driven headless on real TFC blocks. Never in the mod jar.
@@ -17,14 +17,48 @@ sourceSets {
     }
 }
 
-configurations {
-    localRuntime
-    // On the dev client's classpath only, never a dependency of the published mod
-    runtimeClasspath.extendsFrom localRuntime
+legacyForge {
+    version = project.forge_version
+    addModdingDependenciesTo sourceSets.gametest
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui'; gameDirectory = project.file('run-server') }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('run-gametest')
+            systemProperty 'forge.enabledGameTestNamespaces', 'handson_tfc'
+        }
+        configureEach { logLevel = org.slf4j.event.Level.INFO }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
 }
 
 repositories {
-    // TerraFirmaCraft and Patchouli come from Modrinth's maven
+    // Patchouli (TFC needs it)
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'vazkii.patchouli' }
+    }
+    // TerraFirmaCraft comes from Modrinth's maven
     exclusiveContent {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
@@ -41,54 +75,34 @@ repositories {
 }
 
 dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // mod* configurations remap the SRG-named jars to the dev mappings
     // TerraFirmaCraft: required. Every recipe, timer and rule stays TFC's own.
-    implementation "maven.modrinth:terrafirmacraft:${tfc_version}"
-    implementation "maven.modrinth:patchouli:${patchouli_version}"
+    modImplementation "maven.modrinth:terrafirmacraft:${tfc_version}"
+    modImplementation "vazkii.patchouli:Patchouli:${patchouli_version}"
     // Diegesis: required. The stations, scenes, camera and input are the library's.
-    implementation "curse.maven:diegesis-1790227:${diegesis_file}"
+    modImplementation "curse.maven:diegesis-1790227:${diegesis_file}"
 
-    // Dev client only: Carry On, as TerraFormaRoma has it, to check its sneak pick-up still works beside the stations
-    localRuntime "maven.modrinth:carry-on:${carryon_version}"
+    // MixinExtras: Forge 1.20.1 does not ship it, so the mod carries it inside its jar (jar-in-jar)
+    annotationProcessor "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+    compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+    jarJar(implementation("io.github.llamalad7:mixinextras-forge:${mixinextras_version}")) {
+        version { strictly "[${mixinextras_version},)"; prefer mixinextras_version }
+    }
 }
 
-neoForge {
-    version = project.neo_version
-    addModdingDependenciesTo sourceSets.gametest
-
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
+jar {
+    manifest {
+        attributes('Implementation-Version': project.version, 'MixinConfigs': "${mod_id}.mixins.json")
     }
-
-    runs {
-        client { client() }
-        server { server(); programArgument '--nogui'; gameDirectory = project.file('run-server') }
-        gameTestServer {
-            type = 'gameTestServer'
-            sourceSet = sourceSets.gametest
-            gameDirectory = project.file('run-gametest')
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'handson_tfc'
-        }
-        configureEach { logLevel = org.slf4j.event.Level.INFO }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet sourceSets.main
-            sourceSet sourceSets.gametest
-        }
-    }
+    // Pocky's MIT license travels with the jar, as it asks
+    from(rootProject.file('LICENSE')) { rename { "LICENSE_${mod_id}" } }
 }
 
 tasks.named('processResources', ProcessResources).configure {
     def props = [mod_version: mod_version]
     inputs.properties props
-    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+    filesMatching('META-INF/mods.toml') { expand props }
 }
 
-tasks.named('jar', Jar) {
-    // Pocky's MIT license travels with the jar, as it asks
-    from(rootProject.file('LICENSE')) { rename { "LICENSE_${mod_id}" } }
-}
-
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs << '-Xmaxerrs' << '2000' }

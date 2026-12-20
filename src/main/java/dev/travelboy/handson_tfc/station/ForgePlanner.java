@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import net.dries007.tfc.common.component.forge.ForgeRule;
-import net.dries007.tfc.common.component.forge.ForgeStep;
+import net.dries007.tfc.common.capabilities.forge.ForgeRule;
+import net.dries007.tfc.common.capabilities.forge.ForgeStep;
 
 /**
  * Finds TFC forging steps that take a piece from its present work to the plan's target and end the way the plan's rules ask.
@@ -79,8 +79,15 @@ public final class ForgePlanner {
         ForgeStep l = last == NONE ? null : ForgeStep.VALUES[last];
         ForgeStep s = second == NONE ? null : ForgeStep.VALUES[second];
         ForgeStep t = third == NONE ? null : ForgeStep.VALUES[third];
+        // TFC 3 checks a rule against its step history: build one, oldest step first.
+        net.dries007.tfc.common.capabilities.forge.ForgeSteps steps = new net.dries007.tfc.common.capabilities.forge.ForgeSteps();
+        for (ForgeStep step : new ForgeStep[] {t, s, l}) {
+            if (step != null) {
+                steps.addStep(step);
+            }
+        }
         for (ForgeRule rule : rules) {
-            if (!rule.matches(l, s, t)) {
+            if (!rule.matches(steps)) {
                 return false;
             }
         }

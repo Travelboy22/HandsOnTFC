@@ -3,7 +3,7 @@ package dev.travelboy.handson_tfc.station;
 import java.util.function.IntConsumer;
 
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.minecraftforge.items.IItemHandlerModifiable;
 
 import com.pockyl.diegesis.api.state.SlotStorage;
 import net.dries007.tfc.common.container.ISlotCallback;

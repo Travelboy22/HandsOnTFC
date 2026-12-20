@@ -18,7 +18,7 @@ import com.pockyl.diegesis.api.client.NodePainter;
  * the node, one screen pixel to {@code pixel} scene pixels.
  */
 final class FurnaceMeterPainter implements NodePainter {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("tfc", "textures/gui/blast_furnace.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation("tfc", "textures/gui/blast_furnace.png");
     private static final float SHEET = 256.0F;
     private static final int WIDTH = 10;
     private static final int HEIGHT = 66;
@@ -83,7 +83,7 @@ final class FurnaceMeterPainter implements NodePainter {
     }
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z, float u, float v, int light) {
-        out.addVertex(pose, x, y, z).setColor(0xFFFFFFFF).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light)
-                .setNormal(pose, 0.0F, 0.0F, 1.0F);
+        Vtx.at(out, pose, x, y, z).color(0xFFFFFFFF).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light)
+                .normal(pose.normal(), 0.0F, 0.0F, 1.0F).endVertex();
     }
 }

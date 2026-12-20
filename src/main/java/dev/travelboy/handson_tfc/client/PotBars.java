@@ -15,10 +15,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.model.BakedModelWrapper;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 
 import com.pockyl.diegesis.api.client.StationBehavior;
 import com.pockyl.diegesis.api.client.StationView;
@@ -46,10 +46,12 @@ public final class PotBars {
 
     /** Wraps every look of TFC's pot so that it can leave the bars out. */
     static void wrap(ModelEvent.ModifyBakingResult event) {
-        Map<ModelResourceLocation, BakedModel> models = event.getModels();
-        for (Map.Entry<ModelResourceLocation, BakedModel> entry : models.entrySet()) {
-            ModelResourceLocation id = entry.getKey();
-            if ("tfc".equals(id.id().getNamespace()) && "pot".equals(id.id().getPath()) && !"inventory".equals(id.variant())) {
+        Map<net.minecraft.resources.ResourceLocation, BakedModel> models = event.getModels();
+        for (Map.Entry<net.minecraft.resources.ResourceLocation, BakedModel> entry : models.entrySet()) {
+            if (!(entry.getKey() instanceof ModelResourceLocation id)) {
+                continue;
+            }
+            if ("tfc".equals(id.getNamespace()) && "pot".equals(id.getPath()) && !"inventory".equals(id.getVariant())) {
                 entry.setValue(new Bare(entry.getValue()));
             }
         }

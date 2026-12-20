@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.travelboy.handson_tfc.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_17",
   "mixins": [
     "QuernBlockEntityAccessor",
     "AnvilPerfectMixin"
@@ -22,5 +22,6 @@
     "SlotHighlightMixin",
     "ForgeItemsMixin",
     "NestItemsMixin"
-  ]
+  ],
+  "refmap": "handson_tfc.refmap.json"
 }

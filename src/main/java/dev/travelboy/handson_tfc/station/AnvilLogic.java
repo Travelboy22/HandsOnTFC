@@ -13,11 +13,10 @@ import com.pockyl.diegesis.api.state.SlotRef;
 import com.pockyl.diegesis.api.station.StationContext;
 import com.pockyl.diegesis.api.station.StationLogic;
 import net.dries007.tfc.common.blockentities.AnvilBlockEntity;
-import net.dries007.tfc.common.component.forge.ForgeStep;
-import net.dries007.tfc.common.component.forge.Forging;
-import net.dries007.tfc.common.component.forge.ForgingBonus;
-import net.dries007.tfc.common.component.forge.ForgingBonusComponent;
-import net.dries007.tfc.common.component.forge.ForgingCapability;
+import net.dries007.tfc.common.capabilities.forge.ForgeStep;
+import net.dries007.tfc.common.capabilities.forge.Forging;
+import net.dries007.tfc.common.capabilities.forge.ForgingBonus;
+import net.dries007.tfc.common.capabilities.forge.ForgingCapability;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
 
 /**
@@ -49,7 +48,7 @@ final class AnvilLogic implements StationLogic {
     }
 
     private static void bind(StationContext station, AnvilBlockEntity anvil, String group, int slot) {
-        station.state().bindSlots(group, new HandlerSlots(anvil.getInventory(), anvil, slot, 1, changed -> updated(anvil, changed), false));
+        station.state().bindSlots(group, new HandlerSlots(dev.travelboy.handson_tfc.station.Inv.of(anvil), anvil, slot, 1, changed -> updated(anvil, changed), false));
     }
 
     /**
@@ -58,11 +57,11 @@ final class AnvilLogic implements StationLogic {
      * picked stays while the other slots change, and once the piece is struck it is kept.
      */
     static void updated(AnvilBlockEntity anvil, int slot) {
-        ItemStack before = anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
-        boolean picked = slot != AnvilBlockEntity.SLOT_INPUT_MAIN && !before.isEmpty() && ForgingCapability.get(before).getRecipe() != null;
+        ItemStack before = dev.travelboy.handson_tfc.station.Inv.of(anvil).getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
+        boolean picked = slot != AnvilBlockEntity.SLOT_INPUT_MAIN && !before.isEmpty() && TfcForging.recipe(ForgingCapability.get(before), anvil.getLevel()) != null;
         anvil.setAndUpdateSlots(slot);
         if (!picked) {
-            ForgingCapability.clearRecipeIfNotWorked(anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN));
+            ForgingCapability.clearRecipeIfNotWorked(dev.travelboy.handson_tfc.station.Inv.of(anvil).getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN));
             anvil.markForSync();
         }
     }
@@ -94,7 +93,8 @@ final class AnvilLogic implements StationLogic {
         }
         switch (action) {
             case AnvilStation.ACTION_PLAN -> {
-                ResourceLocation recipe = ResourceLocation.tryParse(data.getString(AnvilStation.RECIPE));
+                ResourceLocation id = ResourceLocation.tryParse(data.getString(AnvilStation.RECIPE));
+                AnvilRecipe recipe = id == null ? null : TfcForging.anvilRecipe(station.level(), id);
                 if (recipe != null) {
                     anvil.chooseRecipe(recipe);
                     resetScores();
@@ -108,7 +108,7 @@ final class AnvilLogic implements StationLogic {
     }
 
     private void blow(StationContext station, AnvilBlockEntity anvil, ServerPlayer player, float score) {
-        if (anvil.canWeldNow()) {
+        if (TfcForging.canWeldNow(anvil)) {
             weldBlows++;
             station.effect(AnvilStation.EFFECT_BLOW, String.valueOf(Math.round(score * 100)));
             if (weldBlows >= WELD_BLOWS) {
@@ -119,17 +119,17 @@ final class AnvilLogic implements StationLogic {
             share(station, true);
             return;
         }
-        ItemStack piece = anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
+        ItemStack piece = dev.travelboy.handson_tfc.station.Inv.of(anvil).getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
         Forging forging = piece.isEmpty() ? null : ForgingCapability.get(piece);
-        AnvilRecipe recipe = forging == null ? null : forging.getRecipe();
+        AnvilRecipe recipe = TfcForging.recipe(forging, station.level());
         if (recipe == null) {
             return;
         }
-        List<ForgeStep> steps = ForgePlanner.plan(forging.work(), forging.target(), recipe.getRules(), forging.lastSteps());
+        List<ForgeStep> steps = ForgePlanner.plan(TfcForging.work(forging), TfcForging.target(forging), java.util.List.of(recipe.getRules()), TfcForging.lastSteps(forging));
         if (steps == null || steps.isEmpty()) {
             return;
         }
-        int workedBefore = forging.totalWorked();
+        int workedBefore = TfcForging.totalWorked(forging);
         ItemStack result = recipe.getResultItem(station.level().registryAccess());
         AnvilStation.setHammering(true);
         try {
@@ -137,10 +137,10 @@ final class AnvilLogic implements StationLogic {
         } finally {
             AnvilStation.setHammering(false);
         }
-        ItemStack after = anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
+        ItemStack after = dev.travelboy.handson_tfc.station.Inv.of(anvil).getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
         Forging afterForging = after.isEmpty() ? null : ForgingCapability.get(after);
-        boolean finished = !after.isEmpty() && after.getItem() == result.getItem() && (afterForging == null || afterForging.getRecipe() == null);
-        boolean landed = finished || (afterForging != null && afterForging.totalWorked() != workedBefore);
+        boolean finished = !after.isEmpty() && after.getItem() == result.getItem() && (afterForging == null || TfcForging.recipe(afterForging, station.level()) == null);
+        boolean landed = finished || (afterForging != null && TfcForging.totalWorked(afterForging) != workedBefore);
         if (!landed) {
             // TFC refused the blow (too cold, no hammer, the anvil too low): it said why; nothing counts.
             share(station, true);
@@ -155,13 +155,9 @@ final class AnvilLogic implements StationLogic {
                 // TFC set its own bonus (from the step count, always perfect here); the hammering decides it instead. TFC's set
                 // leaves a stack alone for NONE, so a poorly hammered piece has the bonus taken off.
                 ForgingBonus bonus = bonusFor(scoreSum / scored);
-                if (bonus == ForgingBonus.NONE) {
-                    after.remove(net.dries007.tfc.common.component.TFCComponents.FORGING_BONUS.get());
-                } else {
-                    ForgingBonusComponent.set(after, bonus, player);
-                }
+                ForgingBonus.set(after, bonus);
                 // TFC's own grant waited (AnvilPerfectMixin): it is earned by the hammering.
-                if (bonus == ForgingBonus.PERFECT) {
+                if (bonus == ForgingBonus.PERFECTLY_FORGED) {
                     AnvilStation.grantPerfect(player);
                 }
                 anvil.setAndUpdateSlots(AnvilBlockEntity.SLOT_INPUT_MAIN);
@@ -173,10 +169,10 @@ final class AnvilLogic implements StationLogic {
 
     /** How well the piece was hammered, as TFC's forging bonus. */
     static ForgingBonus bonusFor(float average) {
-        return average >= 0.9F ? ForgingBonus.PERFECT
-                : average >= 0.75F ? ForgingBonus.EXPERT
-                : average >= 0.55F ? ForgingBonus.WELL
-                : average >= 0.35F ? ForgingBonus.MODEST
+        return average >= 0.9F ? ForgingBonus.PERFECTLY_FORGED
+                : average >= 0.75F ? ForgingBonus.EXPERTLY_FORGED
+                : average >= 0.55F ? ForgingBonus.WELL_FORGED
+                : average >= 0.35F ? ForgingBonus.MODESTLY_FORGED
                 : ForgingBonus.NONE;
     }
 
@@ -194,16 +190,16 @@ final class AnvilLogic implements StationLogic {
         String mode = "";
         int strength = 0;
         int left = 0;
-        if (anvil.canWeldNow()) {
+        if (TfcForging.canWeldNow(anvil)) {
             mode = AnvilStation.MODE_WELD;
             strength = weldBlows == 0 ? 2 : 3;
             left = WELD_BLOWS - weldBlows;
         } else {
-            ItemStack piece = anvil.getInventory().getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
+            ItemStack piece = dev.travelboy.handson_tfc.station.Inv.of(anvil).getStackInSlot(AnvilBlockEntity.SLOT_INPUT_MAIN);
             Forging forging = piece.isEmpty() ? null : ForgingCapability.get(piece);
-            AnvilRecipe recipe = forging == null ? null : forging.getRecipe();
+            AnvilRecipe recipe = TfcForging.recipe(forging, station.level());
             if (recipe != null) {
-                List<ForgeStep> steps = ForgePlanner.plan(forging.work(), forging.target(), recipe.getRules(), forging.lastSteps());
+                List<ForgeStep> steps = ForgePlanner.plan(TfcForging.work(forging), TfcForging.target(forging), java.util.List.of(recipe.getRules()), TfcForging.lastSteps(forging));
                 if (steps != null && !steps.isEmpty()) {
                     mode = AnvilStation.MODE_FORGE;
                     strength = ForgePlanner.strengthOf(steps.get(0));

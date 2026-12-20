@@ -5,14 +5,13 @@ import java.util.List;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 import com.pockyl.diegesis.api.client.StationView;
 import com.pockyl.diegesis.api.client.book.BookPage;
 import com.pockyl.diegesis.api.client.book.BookSource;
 import com.pockyl.diegesis.api.state.SlotRef;
 import net.dries007.tfc.common.blockentities.AnvilBlockEntity;
-import net.dries007.tfc.common.component.forge.ForgingCapability;
+import net.dries007.tfc.common.capabilities.forge.ForgingCapability;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
 
 import dev.travelboy.handson_tfc.station.AnvilStation;
@@ -28,14 +27,14 @@ final class AnvilBook implements BookSource {
     @Override
     public List<BookPage> pages(StationView view) {
         ItemStack piece = view.state().getItem(SlotRef.of(AnvilStation.MAIN, 0));
-        if (!ItemStack.isSameItemSameComponents(piece, lastPiece)) {
+        if (!ItemStack.isSameItemSameTags(piece, lastPiece)) {
             lastPiece = piece.copy();
             int tier = view.level().getBlockEntity(view.pos()) instanceof AnvilBlockEntity anvil ? anvil.getTier() : 0;
             List<BookPage> list = new ArrayList<>();
             if (!piece.isEmpty()) {
-                for (RecipeHolder<AnvilRecipe> holder : AnvilRecipe.getAll(view.level(), piece, tier)) {
-                    list.add(new BookPage(holder.id(), holder.value().getResultItem(view.level().registryAccess()),
-                            List.of(holder.value().getInput())));
+                for (AnvilRecipe recipe : AnvilRecipe.getAll(view.level(), piece, tier)) {
+                    list.add(new BookPage(recipe.getId(), recipe.getResultItem(view.level().registryAccess()),
+                            List.of(recipe.getInput())));
                 }
             }
             pages = List.copyOf(list);
@@ -63,8 +62,8 @@ final class AnvilBook implements BookSource {
         if (piece.isEmpty()) {
             return null;
         }
-        AnvilRecipe recipe = ForgingCapability.get(piece).getRecipe();
-        return recipe == null ? null : AnvilRecipe.getId(recipe);
+        AnvilRecipe recipe = dev.travelboy.handson_tfc.station.TfcForging.recipe(ForgingCapability.get(piece), view.level());
+        return recipe == null ? null : recipe.getId();
     }
 
     @Override

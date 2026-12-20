@@ -73,13 +73,13 @@ final class HotSpotPainter implements NodePainter {
         float c1 = (float) Math.cos(a1);
         float s1 = (float) Math.sin(a1);
         // Both windings, so it shows whichever way the render type culls.
-        out.addVertex(pose, inner * c0, y, inner * s0).setColor(r, g, b, innerAlpha);
-        out.addVertex(pose, outer * c0, y, outer * s0).setColor(r, g, b, outerAlpha);
-        out.addVertex(pose, outer * c1, y, outer * s1).setColor(r, g, b, outerAlpha);
-        out.addVertex(pose, innerB * c1, y, innerB * s1).setColor(r, g, b, innerAlpha);
-        out.addVertex(pose, innerB * c1, y, innerB * s1).setColor(r, g, b, innerAlpha);
-        out.addVertex(pose, outer * c1, y, outer * s1).setColor(r, g, b, outerAlpha);
-        out.addVertex(pose, outer * c0, y, outer * s0).setColor(r, g, b, outerAlpha);
-        out.addVertex(pose, inner * c0, y, inner * s0).setColor(r, g, b, innerAlpha);
+        Vtx.at(out, pose, inner * c0, y, inner * s0).color(r, g, b, innerAlpha).endVertex();
+        Vtx.at(out, pose, outer * c0, y, outer * s0).color(r, g, b, outerAlpha).endVertex();
+        Vtx.at(out, pose, outer * c1, y, outer * s1).color(r, g, b, outerAlpha).endVertex();
+        Vtx.at(out, pose, innerB * c1, y, innerB * s1).color(r, g, b, innerAlpha).endVertex();
+        Vtx.at(out, pose, innerB * c1, y, innerB * s1).color(r, g, b, innerAlpha).endVertex();
+        Vtx.at(out, pose, outer * c1, y, outer * s1).color(r, g, b, outerAlpha).endVertex();
+        Vtx.at(out, pose, outer * c0, y, outer * s0).color(r, g, b, outerAlpha).endVertex();
+        Vtx.at(out, pose, inner * c0, y, inner * s0).color(r, g, b, innerAlpha).endVertex();
     }
 }

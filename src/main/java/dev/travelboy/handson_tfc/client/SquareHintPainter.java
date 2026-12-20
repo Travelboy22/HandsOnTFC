@@ -32,7 +32,7 @@ final class SquareHintPainter implements NodePainter {
     }
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float z, float u, float v) {
-        out.addVertex(pose, x, 0.0F, z).setColor(0xFFFFFFFF).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT).setNormal(pose, 0.0F, 1.0F, 0.0F);
+        Vtx.at(out, pose, x, 0.0F, z).color(0xFFFFFFFF).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(LightTexture.FULL_BRIGHT).normal(pose.normal(), 0.0F, 1.0F, 0.0F).endVertex();
     }
 }

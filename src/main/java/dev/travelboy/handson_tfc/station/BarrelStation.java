@@ -58,7 +58,7 @@ public final class BarrelStation {
         // A bucket, jug or other fluid container fills or empties the barrel by TFC's own right click, without the station.
         return HandsOnConfig.enabled("barrel")
                 && Hands.mayOpen(player)
-                && player.getMainHandItem().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM) == null
+                && player.getMainHandItem().getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent() == false
                 && state.getBlock() instanceof BarrelBlock
                 && state.getValue(BarrelBlock.FACING) == Direction.UP
                 && player.level().getBlockEntity(pos) instanceof BarrelBlockEntity;
@@ -71,9 +71,9 @@ public final class BarrelStation {
     private static final class Logic implements StationLogic {
         Logic(StationContext station) {
             if (station.blockEntity() instanceof BarrelBlockEntity barrel) {
-                station.state().bindSlots(ITEM, new HandlerSlots(barrel.getInventory(), barrel, BarrelBlockEntity.SLOT_ITEM, 1, barrel::setAndUpdateSlots, false));
-                station.state().bindSlots(FLUID_IN, new HandlerSlots(barrel.getInventory(), barrel, BarrelBlockEntity.SLOT_FLUID_CONTAINER_IN, 1, barrel::setAndUpdateSlots, false));
-                station.state().bindSlots(FLUID_OUT, new HandlerSlots(barrel.getInventory(), barrel, BarrelBlockEntity.SLOT_FLUID_CONTAINER_OUT, 1, barrel::setAndUpdateSlots, true));
+                station.state().bindSlots(ITEM, new HandlerSlots(dev.travelboy.handson_tfc.station.Inv.of(barrel), barrel, BarrelBlockEntity.SLOT_ITEM, 1, barrel::setAndUpdateSlots, false));
+                station.state().bindSlots(FLUID_IN, new HandlerSlots(dev.travelboy.handson_tfc.station.Inv.of(barrel), barrel, BarrelBlockEntity.SLOT_FLUID_CONTAINER_IN, 1, barrel::setAndUpdateSlots, false));
+                station.state().bindSlots(FLUID_OUT, new HandlerSlots(dev.travelboy.handson_tfc.station.Inv.of(barrel), barrel, BarrelBlockEntity.SLOT_FLUID_CONTAINER_OUT, 1, barrel::setAndUpdateSlots, true));
             }
         }
 

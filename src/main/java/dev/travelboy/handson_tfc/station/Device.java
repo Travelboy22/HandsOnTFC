@@ -63,7 +63,7 @@ public final class Device {
      * the charcoal forge, the crucible and the firebox. A firestarter lights them with Shift held, as in TFC. So the station opens
      * with any item in hand, a tool too, not only with one its slots take.
      */
-    private static final java.util.Set<String> ANY_ITEM = java.util.Set.of("blast_furnace", "charcoal_forge", "crucible", "firebox");
+    private static final java.util.Set<String> ANY_ITEM = java.util.Set.of("blast_furnace", "charcoal_forge", "crucible");
 
     /**
      * The firepit, grill and pot: TFC, without Shift, does nothing with a firestarter or another tool there but open its own screen
@@ -138,7 +138,7 @@ public final class Device {
                 continue;
             }
             for (int i = group.start(); i < group.start() + group.count(); i++) {
-                if (device.getInventory().isItemValid(i, stack) && device.isItemValid(i, stack)) {
+                if (dev.travelboy.handson_tfc.station.Inv.of(device).isItemValid(i, stack) && device.isItemValid(i, stack)) {
                     return true;
                 }
             }
@@ -154,7 +154,7 @@ public final class Device {
             this.extra = extra == null ? StationLogic.NONE : extra;
             if (station.blockEntity() instanceof InventoryBlockEntity<?> device) {
                 for (Group group : groups) {
-                    station.state().bindSlots(group.name(), new HandlerSlots(device.getInventory(), device, group.start(), group.count(),
+                    station.state().bindSlots(group.name(), new HandlerSlots(dev.travelboy.handson_tfc.station.Inv.of(device), device, group.start(), group.count(),
                             device::setAndUpdateSlots, group.takeOnly()));
                 }
             }

@@ -4,7 +4,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraftforge.common.Tags;
 
 import net.dries007.tfc.common.TFCTags;
 
@@ -18,7 +18,7 @@ public final class Hands {
      * that script it, as TerraFormaRoma's column survey does).
      */
     public static boolean mayOpen(Player player) {
-        return !player.isSecondaryUseActive() && !player.getMainHandItem().is(TFCTags.Items.TOOLS_PROPICK);
+        return !player.isSecondaryUseActive() && !(player.getMainHandItem().getItem() instanceof net.dries007.tfc.common.items.PropickItem);
     }
 
     /**
@@ -28,11 +28,11 @@ public final class Hands {
      */
     /** A bucket, jug or other fluid container: TFC fills and empties devices with one. */
     public static boolean isFluidContainer(ItemStack stack) {
-        return stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM) != null;
+        return stack.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent();
     }
 
     public static boolean isTool(ItemStack stack) {
-        return stack.isDamageableItem() || stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM) != null || stack.is(Tags.Items.TOOLS) || stack.is(Items.FIRE_CHARGE)
+        return stack.isDamageableItem() || stack.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent() || stack.is(Tags.Items.TOOLS) || stack.is(Items.FIRE_CHARGE)
                 || BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equals("torch");
     }
 }

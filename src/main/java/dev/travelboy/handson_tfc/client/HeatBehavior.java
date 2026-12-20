@@ -12,7 +12,7 @@ import com.pockyl.diegesis.api.event.SceneEvent;
 import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.CharcoalForgeBlockEntity;
 import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
-import net.dries007.tfc.common.component.heat.Heat;
+import net.dries007.tfc.common.capabilities.heat.Heat;
 import net.dries007.tfc.util.Helpers;
 
 import dev.travelboy.handson_tfc.station.MetalStations;
@@ -56,7 +56,7 @@ final class HeatBehavior implements StationBehavior {
         heatBar.use(layoutFor(view.level().getBlockEntity(view.pos())));
         view.node(HEAT_BAR).ifPresent(node -> node.setPainter(heatBar));
         var block = view.level().getBlockState(view.pos());
-        if (block.is(net.dries007.tfc.common.blocks.TFCBlocks.FIREBOX.get()) || block.is(net.dries007.tfc.common.blocks.TFCBlocks.BLAST_FURNACE.get())) {
+        if (block.is(net.dries007.tfc.common.blocks.TFCBlocks.BLAST_FURNACE.get())) {
             placeAtFirebox(view);
         }
         if (view.level().getBlockState(view.pos()).is(net.dries007.tfc.common.blocks.TFCBlocks.CHARCOAL_FORGE.get())) {
@@ -254,7 +254,7 @@ final class HeatBehavior implements StationBehavior {
             return HeatBarPainter.Layout.FORGE;
         }
         if (be instanceof net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity
-                || be instanceof net.dries007.tfc.common.blockentities.FireboxBlockEntity || be instanceof CrucibleBlockEntity) {
+                || be instanceof CrucibleBlockEntity) {
             return HeatBarPainter.Layout.BLAST_FURNACE;
         }
         return HeatBarPainter.Layout.FIREPIT;

@@ -9,7 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelData;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -50,7 +50,7 @@ public abstract class FirepitLogsMixin {
 
     @WrapOperation(
             method = "render(Lnet/dries007/tfc/common/blockentities/AbstractFirepitBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/ModelBlockRenderer;tesselateWithAO(Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/client/resources/model/BakedModel;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZLnet/minecraft/util/RandomSource;JILnet/neoforged/neoforge/client/model/data/ModelData;Lnet/minecraft/client/renderer/RenderType;)V"),
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/ModelBlockRenderer;tesselateWithAO(Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/client/resources/model/BakedModel;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZLnet/minecraft/util/RandomSource;JILnet/minecraftforge/client/model/data/ModelData;Lnet/minecraft/client/renderer/RenderType;)V"),
             require = 0)
     private void handson_tfc$noLogsInThePit(ModelBlockRenderer renderer, BlockAndTintGetter level, BakedModel model, BlockState state,
             BlockPos pos, PoseStack pose, VertexConsumer buffer, boolean checkSides, RandomSource random, long seed, int overlay,
@@ -58,13 +58,13 @@ public abstract class FirepitLogsMixin {
         // The k-th log TFC draws is the k-th filled fuel slot.
         int slot = -1;
         for (int i = 0, seen = 0; i < 4; i++) {
-            if (!fire.getInventory().getStackInSlot(i).isEmpty() && seen++ == handson_tfc$drawn) {
+            if (!dev.travelboy.handson_tfc.station.Inv.of(fire).getStackInSlot(i).isEmpty() && seen++ == handson_tfc$drawn) {
                 slot = i;
                 break;
             }
         }
         handson_tfc$drawn++;
-        if (slot >= 0 && handson_tfc$ours(fire) && FirepitLogs.log(fire.getInventory().getStackInSlot(slot)) != null) {
+        if (slot >= 0 && handson_tfc$ours(fire) && FirepitLogs.log(dev.travelboy.handson_tfc.station.Inv.of(fire).getStackInSlot(slot)) != null) {
             // Logs are drawn on the pile beside the pit (below), not in it.
             return;
         }

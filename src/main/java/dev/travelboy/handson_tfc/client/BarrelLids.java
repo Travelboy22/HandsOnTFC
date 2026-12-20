@@ -6,7 +6,7 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.ModelEvent;
 
 import com.pockyl.diegesis.api.scene.Visual;
 
@@ -25,10 +25,10 @@ final class BarrelLids {
     }
 
     static void register(ModelEvent.RegisterAdditional event) {
-        WOODS.forEach(wood -> event.register(ModelResourceLocation.standalone(model(wood))));
+        WOODS.forEach(wood -> event.register(model(wood)));
         // The forge's flat bellows button, also a model only a scene names.
-        event.register(ModelResourceLocation.standalone(HandsOnTFC.id("block/bellows_button")));
-        event.register(ModelResourceLocation.standalone(HandsOnTFC.id("block/powderkeg_lid")));
+        event.register(HandsOnTFC.id("block/bellows_button"));
+        event.register(HandsOnTFC.id("block/powderkeg_lid"));
     }
 
     /** The lid for this barrel's wood (a TFC barrel is {@code tfc:wood/barrel/<wood>}); oak for any other barrel. */

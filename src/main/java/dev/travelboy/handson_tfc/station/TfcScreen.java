@@ -30,7 +30,7 @@ public final class TfcScreen {
     public static List<StationType> stations() {
         return List.of(AnvilStation.TYPE, AnvilStation.ROCK_TYPE, BarrelStation.TYPE, FireStations.FIREPIT, FireStations.GRILL, FireStations.POT,
                 MetalStations.CHARCOAL_FORGE, MetalStations.CRUCIBLE, StorageStations.LARGE_VESSEL, StorageStations.POWDERKEG,
-                StorageStations.NEST_BOX, FurnaceStations.BLAST_FURNACE, FurnaceStations.FIREBOX);
+                StorageStations.NEST_BOX, FurnaceStations.BLAST_FURNACE);
     }
 
     public static void register() {
@@ -57,6 +57,6 @@ public final class TfcScreen {
         }
         Diegesis.close(player);
         // Next tick, once the station has let the player go, as TFC's own use opens it.
-        player.server.execute(() -> player.openMenu(provider, station.pos()));
+        player.server.execute(() -> net.minecraftforge.network.NetworkHooks.openScreen(player, provider, station.pos()));
     }
 }

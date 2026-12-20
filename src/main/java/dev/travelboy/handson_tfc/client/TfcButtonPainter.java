@@ -28,7 +28,7 @@ import dev.travelboy.handson_tfc.HandsOnTFC;
  * Faces up, u along +z and the sheet's top toward -x, 3.2 scene pixels across.
  */
 final class TfcButtonPainter implements NodePainter {
-    private static final ResourceLocation SHEET = ResourceLocation.fromNamespaceAndPath("tfc", "textures/gui/anvil.png");
+    private static final ResourceLocation SHEET = new ResourceLocation("tfc", "textures/gui/anvil.png");
     private static final ResourceLocation OWN = HandsOnTFC.id("tfc_anvil_own");
     private static final float HALF = 1.6F;
     private static boolean loaded;
@@ -84,8 +84,8 @@ final class TfcButtonPainter implements NodePainter {
     }
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z, float u, float v, int color) {
-        out.addVertex(pose, x, y, z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT).setNormal(pose, 0.0F, 1.0F, 0.0F);
+        Vtx.at(out, pose, x, y, z).color(color).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(LightTexture.FULL_BRIGHT).normal(pose.normal(), 0.0F, 1.0F, 0.0F).endVertex();
     }
 
     /** TFC's anvil sheet as TFC itself ships it (the lowest of the resource stack), kept as a texture of its own. */
@@ -95,7 +95,7 @@ final class TfcButtonPainter implements NodePainter {
         if (stack.isEmpty()) {
             return;
         }
-        try (InputStream in = stack.getFirst().open()) {
+        try (InputStream in = stack.get(0).open()) {
             Minecraft.getInstance().getTextureManager().register(OWN, new DynamicTexture(NativeImage.read(in)));
         } catch (IOException e) {
             LogUtils.getLogger().warn("Could not read TFC's anvil texture: {}", e.toString());

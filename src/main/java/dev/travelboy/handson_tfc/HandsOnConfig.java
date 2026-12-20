@@ -3,16 +3,16 @@ package dev.travelboy.handson_tfc;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * One switch per TFC block: {@code config/handson_tfc-server.toml}, which a copy in a world's {@code serverconfig/} overrides.
- * NeoForge sends a server config to every client that joins, and {@link ConfigResync} sends it again when the file changes, so
+ * Forge sends a server config to every client that joins, and {@link ConfigResync} sends it again when the file changes, so
  * the server decides for everyone: a block switched off there keeps TFC's own use and GUI on every client.
  */
 public final class HandsOnConfig {
-    public static final ModConfigSpec SPEC;
-    private static final Map<String, ModConfigSpec.BooleanValue> SWITCHES = new LinkedHashMap<>();
+    public static final ForgeConfigSpec SPEC;
+    private static final Map<String, ForgeConfigSpec.BooleanValue> SWITCHES = new LinkedHashMap<>();
 
     /** Every block that can be a station, and what its switch says. */
     private static final String[][] BLOCKS = {
@@ -32,11 +32,10 @@ public final class HandsOnConfig {
             {"sluice", "The sluice: shovel soil onto its head by hand, a handful per click."},
             {"pan", "The gold pan: right click with a filled pan standing in water, then swirl it in circles."},
             {"blast_furnace", "The blast furnace: set the tuyere, pump the bellows beside it, see its heat and what is in it."},
-            {"firebox", "The firebox: lay fuel on its grate, pump the bellows beside it."},
     };
 
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         builder.comment("Each switch makes that TFC block a hands-on station (true, the default) or keeps TFC's own GUI (false).",
                 "Sneak + right click always opens TFC's own GUI.").push("stations");
         for (String[] block : BLOCKS) {
@@ -51,7 +50,7 @@ public final class HandsOnConfig {
 
     /** Whether the block's station is on; before a world's config is loaded every station counts as off. */
     public static boolean enabled(String block) {
-        ModConfigSpec.BooleanValue value = SWITCHES.get(block);
+        ForgeConfigSpec.BooleanValue value = SWITCHES.get(block);
         if (value == null || !SPEC.isLoaded()) {
             return false;
         }

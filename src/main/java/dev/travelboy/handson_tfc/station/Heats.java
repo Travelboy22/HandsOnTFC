@@ -8,7 +8,6 @@ import net.dries007.tfc.common.blockentities.AbstractFirepitBlockEntity;
 import net.dries007.tfc.common.blockentities.BlastFurnaceBlockEntity;
 import net.dries007.tfc.common.blockentities.CharcoalForgeBlockEntity;
 import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
-import net.dries007.tfc.common.blockentities.FireboxBlockEntity;
 
 /**
  * The heat of TFC's fire devices, as the server has it. TFC's own screens get it from the server every tick; the copy of the block
@@ -35,9 +34,6 @@ public final class Heats {
         }
         if (be instanceof BlastFurnaceBlockEntity furnace) {
             return furnace.getTemperature();
-        }
-        if (be instanceof FireboxBlockEntity firebox) {
-            return firebox.getTemperature();
         }
         if (be instanceof CrucibleBlockEntity crucible) {
             return crucible.getTemperature();

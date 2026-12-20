@@ -20,7 +20,7 @@ final class SaladBehavior implements StationBehavior {
                 : net.minecraft.client.Minecraft.getInstance().player.getMainHandItem();
         boolean ceramic = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(held.getItem()).getPath().contains("ceramic");
         String block = ceramic ? "ceramic/bowl" : "wooden_bowl";
-        net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", block))
+        net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(new net.minecraft.resources.ResourceLocation("tfc", block))
                 .ifPresent(bowl -> view.node("bowl").ifPresent(node -> node.setVisual(
                         com.pockyl.diegesis.api.scene.Visual.ofBlock(bowl.defaultBlockState()))));
         for (int i = 0; i < PLACES; i++) {

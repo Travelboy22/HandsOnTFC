@@ -8,8 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import com.pockyl.diegesis.api.station.StationContext;
 import com.pockyl.diegesis.api.station.StationLogic;
 import net.dries007.tfc.common.container.KnappingContainer;
-import net.dries007.tfc.util.data.KnappingPattern;
-import net.dries007.tfc.util.data.KnappingType;
+import net.dries007.tfc.util.KnappingPattern;
+import net.dries007.tfc.util.KnappingType;
 
 /**
  * The server's side of knapping. TFC's own {@link KnappingContainer} is made for the held stack (never opened as a screen) and
@@ -29,7 +29,7 @@ final class KnappingLogic implements StationLogic {
     private KnappingContainer container(StationContext station, Player player) {
         if (container == null && !station.isClientSide()) {
             ItemStack stack = station.heldStack();
-            type = KnappingType.get(stack);
+            type = Knappings.of(stack);
             if (type == null) {
                 return null;
             }
@@ -89,7 +89,7 @@ final class KnappingLogic implements StationLogic {
         // TFC's take empties the grid; with enough left in the hand a fresh piece comes up, as reopening TFC's screen gives one.
         container = null;
         ItemStack held = station.heldStack();
-        if (!held.isEmpty() && type.matches(held)) {
+        if (!held.isEmpty() && Knappings.matches(type, held)) {
             container(station, player);
         } else {
             // A copy: the state only sends data that differs from what it holds.
@@ -126,7 +126,7 @@ final class KnappingLogic implements StationLogic {
         CompoundTag data = station.state().data().copy();
         data.putInt(KnappingStation.PATTERN, bits);
         data.putInt(KnappingStation.PIECE, pieces);
-        data.putString(KnappingStation.TYPE_ID, String.valueOf(KnappingType.MANAGER.getId(type)));
+        data.putString(KnappingStation.TYPE_ID, String.valueOf(type.getId()));
         station.state().setData(data);
     }
 }

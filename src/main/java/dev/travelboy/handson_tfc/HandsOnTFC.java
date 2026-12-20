@@ -1,11 +1,13 @@
 package dev.travelboy.handson_tfc;
 
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 
 import dev.travelboy.handson_tfc.client.HandsOnTFCClient;
 import dev.travelboy.handson_tfc.station.Stations;
@@ -18,8 +20,10 @@ import dev.travelboy.handson_tfc.station.Stations;
 public final class HandsOnTFC {
     public static final String MOD_ID = "handson_tfc";
 
-    public HandsOnTFC(IEventBus modBus, ModContainer container, Dist dist) {
-        container.registerConfig(ModConfig.Type.SERVER, HandsOnConfig.SPEC);
+    public HandsOnTFC() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        Dist dist = FMLEnvironment.dist;
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, HandsOnConfig.SPEC);
         Stations.register();
         ConfigResync.register(modBus);
         if (dist.isClient()) {
@@ -28,6 +32,6 @@ public final class HandsOnTFC {
     }
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+        return new ResourceLocation(MOD_ID, path);
     }
 }

@@ -10,7 +10,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.pockyl.diegesis.api.client.NodePainter;
-import net.dries007.tfc.common.component.heat.Heat;
+import net.dries007.tfc.common.capabilities.heat.Heat;
 
 /**
  * TFC's thermometer, drawn the way the device's own TFC screen draws it: the panel with the coloured bar, then the marker at the
@@ -23,7 +23,7 @@ final class HeatBarPainter implements NodePainter {
     /** One TFC screen's thermometer: its texture, the panel's top left there, and where the marker's left edge is. */
     record Layout(ResourceLocation texture, int panelX, int panelY, int markerX) {
         private static Layout of(String texture, int panelX, int panelY, int markerX) {
-            return new Layout(ResourceLocation.fromNamespaceAndPath("tfc", "textures/gui/" + texture + ".png"), panelX, panelY, markerX);
+            return new Layout(new ResourceLocation("tfc", "textures/gui/" + texture + ".png"), panelX, panelY, markerX);
         }
 
         /** TFC's FirepitScreen; the grill's and pot's screens and the forge's lay it out the same way. */
@@ -91,7 +91,7 @@ final class HeatBarPainter implements NodePainter {
     }
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z, float u, float v, int light) {
-        out.addVertex(pose, x, y, z).setColor(0xFFFFFFFF).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light)
-                .setNormal(pose, 0.0F, 0.0F, 1.0F);
+        Vtx.at(out, pose, x, y, z).color(0xFFFFFFFF).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light)
+                .normal(pose.normal(), 0.0F, 0.0F, 1.0F).endVertex();
     }
 }

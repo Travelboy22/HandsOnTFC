@@ -12,8 +12,9 @@ import com.pockyl.diegesis.api.event.SceneEvent;
 import com.pockyl.diegesis.api.state.SlotRef;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
-import net.dries007.tfc.util.FluidAlloy;
-import net.dries007.tfc.util.tooltip.Tooltips;
+import net.dries007.tfc.util.AlloyView;
+import net.dries007.tfc.util.Metal;
+import net.dries007.tfc.util.Tooltips;
 
 import dev.travelboy.handson_tfc.station.MetalStations;
 
@@ -70,16 +71,16 @@ final class CrucibleBehavior implements StationBehavior {
         if (!(view.level().getBlockEntity(view.pos()) instanceof CrucibleBlockEntity crucible)) {
             return;
         }
-        FluidAlloy alloy = crucible.getAlloy();
-        var result = crucible.getAlloyResult();
-        Component title = result.isEmpty() ? Component.empty() : result.getFluidType().getDescription().copy();
+        AlloyView alloy = crucible.getAlloy();
+        Metal result = alloy.getAmount() <= 0 ? null : alloy.getResult(view.level());
+        Component title = result == null ? Component.empty() : Component.translatable(result.getTranslationKey());
         List<Component> lines = new ArrayList<>();
         int total = alloy.getAmount();
-        for (Object2DoubleMap.Entry<Fluid> entry : alloy.getContent().object2DoubleEntrySet()) {
+        for (Object2DoubleMap.Entry<Metal> entry : alloy.getMetals().object2DoubleEntrySet()) {
             double amount = entry.getDoubleValue();
             // As TFC's screen: the metal's name, then its amount and share.
             float share = total == 0 ? 0.0F : Math.round(1000.0 * amount / total) / 10.0F;
-            lines.add(Component.literal(entry.getKey().getFluidType().getDescription().getString() + ":")
+            lines.add(Component.translatable(entry.getKey().getTranslationKey()).append(":")
                     .append(Component.translatable("tfc.tooltip.crucible_content_line", Tooltips.fluidUnits(amount),
                             String.format("%2.1f", share))));
         }

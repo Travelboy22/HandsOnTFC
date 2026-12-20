@@ -29,9 +29,9 @@ final class QuernLogic implements StationLogic {
     QuernLogic(StationContext station) {
         if (station.blockEntity() instanceof QuernBlockEntity quern) {
             station.state().bindSlots(QuernStation.INPUT,
-                    new HandlerSlots(quern.getInventory(), quern, QuernBlockEntity.SLOT_INPUT, 1, quern::setAndUpdateSlots, false));
+                    new HandlerSlots(dev.travelboy.handson_tfc.station.Inv.of(quern), quern, QuernBlockEntity.SLOT_INPUT, 1, quern::setAndUpdateSlots, false));
             station.state().bindSlots(QuernStation.OUTPUT,
-                    new HandlerSlots(quern.getInventory(), quern, QuernBlockEntity.SLOT_OUTPUT, 1, quern::setAndUpdateSlots, true));
+                    new HandlerSlots(dev.travelboy.handson_tfc.station.Inv.of(quern), quern, QuernBlockEntity.SLOT_OUTPUT, 1, quern::setAndUpdateSlots, true));
         }
     }
 
@@ -49,7 +49,7 @@ final class QuernLogic implements StationLogic {
         shared.putFloat(QuernStation.ANGLE, angle);
         station.state().setData(shared);
 
-        ItemStack input = quern.getInventory().getStackInSlot(QuernBlockEntity.SLOT_INPUT);
+        ItemStack input = dev.travelboy.handson_tfc.station.Inv.of(quern).getStackInSlot(QuernBlockEntity.SLOT_INPUT);
         if (input.isEmpty()) {
             turned = 0.0F;
             return;

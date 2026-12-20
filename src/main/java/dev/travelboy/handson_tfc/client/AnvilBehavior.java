@@ -19,11 +19,11 @@ import com.pockyl.diegesis.api.client.StationView;
 import com.pockyl.diegesis.api.scene.Visual;
 import com.pockyl.diegesis.api.state.SlotRef;
 import com.pockyl.diegesis.api.state.StationState;
-import net.dries007.tfc.common.component.forge.Forging;
-import net.dries007.tfc.common.component.forge.ForgingCapability;
-import net.dries007.tfc.common.component.heat.HeatCapability;
+import net.dries007.tfc.common.capabilities.forge.Forging;
+import net.dries007.tfc.common.capabilities.forge.ForgingCapability;
+import net.dries007.tfc.common.capabilities.heat.HeatCapability;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.minecraftforge.client.event.ScreenEvent;
 
 import dev.travelboy.handson_tfc.station.AnvilStation;
 
@@ -69,7 +69,7 @@ final class AnvilBehavior implements StationBehavior {
     private static AnvilBehavior open;
     /** TFC Hot or Not's gear that keeps hot things from burning the hand (its tongs, mittens, potholders), read by name. */
     private static final net.minecraft.tags.TagKey<Item> INSULATING = net.minecraft.tags.TagKey.create(
-            net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tfchotornot", "insulating"));
+            net.minecraft.core.registries.Registries.ITEM, new ResourceLocation("tfchotornot", "insulating"));
 
     private final HotSpotPainter spotPainter = new HotSpotPainter();
     private final AnvilHeatPainter heatPainter = new AnvilHeatPainter();
@@ -160,9 +160,9 @@ final class AnvilBehavior implements StationBehavior {
 
         ItemStack piece = view.state().getItem(SlotRef.of(MAIN, 0));
         Forging forging = piece.isEmpty() ? null : ForgingCapability.get(piece);
-        AnvilRecipe recipe = forging == null ? null : forging.getRecipe();
+        AnvilRecipe recipe = dev.travelboy.handson_tfc.station.TfcForging.recipe(forging, view.level());
         // Once struck, the piece stays on the anvil until it is finished; before the first blow it may still be taken back.
-        boolean struck = forging != null && forging.isWorked();
+        boolean struck = forging != null && dev.travelboy.handson_tfc.station.TfcForging.isWorked(forging);
         view.node(MAIN).ifPresent(node -> node.setEnabled(!(AnvilStation.MODE_FORGE.equals(mode) && struck)));
         view.node(MAIN).ifPresent(node -> node.setTooltip(piece.isEmpty()
                 ? Component.translatable("handson_tfc.anvil.place_main")
@@ -328,7 +328,7 @@ final class AnvilBehavior implements StationBehavior {
 
     /** TFC's anvil hit (tfc:block.anvil.hit), or vanilla's anvil if it is missing. */
     private static net.minecraft.sounds.SoundEvent anvilHit() {
-        var sound = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.fromNamespaceAndPath("tfc", "block.anvil.hit"));
+        var sound = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("tfc", "block.anvil.hit"));
         return sound != null ? sound : SoundEvents.ANVIL_USE;
     }
 
@@ -466,6 +466,6 @@ final class AnvilBehavior implements StationBehavior {
         }
         ItemStack inHand = view.heldStack();
         return !inHand.isEmpty() ? inHand : new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
-                ResourceLocation.fromNamespaceAndPath("tfc", "metal/hammer/wrought_iron")));
+                new ResourceLocation("tfc", "metal/hammer/wrought_iron")));
     }
 }

@@ -11,7 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.ModelEvent;
 
 import com.pockyl.diegesis.api.client.StationBehavior;
 import com.pockyl.diegesis.api.client.StationView;
@@ -62,11 +62,11 @@ final class TuyereBehavior implements StationBehavior {
     }
 
     static void register(ModelEvent.RegisterAdditional event) {
-        event.register(ModelResourceLocation.standalone(UNLIT));
-        event.register(ModelResourceLocation.standalone(LIT));
+        event.register(UNLIT);
+        event.register(LIT);
         METALS.forEach(metal -> {
-            event.register(ModelResourceLocation.standalone(tube(metal)));
-            event.register(ModelResourceLocation.standalone(tip(metal)));
+            event.register(tube(metal));
+            event.register(tip(metal));
         });
     }
 

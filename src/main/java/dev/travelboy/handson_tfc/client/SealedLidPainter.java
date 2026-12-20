@@ -69,7 +69,7 @@ final class SealedLidPainter implements NodePainter {
         pose.translate(-8.0F, -bottom, -8.0F);
         pose.scale(16.0F, 16.0F, 16.0F);
         for (BakedQuad quad : quads) {
-            out.putBulkData(pose.last(), quad, 1.0F, 1.0F, 1.0F, 1.0F, sceneLight, OverlayTexture.NO_OVERLAY);
+            out.putBulkData(pose.last(), quad, 1.0F, 1.0F, 1.0F, 1.0F, sceneLight, OverlayTexture.NO_OVERLAY, false);
         }
         pose.popPose();
     }

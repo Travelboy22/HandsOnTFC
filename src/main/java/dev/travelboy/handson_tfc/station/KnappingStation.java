@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item;
 import com.pockyl.diegesis.api.Diegesis;
 import com.pockyl.diegesis.api.state.StationSchema;
 import com.pockyl.diegesis.api.station.StationType;
-import net.dries007.tfc.util.data.KnappingType;
+import net.dries007.tfc.util.KnappingType;
 
 import dev.travelboy.handson_tfc.HandsOnConfig;
 import dev.travelboy.handson_tfc.HandsOnTFC;
@@ -35,10 +35,10 @@ public final class KnappingStation {
 
     public static final StationType TYPE = Diegesis.station(ID)
             .heldTag(INPUTS)
-            .whenHeld(stack -> KnappingType.get(stack) != null)
+            .whenHeld(stack -> Knappings.of(stack) != null)
             .openWhenHeld((player, hand, stack) -> HandsOnConfig.enabled("knapping") && !player.isSecondaryUseActive()
                     && hand == net.minecraft.world.InteractionHand.MAIN_HAND
-                    && KnappingType.get(stack) != null && KnappingType.get(stack).matches(stack))
+                    && Knappings.of(stack) != null && Knappings.matches(Knappings.of(stack), stack))
             .schema(StationSchema.builder().output(RESULT).build())
             .logic(KnappingLogic::new)
             .build();

@@ -1,11 +1,11 @@
 package dev.travelboy.handson_tfc.client;
 
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 import com.pockyl.diegesis.api.client.DiegesisClient;
 
@@ -25,21 +25,23 @@ public final class HandsOnTFCClient {
     }
 
     public static void init(IEventBus modBus) {
-        modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional.class, BarrelLids::register);
-        modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional.class, TuyereBehavior::register);
-        modBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult.class, PotBars::wrap);
-        modBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(HandsOnTFCClient::registerBehaviors));
-        NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, event -> {
-            WorkedQuerns.nextFrame();
-            WorkedAnvils.nextFrame();
+        modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ModelEvent.RegisterAdditional.class, BarrelLids::register);
+        modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ModelEvent.RegisterAdditional.class, TuyereBehavior::register);
+        modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ModelEvent.ModifyBakingResult.class, PotBars::wrap);
+        modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, FMLClientSetupEvent.class, event -> event.enqueueWork(HandsOnTFCClient::registerBehaviors));
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.RenderTickEvent event) -> {
+            if (event.phase == TickEvent.Phase.START) {
+                WorkedQuerns.nextFrame();
+                WorkedAnvils.nextFrame();
+            }
         });
-        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre.class, AnvilBehavior::onPress);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonReleased.Pre.class, AnvilBehavior::onRelease);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post.class, AnvilBehavior::drawCursor);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre.class, KnappingBehavior::onMouse);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonReleased.Pre.class, KnappingBehavior::onMouse);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post.class, KnappingBehavior::drawFlight);
-        modBus.addListener(RegisterClientReloadListenersEvent.class,
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ScreenEvent.MouseButtonPressed.Pre.class, AnvilBehavior::onPress);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ScreenEvent.MouseButtonReleased.Pre.class, AnvilBehavior::onRelease);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ScreenEvent.Render.Post.class, AnvilBehavior::drawCursor);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ScreenEvent.MouseButtonPressed.Pre.class, KnappingBehavior::onMouse);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ScreenEvent.MouseButtonReleased.Pre.class, KnappingBehavior::onMouse);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ScreenEvent.Render.Post.class, KnappingBehavior::drawFlight);
+        modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterClientReloadListenersEvent.class,
                 event -> event.registerReloadListener((ResourceManagerReloadListener) manager -> {
                     TfcButtonPainter.forget();
                 }));
@@ -58,7 +60,7 @@ public final class HandsOnTFCClient {
         DiegesisClient.registerBehavior(KnappingStation.ID, KnappingBehavior::new);
         DiegesisClient.registerBehavior(BarrelStation.ID, BarrelBehavior::new);
         for (var type : new com.pockyl.diegesis.api.station.StationType[] {FireStations.FIREPIT, FireStations.GRILL, FireStations.POT,
-                MetalStations.CHARCOAL_FORGE, MetalStations.CRUCIBLE, FurnaceStations.BLAST_FURNACE, FurnaceStations.FIREBOX}) {
+                MetalStations.CHARCOAL_FORGE, MetalStations.CRUCIBLE, FurnaceStations.BLAST_FURNACE}) {
             DiegesisClient.registerBehavior(type.id(), HeatBehavior::new);
         }
         DiegesisClient.addBehavior(FireStations.POT.id(), PotBars.Behavior::new);

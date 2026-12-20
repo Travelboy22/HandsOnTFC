@@ -100,9 +100,9 @@ final class BarrelBehavior implements StationBehavior {
         wasSealed = sealed;
         Component text = Component.translatable(sealed ? "handson_tfc.barrel.open" : "handson_tfc.barrel.seal");
         if (sealed && view.level().getBlockEntity(view.pos()) instanceof BarrelBlockEntity barrel) {
-            Component recipe = barrel.getRecipeTooltip();
+            Component recipe = barrel.getRecipe() == null ? null : barrel.getRecipe().getTranslationComponent();
             if (recipe != null) {
-                long hours = Math.max(0, barrel.getRemainingTicks()) / ICalendar.CALENDAR_TICKS_IN_HOUR;
+                long hours = Math.max(0, barrel.getRemainingTicks()) / ICalendar.TICKS_IN_HOUR;
                 text = text.copy().append("\n").append(recipe).append("\n")
                         .append(Component.translatable("handson_tfc.barrel.hours", hours));
             }

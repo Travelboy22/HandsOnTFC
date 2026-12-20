@@ -22,7 +22,7 @@ import com.pockyl.diegesis.api.client.NodePainter;
  * plane and facing +z.
  */
 final class CrucibleContentsPainter implements NodePainter {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("tfc", "textures/gui/crucible.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation("tfc", "textures/gui/crucible.png");
     private static final float SHEET = 256.0F;
     /** The box on TFC's screen, its scroll track and handle. */
     private static final int BOX_X = 6;
@@ -126,7 +126,7 @@ final class CrucibleContentsPainter implements NodePainter {
     }
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z, float u, float v, int light) {
-        out.addVertex(pose, x, y, z).setColor(0xFFFFFFFF).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light)
-                .setNormal(pose, 0.0F, 0.0F, 1.0F);
+        Vtx.at(out, pose, x, y, z).color(0xFFFFFFFF).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light)
+                .normal(pose.normal(), 0.0F, 0.0F, 1.0F).endVertex();
     }
 }

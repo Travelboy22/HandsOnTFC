@@ -11,7 +11,7 @@ import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.pockyl.diegesis.api.client.NodePainter;
-import net.dries007.tfc.common.component.heat.Heat;
+import net.dries007.tfc.common.capabilities.heat.Heat;
 
 /**
  * How hot the piece on the anvil is: a bar on the anvil's front, turned to face the camera, filled from the left in TFC's colour
@@ -109,13 +109,13 @@ final class AnvilHeatPainter implements NodePainter {
         int r = rgb >> 16 & 0xFF;
         int g = rgb >> 8 & 0xFF;
         int b = rgb & 0xFF;
-        out.addVertex(m, x0, y0, z).setColor(r, g, b, alpha);
-        out.addVertex(m, x1, y0, z).setColor(r, g, b, alpha);
-        out.addVertex(m, x1, y1, z).setColor(r, g, b, alpha);
-        out.addVertex(m, x0, y1, z).setColor(r, g, b, alpha);
-        out.addVertex(m, x0, y1, z).setColor(r, g, b, alpha);
-        out.addVertex(m, x1, y1, z).setColor(r, g, b, alpha);
-        out.addVertex(m, x1, y0, z).setColor(r, g, b, alpha);
-        out.addVertex(m, x0, y0, z).setColor(r, g, b, alpha);
+        Vtx.at(out, m, x0, y0, z).color(r, g, b, alpha).endVertex();
+        Vtx.at(out, m, x1, y0, z).color(r, g, b, alpha).endVertex();
+        Vtx.at(out, m, x1, y1, z).color(r, g, b, alpha).endVertex();
+        Vtx.at(out, m, x0, y1, z).color(r, g, b, alpha).endVertex();
+        Vtx.at(out, m, x0, y1, z).color(r, g, b, alpha).endVertex();
+        Vtx.at(out, m, x1, y1, z).color(r, g, b, alpha).endVertex();
+        Vtx.at(out, m, x1, y0, z).color(r, g, b, alpha).endVertex();
+        Vtx.at(out, m, x0, y0, z).color(r, g, b, alpha).endVertex();
     }
 }

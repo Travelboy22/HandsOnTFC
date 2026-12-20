@@ -57,7 +57,8 @@ public final class AnvilStation {
 
     private static StationType build(ResourceLocation id, boolean rock) {
         return Diegesis.station(id)
-                .tag(TFCTags.Blocks.ANVILS)
+                .blocks(() -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream()
+                        .filter(block -> block instanceof net.dries007.tfc.common.blocks.devices.AnvilBlock || block instanceof RockAnvilBlock).toList())
                 .when(state -> state.getBlock() instanceof RockAnvilBlock == rock)
                 // Shift-clicking fills the first group that takes the item, in this order. TFC lets a metal hammer lie in the work
                 // slots too (it can be heated), so the hammer and flux places come first, or a shift-clicked hammer lands on the
@@ -65,8 +66,8 @@ public final class AnvilStation {
                 .schema(StationSchema.builder()
                         // Each place takes what TFC lets it take, and the work places take no hammer: the client guesses where a
                         // shift-click lands from these rules, and with open rules it also drew the hammer on the work spot.
-                        .slots(HAMMER, 1, SlotRules.DEFAULT.kept().accepts(stack -> Helpers.isItem(stack, TFCTags.Items.TOOLS_HAMMER)))
-                        .slots(FLUX, 1, SlotRules.DEFAULT.kept().accepts(stack -> Helpers.isItem(stack, TFCTags.Items.WELDING_FLUX)))
+                        .slots(HAMMER, 1, SlotRules.DEFAULT.kept().accepts(stack -> Helpers.isItem(stack, TFCTags.Items.HAMMERS)))
+                        .slots(FLUX, 1, SlotRules.DEFAULT.kept().accepts(stack -> Helpers.isItem(stack, TFCTags.Items.FLUX)))
                         .slots(MAIN, 1, SlotRules.DEFAULT.kept().accepts(AnvilStation::workPiece))
                         .slots(SECOND, 1, SlotRules.DEFAULT.kept().accepts(AnvilStation::workPiece))
                         .build())
@@ -83,7 +84,7 @@ public final class AnvilStation {
 
     /** What may lie on the work places: anything but a hammer or flux, which have their own places. */
     static boolean workPiece(net.minecraft.world.item.ItemStack stack) {
-        return !Helpers.isItem(stack, TFCTags.Items.TOOLS_HAMMER) && !Helpers.isItem(stack, TFCTags.Items.WELDING_FLUX);
+        return !Helpers.isItem(stack, TFCTags.Items.HAMMERS) && !Helpers.isItem(stack, TFCTags.Items.FLUX);
     }
 
     /** True while a hammer anvil blow is applied (server thread only): TFC's "Perfectly Forged" waits for the blows' score. */
