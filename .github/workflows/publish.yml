@@ -16,7 +16,9 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: |
+            17
+            21
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
         run: |
@@ -32,14 +34,14 @@ jobs:
         with:
           curseforge-id: 1873601
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: build/libs/${{ steps.mod.outputs.id }}-${{ steps.mod.outputs.version }}+1.21.1.jar
-          name: HandsOnTerraFirmaCraft-${{ steps.mod.outputs.version }}-neoforge-1.21.1.jar
-          version: ${{ steps.mod.outputs.version }}+1.21.1
+          files: build/libs/${{ steps.mod.outputs.id }}-${{ steps.mod.outputs.version }}+1.20.1.jar
+          name: HandsOnTerraFirmaCraft-${{ steps.mod.outputs.version }}-forge-1.20.1.jar
+          version: ${{ steps.mod.outputs.version }}+1.20.1
           version-type: release
           changelog-file: CHANGELOG.md
-          loaders: neoforge
-          game-versions: 1.21.1
-          java: 21
+          loaders: forge
+          game-versions: 1.20.1
+          java: 17
           dependencies: |
             terrafirmacraft(required)
             diegesis(required)
