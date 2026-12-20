@@ -25,11 +25,11 @@ import dev.travelboy.handson_tfc.HandsOnConfig;
 @Mixin(value = NestBoxBlockEntityRenderer.class, remap = false)
 public abstract class NestItemsMixin {
     @WrapOperation(
-            method = "render(Lnet/dries007/tfc/common/blockentities/NestBoxBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            method = "lambda$render$0(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/ItemRenderer;IILnet/minecraft/client/renderer/MultiBufferSource;Lnet/dries007/tfc/common/blockentities/NestBoxBlockEntity;Lnet/minecraftforge/items/IItemHandler;)V",
             at = @At(remap = true, value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V"),
             require = 0)
-    private void handson_tfc$leaveToTheView(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
+    private static void handson_tfc$leaveToTheView(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
             PoseStack pose, MultiBufferSource buffers, Level level, int seed, Operation<Void> original,
             @Local(argsOnly = true) NestBoxBlockEntity nest) {
         if (HandsOnConfig.enabled("nest_box") && DiegesisClient.isSceneDrawn(nest.getBlockPos())) {

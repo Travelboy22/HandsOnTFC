@@ -111,10 +111,10 @@ final class AnvilBehavior implements StationBehavior {
         view.node(HAMMER_HEAD).ifPresent(node -> hammerBase = new Vector3f(node.scenePosition()));
         // Where each item goes: TFC's faint slot pictures, from its screen (the slots at 22,76 22,20 138,76 and 22,38).
         // TFC 3's anvil screen lays its four slots in one row (AnvilContainer: second 13, main 31, hammer 129, flux 147, all at 68).
-        hint(view, AnvilStation.MAIN, 40, 68);
-        hint(view, AnvilStation.SECOND, 22, 68);
-        hint(view, "hammer", 138, 68);
-        hint(view, "flux", 156, 68);
+        hint(view, AnvilStation.MAIN, 31, 68);
+        hint(view, AnvilStation.SECOND, 13, 68);
+        hint(view, "hammer", 129, 68);
+        hint(view, "flux", 147, 68);
         refresh(view);
     }
 

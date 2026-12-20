@@ -27,7 +27,7 @@ public abstract class GrillItemsMixin {
     private static final double handson_tfc$STEP = 0.004;
 
     @Unique
-    private int handson_tfc$laid;
+    private static int handson_tfc$laid;
 
     @Inject(method = "render(Lnet/dries007/tfc/common/blockentities/GrillBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
             at = @At("HEAD"), require = 0)
@@ -36,16 +36,16 @@ public abstract class GrillItemsMixin {
         handson_tfc$laid = 0;
     }
 
-    @WrapOperation(method = "render(Lnet/dries007/tfc/common/blockentities/GrillBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+    @WrapOperation(method = "lambda$render$0(Lcom/mojang/blaze3d/vertex/PoseStack;IILnet/minecraft/client/renderer/MultiBufferSource;Lnet/dries007/tfc/common/blockentities/GrillBlockEntity;Lnet/minecraftforge/items/IItemHandler;)V",
             at = @At(remap = true, value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(DDD)V"), require = 0)
-    private void handson_tfc$apart(PoseStack pose, double x, double y, double z, Operation<Void> original) {
+    private static void handson_tfc$apart(PoseStack pose, double x, double y, double z, Operation<Void> original) {
         double lift = HandsOnConfig.enabled("grill") ? handson_tfc$laid++ * handson_tfc$STEP : 0.0;
         original.call(pose, x, y + lift, z);
     }
 
-    @WrapOperation(method = "render(Lnet/dries007/tfc/common/blockentities/GrillBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+    @WrapOperation(method = "lambda$render$0(Lcom/mojang/blaze3d/vertex/PoseStack;IILnet/minecraft/client/renderer/MultiBufferSource;Lnet/dries007/tfc/common/blockentities/GrillBlockEntity;Lnet/minecraftforge/items/IItemHandler;)V",
             at = @At(remap = true, value = "INVOKE", target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;", ordinal = 1), require = 0)
-    private Quaternionf handson_tfc$facePlayer(Axis axis, float degrees, Operation<Quaternionf> original) {
+    private static Quaternionf handson_tfc$facePlayer(Axis axis, float degrees, Operation<Quaternionf> original) {
         return original.call(axis, HandsOnConfig.enabled("grill") ? degrees + 180.0F : degrees);
     }
 }

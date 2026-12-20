@@ -41,35 +41,37 @@ public abstract class AnvilHammerMixin {
      * flux 0.9 forward. The station's places follow TFC 4's layout, so with the station on TFC 3 lays them out as TFC 4 does: the
      * hammer at -0.4, the piece 1.15 on, the second 0.4 on, the flux 0.9 back.
      */
+    /** TFC 3 draws the anvil's items inside a lambda of render (its inventory capability's ifPresent). */
+    private static final String LAMBDA = "lambda$render$0(Lnet/minecraft/world/level/block/state/BlockState;Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;Lcom/mojang/blaze3d/vertex/PoseStack;IILnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraftforge/items/IItemHandler;)V";
     private static final String RENDER = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V";
 
-    @ModifyConstant(method = RENDER, constant = @Constant(floatValue = 1.2F), require = 0)
-    private float handson_tfc$hammerAsTfc4(float value) {
+    @ModifyConstant(method = LAMBDA, constant = @Constant(floatValue = 1.2F), require = 0)
+    private static float handson_tfc$hammerAsTfc4(float value) {
         return HandsOnConfig.enabled("anvil") ? -0.4F : value;
     }
 
-    @ModifyConstant(method = RENDER, constant = @Constant(floatValue = -1.3F), require = 0)
-    private float handson_tfc$pieceAsTfc4(float value) {
+    @ModifyConstant(method = LAMBDA, constant = @Constant(floatValue = -1.3F), require = 0)
+    private static float handson_tfc$pieceAsTfc4(float value) {
         return HandsOnConfig.enabled("anvil") ? 1.15F : value;
     }
 
-    @ModifyConstant(method = RENDER, constant = @Constant(floatValue = -0.4F), require = 0)
-    private float handson_tfc$secondAsTfc4(float value) {
+    @ModifyConstant(method = LAMBDA, constant = @Constant(floatValue = -0.4F), require = 0)
+    private static float handson_tfc$secondAsTfc4(float value) {
         return HandsOnConfig.enabled("anvil") ? 0.4F : value;
     }
 
-    @ModifyConstant(method = RENDER, constant = @Constant(floatValue = 0.9F), require = 0)
-    private float handson_tfc$fluxAsTfc4(float value) {
+    @ModifyConstant(method = LAMBDA, constant = @Constant(floatValue = 0.9F), require = 0)
+    private static float handson_tfc$fluxAsTfc4(float value) {
         return HandsOnConfig.enabled("anvil") ? -0.9F : value;
     }
 
     @WrapOperation(
-            method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            method = "lambda$render$0(Lnet/minecraft/world/level/block/state/BlockState;Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;Lcom/mojang/blaze3d/vertex/PoseStack;IILnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraftforge/items/IItemHandler;)V",
             at = @At(remap = true, value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V",
                     ordinal = 0),
             require = 0)
-    private void handson_tfc$hammerClearOfFlux(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
+    private static void handson_tfc$hammerClearOfFlux(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
             PoseStack pose, MultiBufferSource buffers, Level level, int seed, Operation<Void> original) {
         if (!HandsOnConfig.enabled("anvil")) {
             original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
@@ -88,14 +90,14 @@ public abstract class AnvilHammerMixin {
      * TFC leaves it out (see WorkedAnvils).
      */
     @WrapOperation(
-            method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            method = "lambda$render$0(Lnet/minecraft/world/level/block/state/BlockState;Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;Lcom/mojang/blaze3d/vertex/PoseStack;IILnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraftforge/items/IItemHandler;)V",
             at = @At(remap = true, value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V",
                     ordinal = 1),
             require = 0)
-    private void handson_tfc$leavePieceToStation(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
-            PoseStack pose, MultiBufferSource buffers, Level level, int seed, Operation<Void> original, AnvilBlockEntity anvil, float partialTick,
-            PoseStack poseArg, MultiBufferSource buffersArg, int lightArg, int overlayArg) {
+    private static void handson_tfc$leavePieceToStation(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
+            PoseStack pose, MultiBufferSource buffers, Level level, int seed, Operation<Void> original,
+            @Local(argsOnly = true) AnvilBlockEntity anvil) {
         if (!dev.travelboy.handson_tfc.client.WorkedAnvils.isWorked(anvil.getBlockPos())) {
             original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
         }
@@ -103,12 +105,12 @@ public abstract class AnvilHammerMixin {
 
     /** The flux, toward the horn by about a pixel (in TFC's flux frame, scaled 0.6), off the ingots. */
     @WrapOperation(
-            method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            method = "lambda$render$0(Lnet/minecraft/world/level/block/state/BlockState;Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;Lcom/mojang/blaze3d/vertex/PoseStack;IILnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraftforge/items/IItemHandler;)V",
             at = @At(remap = true, value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderStatic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;IILcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/level/Level;I)V",
                     ordinal = 3),
             require = 0)
-    private void handson_tfc$fluxOffIngots(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
+    private static void handson_tfc$fluxOffIngots(ItemRenderer renderer, ItemStack stack, ItemDisplayContext context, int light, int overlay,
             PoseStack pose, MultiBufferSource buffers, Level level, int seed, Operation<Void> original) {
         if (!HandsOnConfig.enabled("anvil")) {
             original.call(renderer, stack, context, light, overlay, pose, buffers, level, seed);
@@ -121,10 +123,10 @@ public abstract class AnvilHammerMixin {
     }
 
     @WrapOperation(
-            method = "render(Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
+            method = "lambda$render$0(Lnet/minecraft/world/level/block/state/BlockState;Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;Lcom/mojang/blaze3d/vertex/PoseStack;IILnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraftforge/items/IItemHandler;)V",
             at = @At(remap = true, value = "INVOKE", target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;", ordinal = 1),
             require = 0)
-    private Quaternionf handson_tfc$stoneAnvilFacesNorth(Axis axis, float degrees, Operation<Quaternionf> original,
+    private static Quaternionf handson_tfc$stoneAnvilFacesNorth(Axis axis, float degrees, Operation<Quaternionf> original,
             @Local(argsOnly = true) AnvilBlockEntity anvil) {
         if (HandsOnConfig.enabled("anvil") && anvil.getBlockState().getBlock() instanceof RockAnvilBlock) {
             degrees += 180.0F;
