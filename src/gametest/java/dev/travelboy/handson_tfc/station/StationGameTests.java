@@ -158,8 +158,7 @@ public class StationGameTests {
                 Map.entry("tfc:nest_box", StorageStations.NEST_BOX),
                 Map.entry("tfc:wood/sluice/oak", WaterStations.SLUICE),
                 Map.entry("tfc:blast_furnace", FurnaceStations.BLAST_FURNACE),
-                Map.entry("tfc:firebox", FurnaceStations.FIREBOX),
-                Map.entry("tfc:mold_table", FurnaceStations.MOLD_TABLE));
+                Map.entry("tfc:firebox", FurnaceStations.FIREBOX));
         List<String> wrong = new ArrayList<>();
         expected.forEach((id, type) -> {
             var found = Diegesis.stationFor(block(id).defaultBlockState());
@@ -168,6 +167,8 @@ public class StationGameTests {
             }
         });
         check(h, wrong.isEmpty(), "Wrong or missing stations: " + wrong);
+        // The mold table has no screen in TFC, and no station here: TFC's own use of it stays.
+        check(h, Diegesis.stationFor(block("tfc:mold_table").defaultBlockState()).isEmpty(), "the mold table still has a station");
         h.succeed();
     }
 
@@ -415,7 +416,6 @@ public class StationGameTests {
         }
         List<Case> cases = List.of(
                 new Case(StorageStations.NEST_BOX, "tfc:nest_box", StorageStations.ITEMS, "minecraft:egg", null),
-                new Case(FurnaceStations.MOLD_TABLE, "tfc:mold_table", FurnaceStations.MOLD, "tfc:ceramic/ingot_mold", "minecraft:dirt"),
                 new Case(FurnaceStations.FIREBOX, "tfc:firebox", FurnaceStations.FUEL, "tfc:wood/log/oak", "minecraft:dirt"),
                 new Case(FurnaceStations.BLAST_FURNACE, "tfc:blast_furnace", FurnaceStations.TUYERE, "tfc:metal/tuyere/copper", "minecraft:dirt"),
                 new Case(WaterStations.SLUICE, "tfc:wood/sluice/oak", WaterStations.SOIL, "tfc:deposit/native_copper/granite", "minecraft:dirt"));
@@ -434,7 +434,7 @@ public class StationGameTests {
             }
             check(h, inTfc, c.block() + ": the item is not in TFC's own inventory");
             if (c.bad() != null) {
-                check(h, !station.place(c.group(), c.type() == FurnaceStations.MOLD_TABLE || c.type() == FurnaceStations.BLAST_FURNACE ? 0 : 1, stack(c.bad(), 1)), c.block() + " took " + c.bad());
+                check(h, !station.place(c.group(), c.type() == FurnaceStations.BLAST_FURNACE ? 0 : 1, stack(c.bad(), 1)), c.block() + " took " + c.bad());
             }
         }
         h.succeed();

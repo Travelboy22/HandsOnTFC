@@ -1,3 +1,9 @@
+# Hands-On TerraFirmaCraft 1.0.88 (Minecraft 1.21.1, NeoForge)
+
+## Removed
+
+- The mold table station. TFC has no screen for the mold table, and it works by hand as TFC has it; the `mold_table` config switch is gone too.
+
 # Hands-On TerraFirmaCraft 1.0.87 (Minecraft 1.21.1, NeoForge)
 
 ## Changed

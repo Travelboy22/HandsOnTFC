@@ -21,7 +21,6 @@ A fork of [Hands-On Fishing](https://github.com/Pocky-l/handson-fishing) by Pock
 | Crucible | Drop what melts into its mouth, set a mold on the pouring spot. TFC's contents list scrolls with the wheel or by dragging its handle, and comes forward when a blast furnace sits on top. |
 | Blast furnace | Set the tuyere in front, press the button on the bellows to pump it, and read the thermometer beside it. Its tooltip tells how much ore, fuel and flux is inside. |
 | Firebox | Fuel on its front face, the bellows button and thermometer beside it. |
-| Mold table | Set the mold on it, take what was cast. |
 | Salad | Right click with a bowl, drop up to five foods into it, take the salad. The bowls come from your hand. |
 | Sluice | Shovel soil onto its head, a handful per click. TFC washes it when water runs through. |
 | Gold pan | Standing in water, right click with a filled pan and swirl it in circles. |
@@ -42,7 +41,7 @@ Glassworking, the bloomery, the pit kiln, the loom, hide scraping, crates, log p
 
 ## Configuration
 
-`config/handson_tfc-server.toml` in the game folder; a copy in a world's `serverconfig/` folder overrides it for that world. Changes apply without a restart. It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `large_vessel`, `powderkeg`, `nest_box`, `salad`, `sluice`, `pan`, `blast_furnace`, `firebox`, `mold_table`.
+`config/handson_tfc-server.toml` in the game folder; a copy in a world's `serverconfig/` folder overrides it for that world. Changes apply without a restart. It has one switch per station, all true by default: `quern`, `anvil`, `knapping`, `barrel`, `firepit`, `grill`, `pot`, `charcoal_forge`, `crucible`, `large_vessel`, `powderkeg`, `nest_box`, `salad`, `sluice`, `pan`, `blast_furnace`, `firebox`.
 
 A station switched off keeps TFC's screen. The server's file decides for every player, because NeoForge sends it to each client that joins.
 
